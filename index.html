@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Help Me To Clean The Desert - 3D</title>
+  <title>Help Me To Clean The Desert - Realistic 3D</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,7 +18,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #d8b27c;
+      background: #dfb379;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       touch-action: none;
     }
@@ -44,7 +44,6 @@
       padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     }
 
-    /* Top Bar */
     .top-bar {
       display: flex;
       align-items: flex-start;
@@ -53,123 +52,28 @@
       width: 100%;
     }
 
-    .stat-card {
-      background: rgba(25, 20, 15, 0.72);
-      border: 1.5px solid rgba(255, 205, 110, 0.45);
+    .glass-panel {
+      background: rgba(24, 18, 12, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 214, 128, 0.42);
       border-radius: 14px;
-      padding: 8px 12px;
-      color: #fff6e5;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      pointer-events: auto;
+      color: #fff8eb;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
-    /* Compass */
-    .compass-wrap {
-      flex: 1;
-      max-width: 240px;
-      min-width: 130px;
-      background: rgba(25, 20, 15, 0.72);
-      border: 1.5px solid rgba(255, 205, 110, 0.45);
-      border-radius: 14px;
-      padding: 6px 10px;
-      text-align: center;
-      color: #ffe8b8;
-      font-size: 12px;
-      font-weight: 700;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .compass-track {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-      color: #e8cfa0;
-    }
-
-    .shop-marker {
-      color: #ffd166;
-      font-weight: 800;
-      margin-top: 2px;
-      font-size: 11px;
-    }
-
-    /* Progress & Coins */
-    .right-stats {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
-    .clean-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(25, 20, 15, 0.75);
-      border: 1.5px solid rgba(110, 231, 183, 0.55);
-      border-radius: 14px;
-      padding: 6px 12px;
-      color: #ecfdf5;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .clean-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-    }
-
-    .coins-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .coin-pill {
-      background: rgba(25, 20, 15, 0.78);
-      border: 1.5px solid rgba(251, 191, 36, 0.65);
-      border-radius: 12px;
-      padding: 6px 11px;
-      color: #fde68a;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .shop-btn {
-      pointer-events: auto;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border: 1.5px solid #fef3c7;
-      border-radius: 12px;
-      padding: 7px 12px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.4);
-    }
-
-    .shop-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Weight Bar */
     .weight-card {
-      min-width: 125px;
+      padding: 8px 12px;
+      min-width: 122px;
+      pointer-events: auto;
     }
 
     .weight-text {
       font-size: 13px;
       font-weight: 800;
-      color: #fffbeb;
-      margin-bottom: 4px;
       direction: ltr;
       text-align: center;
+      margin-bottom: 5px;
     }
 
     .weight-bar-bg {
@@ -187,53 +91,106 @@
       transition: width 0.15s ease;
     }
 
-    /* Crosshair */
+    .compass-wrap {
+      flex: 1;
+      max-width: 245px;
+      min-width: 128px;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .compass-track {
+      color: #ffefd0;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+    }
+
+    .shop-marker {
+      color: #ffd166;
+      font-weight: 800;
+      margin-top: 2px;
+      font-size: 11px;
+    }
+
+    .right-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .clean-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .clean-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .coins-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .coin-pill {
+      padding: 6px 11px;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .shop-btn {
+      pointer-events: auto;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      border: 1.5px solid rgba(254, 243, 199, 0.85);
+      border-radius: 12px;
+      padding: 7px 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.45);
+    }
+
     #crosshair {
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       transform: translate(-50%, -50%);
-      border: 2px solid rgba(255, 250, 235, 0.85);
+      border: 2px solid rgba(255, 250, 235, 0.9);
       border-radius: 50%;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
       pointer-events: none;
       z-index: 9;
-      transition: transform 0.1s ease, border-color 0.1s ease;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
     #crosshair.active {
       transform: translate(-50%, -50%) scale(1.35);
-      border-color: #fbbf24;
+      border-color: #fde047;
+      background: rgba(253, 224, 71, 0.22);
     }
 
-    /* Floating Prompt */
-    #action-hint {
-      position: fixed;
-      top: 58%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 16, 12, 0.82);
-      border: 1.5px solid #fbbf24;
-      color: #fef3c7;
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 11;
-      display: none;
-      pointer-events: auto;
-      cursor: pointer;
-    }
-
-    /* Bottom Controls */
     .bottom-bar {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       width: 100%;
-      padding: 0 6px;
+      padding: 0 4px;
     }
 
     #joystick-zone {
@@ -241,7 +198,7 @@
       height: 116px;
       border-radius: 50%;
       background: rgba(255, 248, 231, 0.14);
-      border: 2px solid rgba(255, 215, 130, 0.45);
+      border: 2px solid rgba(255, 215, 130, 0.48);
       position: relative;
       pointer-events: auto;
       touch-action: none;
@@ -251,25 +208,28 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffe8b3, #d4a359);
-      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: radial-gradient(circle at 35% 35%, #fff2cc, #cf9848);
+      border: 2px solid rgba(255, 255, 255, 0.8);
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       pointer-events: none;
     }
 
+    .center-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
     .tool-badge {
-      background: rgba(25, 20, 15, 0.72);
-      border: 1.5px solid rgba(255, 205, 110, 0.45);
-      border-radius: 99px;
       padding: 6px 14px;
       color: #fde68a;
       font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-weight: 800;
     }
 
     .right-controls {
@@ -281,7 +241,7 @@
     }
 
     #turbo-btn {
-      background: rgba(25, 20, 15, 0.78);
+      background: rgba(24, 18, 12, 0.72);
       border: 2px solid #38bdf8;
       color: #e0f2fe;
       border-radius: 99px;
@@ -292,36 +252,37 @@
     }
 
     #turbo-btn.ready {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
     }
 
     #sweep-btn {
       width: 82px;
       height: 82px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706);
+      background: radial-gradient(circle at 30% 30%, #fcd34d, #d97706);
       border: 3px solid #fef3c7;
       color: #fff;
       font-size: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.5);
+      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
       cursor: pointer;
       touch-action: none;
+      transition: transform 0.08s ease;
     }
 
-    #sweep-btn:active, #sweep-btn.pressing {
-      transform: scale(0.92);
-      background: radial-gradient(circle at 30% 30%, #f59e0b, #b45309);
+    #sweep-btn.pressing {
+      transform: scale(0.9);
+      background: radial-gradient(circle at 30% 30%, #f59e0b, #92400e);
     }
 
     /* Shop Modal */
     #shop-modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 12, 8, 0.78);
+      background: rgba(14, 10, 6, 0.8);
       z-index: 30;
       display: none;
       align-items: center;
@@ -330,14 +291,14 @@
     }
 
     .shop-box {
-      background: #241c14;
+      background: #231a12;
       border: 2px solid #f59e0b;
       border-radius: 20px;
       width: 100%;
       max-width: 400px;
       padding: 18px;
       color: #fef3c7;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
     .shop-header {
@@ -407,24 +368,23 @@
       cursor: not-allowed;
     }
 
-    /* Floating Popup */
     .float-msg {
       position: fixed;
       left: 50%;
-      top: 42%;
+      top: 40%;
       transform: translate(-50%, -50%);
       color: #fde047;
       font-weight: 900;
       font-size: 18px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
       pointer-events: none;
       z-index: 25;
       animation: floatUp 0.9s ease-out forwards;
     }
 
     @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -130%) scale(1.15); }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.92); }
+      100% { opacity: 0; transform: translate(-50%, -135%) scale(1.15); }
     }
   </style>
 </head>
@@ -432,32 +392,28 @@
 
   <canvas id="game-canvas"></canvas>
   <div id="crosshair"></div>
-  <div id="action-hint">اضغط للبيع عند الخيمة 💰</div>
 
   <div id="hud">
     <div class="top-bar">
-      <!-- Bag Weight -->
-      <div class="stat-card weight-card">
+      <div class="glass-panel weight-card">
         <div class="weight-text" id="weight-display">0.00 / 1.0 KG</div>
         <div class="weight-bar-bg">
           <div class="weight-bar-fill" id="weight-fill"></div>
         </div>
       </div>
 
-      <!-- Compass -->
-      <div class="compass-wrap">
-        <div class="compass-track" id="compass-dir">N • NE • E</div>
+      <div class="glass-panel compass-wrap">
+        <div class="compass-track" id="compass-dir">N • [ NE ] • E</div>
         <div class="shop-marker" id="shop-dist">⛺ الخيمة: 12m</div>
       </div>
 
-      <!-- Clean % & Coins -->
       <div class="right-stats">
-        <div class="clean-pill">
+        <div class="glass-panel clean-pill">
           <span class="clean-dot"></span>
           <span id="clean-display">0.0%</span>
         </div>
         <div class="coins-row">
-          <div class="coin-pill" id="coins-display">0 💰</div>
+          <div class="glass-panel coin-pill" id="coins-display">0 💰</div>
           <button class="shop-btn" id="open-shop-btn">🛒 المتجر</button>
         </div>
       </div>
@@ -468,7 +424,9 @@
         <div id="joystick-knob"></div>
       </div>
 
-      <div class="tool-badge" id="tool-name-badge">🥄 ملعقة صغيرة (Lv.1)</div>
+      <div class="center-bottom">
+        <div class="glass-panel tool-badge" id="tool-name-badge">🥄 ملعقة صغيرة (Lv.1)</div>
+      </div>
 
       <div class="right-controls">
         <button id="turbo-btn" class="ready">⚡ تيربو جاهز</button>
@@ -522,7 +480,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     // --- Save State ---
-    const SAVE_KEY = 'desert_sweeper_3d_v1';
+    const SAVE_KEY = 'desert_sweeper_realistic_v1';
     const defaultState = {
       coins: 0,
       bag: 0,
@@ -550,29 +508,27 @@
       '⚡ مكنسة توربينية'
     ];
 
-    function getMaxBag() {
-      return +(1.0 + (state.bagLv - 1) * 0.8).toFixed(1);
-    }
-
+    function getMaxBag() { return +(1.0 + (state.bagLv - 1) * 0.8).toFixed(1); }
     function getToolCost() { return Math.floor(25 * Math.pow(1.65, state.toolLv - 1)); }
     function getBagCost() { return Math.floor(20 * Math.pow(1.6, state.bagLv - 1)); }
     function getSpeedCost() { return Math.floor(30 * Math.pow(1.65, state.speedLv - 1)); }
     function getBotCost() { return Math.floor(60 * Math.pow(1.85, state.bots)); }
 
-    // --- Three.js Setup ---
+    // --- Renderer, Scene & Camera ---
     const canvas = document.getElementById('game-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.12;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xe6be8a);
-    scene.fog = new THREE.FogExp2(0xe6be8a, 0.013);
+    const SKY_COLOR = 0xe8be88;
+    scene.background = new THREE.Color(SKY_COLOR);
+    scene.fog = new THREE.FogExp2(SKY_COLOR, 0.011);
 
-    const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 180);
+    const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 200);
     camera.rotation.order = 'YXZ';
 
     function updateViewport() {
@@ -586,25 +542,52 @@
     if (window.visualViewport) window.visualViewport.addEventListener('resize', updateViewport);
     updateViewport();
 
-    // --- Cinematic Desert Lighting ---
-    const hemiLight = new THREE.HemisphereLight(0xfff7e6, 0xc28e54, 0.85);
+    // --- Gradient Sky Dome & Sun ---
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 32;
+    skyCanvas.height = 256;
+    const skyCtx = skyCanvas.getContext('2d');
+    const skyGrad = skyCtx.createLinearGradient(0, 0, 0, 256);
+    skyGrad.addColorStop(0.0, '#4a89bd');
+    skyGrad.addColorStop(0.45, '#9ec5df');
+    skyGrad.addColorStop(0.78, '#edd0a3');
+    skyGrad.addColorStop(1.0, '#e8be88');
+    skyCtx.fillStyle = skyGrad;
+    skyCtx.fillRect(0, 0, 32, 256);
+
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(150, 24, 16),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas), side: THREE.BackSide, fog: false })
+    );
+    scene.add(skyDome);
+
+    const sunDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(6.5, 24),
+      new THREE.MeshBasicMaterial({ color: 0xfff3c4, fog: false })
+    );
+    sunDisc.position.set(55, 58, -75);
+    sunDisc.lookAt(0, 0, 0);
+    scene.add(sunDisc);
+
+    // --- Lighting ---
+    const hemiLight = new THREE.HemisphereLight(0xfff8eb, 0xb88246, 0.9);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xffe4b5, 1.35);
-    sunLight.position.set(28, 42, 22);
+    const sunLight = new THREE.DirectionalLight(0xffe5b4, 1.4);
+    sunLight.position.set(28, 42, -24);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(1024, 1024);
     sunLight.shadow.camera.near = 5;
-    sunLight.shadow.camera.far = 110;
-    const d = 38;
-    sunLight.shadow.camera.left = -d;
-    sunLight.shadow.camera.right = d;
-    sunLight.shadow.camera.top = d;
-    sunLight.shadow.camera.bottom = -d;
-    sunLight.shadow.bias = -0.0005;
+    sunLight.shadow.camera.far = 115;
+    const sBound = 36;
+    sunLight.shadow.camera.left = -sBound;
+    sunLight.shadow.camera.right = sBound;
+    sunLight.shadow.camera.top = sBound;
+    sunLight.shadow.camera.bottom = -sBound;
+    sunLight.shadow.bias = -0.0004;
     scene.add(sunLight);
 
-    // --- Procedural Seamless Sand Textures ---
+    // --- Smooth Procedural Sand Textures ---
     function createSandTextures() {
       const size = 512;
       const colorCanvas = document.createElement('canvas');
@@ -623,17 +606,17 @@
           const i = (y * size + x) * 4;
           const u = (x / size) * Math.PI * 2;
           const v = (y / size) * Math.PI * 2;
-          const ripple = Math.sin(v * 14 + Math.sin(u * 4) * 1.4) * 0.5 + 0.5;
-          const grain = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-          const g = Math.abs(grain) * 0.14;
+          const ripple = Math.sin(v * 12 + Math.sin(u * 3) * 1.2) * 0.5 + 0.5;
+          const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1);
+          const grain = (hash - 0.5) * 10;
 
-          const shade = ripple * 16 + g * 18;
-          cImg.data[i] = Math.min(255, 226 + shade);
-          cImg.data[i + 1] = Math.min(255, 184 + shade * 0.85);
-          cImg.data[i + 2] = Math.min(255, 122 + shade * 0.65);
+          const tone = ripple * 13 + grain;
+          cImg.data[i] = Math.min(255, Math.max(0, 232 + tone));
+          cImg.data[i + 1] = Math.min(255, Math.max(0, 191 + tone * 0.85));
+          cImg.data[i + 2] = Math.min(255, Math.max(0, 132 + tone * 0.65));
           cImg.data[i + 3] = 255;
 
-          const bVal = Math.floor(ripple * 200 + g * 55);
+          const bVal = Math.min(255, Math.max(0, Math.floor(ripple * 195 + hash * 45)));
           bImg.data[i] = bImg.data[i + 1] = bImg.data[i + 2] = bVal;
           bImg.data[i + 3] = 255;
         }
@@ -643,11 +626,11 @@
 
       const map = new THREE.CanvasTexture(colorCanvas);
       map.wrapS = map.wrapT = THREE.RepeatWrapping;
-      map.repeat.set(16, 16);
+      map.repeat.set(18, 18);
 
       const bump = new THREE.CanvasTexture(bumpCanvas);
       bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
-      bump.repeat.set(16, 16);
+      bump.repeat.set(18, 18);
 
       return { map, bump };
     }
@@ -655,101 +638,103 @@
     const sandTex = createSandTextures();
 
     // Clean Base Sand Ground
-    const groundGeo = new THREE.PlaneGeometry(140, 140);
-    const groundMat = new THREE.MeshStandardMaterial({
-      map: sandTex.map,
-      bumpMap: sandTex.bump,
-      bumpScale: 0.18,
-      roughness: 0.88,
-      metalness: 0.02
-    });
-    const ground = new THREE.Mesh(groundGeo, groundMat);
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(160, 160),
+      new THREE.MeshStandardMaterial({
+        map: sandTex.map,
+        bumpMap: sandTex.bump,
+        bumpScale: 0.14,
+        roughness: 0.88,
+        metalness: 0.02
+      })
+    );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // --- Interactive Dust Layer (Surface Cleaning Grid) ---
+    // --- Seamless Smooth Dust Layer (DataTexture Alpha Map) ---
     const SECTOR_SIZE = 56;
-    const GRID_RES = 48;
-    const CELL_SIZE = SECTOR_SIZE / GRID_RES;
-    const dustData = new Float32Array(GRID_RES * GRID_RES);
+    const DUST_RES = 128;
+    const dustAlphaArray = new Uint8Array(DUST_RES * DUST_RES * 4);
+    const dustDataTex = new THREE.DataTexture(dustAlphaArray, DUST_RES, DUST_RES, THREE.RGBAFormat);
+    dustDataTex.magFilter = THREE.LinearFilter;
+    dustDataTex.minFilter = THREE.LinearFilter;
+
+    const TENT_POS = new THREE.Vector3(0, 0, -12);
     let totalDustInitial = 0;
 
-    // Exclude tent safe zone from dust
-    const TENT_POS = new THREE.Vector3(0, 0, -12);
-
-    const dustGeo = new THREE.BoxGeometry(CELL_SIZE * 1.04, 0.16, CELL_SIZE * 1.04);
-    const dustMat = new THREE.MeshStandardMaterial({
-      color: 0x8c6239,
-      roughness: 0.95,
-      bumpMap: sandTex.bump,
-      bumpScale: 0.1
-    });
-
-    const maxCells = GRID_RES * GRID_RES;
-    const dustMesh = new THREE.InstancedMesh(dustGeo, dustMat, maxCells);
-    dustMesh.receiveShadow = true;
-    scene.add(dustMesh);
-
-    const dummy = new THREE.Object3D();
-
-    function initDust() {
+    function resetDustLayer() {
       totalDustInitial = 0;
-      let idx = 0;
-      for (let gz = 0; gz < GRID_RES; gz++) {
-        for (let gx = 0; gx < GRID_RES; gx++) {
-          const wx = (gx - GRID_RES / 2 + 0.5) * CELL_SIZE;
-          const wz = (gz - GRID_RES / 2 + 0.5) * CELL_SIZE;
+      for (let gz = 0; gz < DUST_RES; gz++) {
+        for (let gx = 0; gx < DUST_RES; gx++) {
+          const idx = gz * DUST_RES + gx;
+          const pIdx = idx * 4;
+          const wx = ((gx + 0.5) / DUST_RES - 0.5) * SECTOR_SIZE;
+          const wz = ((gz + 0.5) / DUST_RES - 0.5) * SECTOR_SIZE;
+
           const distTent = Math.hypot(wx - TENT_POS.x, wz - TENT_POS.z);
           const distSpawn = Math.hypot(wx, wz);
 
-          if (distTent < 5.5 || distSpawn < 3.0) {
-            dustData[idx] = 0;
-            dummy.scale.set(0, 0, 0);
-          } else {
-            const amount = 0.65 + Math.random() * 0.35;
-            dustData[idx] = amount;
-            totalDustInitial += amount;
-            dummy.position.set(wx, 0.04 * amount, wz);
-            dummy.scale.set(1, amount, 1);
+          let alpha = 0;
+          if (distTent >= 5.2 && distSpawn >= 2.8) {
+            const patch = 0.72 + 0.28 * Math.sin(wx * 0.28) * Math.cos(wz * 0.28);
+            alpha = Math.min(255, Math.floor(215 * patch));
+            totalDustInitial += alpha;
           }
-          dummy.updateMatrix();
-          dustMesh.setMatrixAt(idx, dummy.matrix);
-          idx++;
+
+          // Warm dusty brown color
+          dustAlphaArray[pIdx] = 145;
+          dustAlphaArray[pIdx + 1] = 103;
+          dustAlphaArray[pIdx + 2] = 61;
+          dustAlphaArray[pIdx + 3] = alpha;
         }
       }
-      dustMesh.instanceMatrix.needsUpdate = true;
+      dustDataTex.needsUpdate = true;
     }
-    initDust();
+    resetDustLayer();
 
-    // --- Desert Props: Tent / Shop, Dunes, Cacti, Rocks, Gems ---
+    const dustOverlay = new THREE.Mesh(
+      new THREE.PlaneGeometry(SECTOR_SIZE, SECTOR_SIZE),
+      new THREE.MeshStandardMaterial({
+        map: dustDataTex,
+        bumpMap: sandTex.bump,
+        bumpScale: 0.08,
+        transparent: true,
+        roughness: 0.96,
+        depthWrite: false
+      })
+    );
+    dustOverlay.rotation.x = -Math.PI / 2;
+    dustOverlay.position.y = 0.015;
+    dustOverlay.receiveShadow = true;
+    scene.add(dustOverlay);
+
+    // --- Desert Props: Tent, Dunes, Cacti, Rocks, Gems ---
+    let sellRing;
     function buildTent() {
       const group = new THREE.Group();
       group.position.copy(TENT_POS);
 
-      // Wooden Platform
       const base = new THREE.Mesh(
-        new THREE.BoxGeometry(6.4, 0.25, 5.4),
-        new THREE.MeshStandardMaterial({ color: 0x7c5332, roughness: 0.9 })
+        new THREE.BoxGeometry(6.6, 0.28, 5.6),
+        new THREE.MeshStandardMaterial({ color: 0x764c29, roughness: 0.9 })
       );
-      base.position.y = 0.12;
-      base.receiveShadow = true;
+      base.position.y = 0.14;
       base.castShadow = true;
+      base.receiveShadow = true;
       group.add(base);
 
-      // Canvas Tent Roof
       const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(4.4, 3.2, 4),
-        new THREE.MeshStandardMaterial({ color: 0xf4e4c1, roughness: 0.85 })
+        new THREE.ConeGeometry(4.5, 3.2, 4),
+        new THREE.MeshStandardMaterial({ color: 0xf5e5c3, roughness: 0.82 })
       );
-      roof.position.y = 2.6;
+      roof.position.y = 2.65;
       roof.rotation.y = Math.PI / 4;
       roof.castShadow = true;
       group.add(roof);
 
-      // Corner Poles
       const poleGeo = new THREE.CylinderGeometry(0.08, 0.08, 2.2, 8);
-      const poleMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21 });
+      const poleMat = new THREE.MeshStandardMaterial({ color: 0x56351c });
       [[-2.5, -2], [2.5, -2], [-2.5, 2], [2.5, 2]].forEach(([px, pz]) => {
         const pole = new THREE.Mesh(poleGeo, poleMat);
         pole.position.set(px, 1.1, pz);
@@ -757,63 +742,60 @@
         group.add(pole);
       });
 
-      // Sign Facing Player (+Z)
       const signCanvas = document.createElement('canvas');
       signCanvas.width = 512;
       signCanvas.height = 128;
       const sCtx = signCanvas.getContext('2d');
-      sCtx.fillStyle = '#4a2e16';
+      sCtx.fillStyle = '#472b14';
       sCtx.fillRect(0, 0, 512, 128);
       sCtx.strokeStyle = '#fbbf24';
       sCtx.lineWidth = 10;
       sCtx.strokeRect(6, 6, 500, 116);
       sCtx.fillStyle = '#fef3c7';
-      sCtx.font = 'bold 44px sans-serif';
+      sCtx.font = 'bold 42px sans-serif';
       sCtx.textAlign = 'center';
       sCtx.textBaseline = 'middle';
       sCtx.fillText('⛺ خيمة البيع والمتجر', 256, 64);
 
-      const signTex = new THREE.CanvasTexture(signCanvas);
       const signBoard = new THREE.Mesh(
         new THREE.BoxGeometry(3.4, 0.85, 0.14),
-        new THREE.MeshStandardMaterial({ map: signTex })
+        new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(signCanvas) })
       );
       signBoard.position.set(0, 2.35, 2.45);
       group.add(signBoard);
 
-      // Glowing Sell Zone Ring
-      const ring = new THREE.Mesh(
-        new THREE.RingGeometry(2.6, 3.0, 32),
+      sellRing = new THREE.Mesh(
+        new THREE.RingGeometry(2.5, 2.95, 36),
         new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
       );
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.set(0, 0.03, 3.4);
-      group.add(ring);
+      sellRing.rotation.x = -Math.PI / 2;
+      sellRing.position.set(0, 0.03, 3.4);
+      group.add(sellRing);
 
       scene.add(group);
     }
     buildTent();
 
-    // Background Sand Dunes
+    // Dunes
     const duneMat = new THREE.MeshStandardMaterial({
       map: sandTex.map,
       bumpMap: sandTex.bump,
       bumpScale: 0.15,
       roughness: 0.92
     });
-    for (let i = 0; i < 18; i++) {
-      const angle = (i / 18) * Math.PI * 2;
-      const dist = 42 + (i % 3) * 14;
-      const dune = new THREE.Mesh(new THREE.SphereGeometry(12 + (i % 4) * 4, 16, 12), duneMat);
-      dune.scale.set(1.8, 0.45, 1.3);
-      dune.position.set(Math.cos(angle) * dist, -1.5, Math.sin(angle) * dist);
+    for (let i = 0; i < 20; i++) {
+      const angle = (i / 20) * Math.PI * 2;
+      const dist = 44 + (i % 3) * 14;
+      const dune = new THREE.Mesh(new THREE.SphereGeometry(13 + (i % 4) * 4, 18, 12), duneMat);
+      dune.scale.set(1.85, 0.45, 1.35);
+      dune.position.set(Math.cos(angle) * dist, -1.6, Math.sin(angle) * dist);
       scene.add(dune);
     }
 
-    // Cacti & Desert Rocks
-    const cactusMat = new THREE.MeshStandardMaterial({ color: 0x3b7a42, roughness: 0.8 });
-    const rockMat = new THREE.MeshStandardMaterial({ color: 0x9c8265, roughness: 0.92 });
-    for (let i = 0; i < 34; i++) {
+    // Cacti & Rocks
+    const cactusMat = new THREE.MeshStandardMaterial({ color: 0x3a7d44, roughness: 0.78 });
+    const rockMat = new THREE.MeshStandardMaterial({ color: 0x9b7e5e, roughness: 0.9 });
+    for (let i = 0; i < 36; i++) {
       const a = Math.random() * Math.PI * 2;
       const r = 12 + Math.random() * 34;
       const x = Math.cos(a) * r;
@@ -823,43 +805,45 @@
       if (i % 2 === 0) {
         const cactus = new THREE.Group();
         const h = 1.4 + Math.random() * 1.4;
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, h, 8), cactusMat);
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, h, 10), cactusMat);
         trunk.position.y = h / 2;
         trunk.castShadow = true;
         cactus.add(trunk);
 
-        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.7, 8), cactusMat);
-        arm.position.set(0.26, h * 0.6, 0);
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.72, 10), cactusMat);
+        arm.position.set(0.26, h * 0.62, 0);
         arm.rotation.z = -0.5;
         cactus.add(arm);
 
         cactus.position.set(x, 0, z);
         scene.add(cactus);
       } else {
-        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.5 + Math.random() * 0.8, 0), rockMat);
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55 + Math.random() * 0.75, 1), rockMat);
         rock.position.set(x, 0.25, z);
-        rock.scale.set(1.2, 0.7, 1);
+        rock.scale.set(1.25, 0.7, 1.05);
         rock.castShadow = true;
         rock.receiveShadow = true;
         scene.add(rock);
       }
     }
 
-    // Shiny Golden Treasures scattered
+    // Floating Animated Golden Gems
     const gems = [];
     const gemGeo = new THREE.OctahedronGeometry(0.32, 0);
     const gemMat = new THREE.MeshStandardMaterial({
       color: 0xffd700,
-      emissive: 0xb45309,
-      emissiveIntensity: 0.45,
-      metalness: 0.8,
-      roughness: 0.2
+      emissive: 0xc26d00,
+      emissiveIntensity: 0.5,
+      metalness: 0.85,
+      roughness: 0.18
     });
     for (let i = 0; i < 16; i++) {
       const gem = new THREE.Mesh(gemGeo, gemMat);
       const a = Math.random() * Math.PI * 2;
       const r = 6 + Math.random() * 20;
-      gem.position.set(Math.cos(a) * r, 0.35, Math.sin(a) * r);
+      const baseY = 0.48;
+      gem.position.set(Math.cos(a) * r, baseY, Math.sin(a) * r);
+      gem.userData = { baseY, phase: Math.random() * Math.PI * 2 };
       gem.castShadow = true;
       scene.add(gem);
       gems.push(gem);
@@ -871,48 +855,50 @@
     scene.add(camera);
 
     const handleMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.022, 0.028, 0.55, 10),
-      new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.7 })
+      new THREE.CylinderGeometry(0.02, 0.026, 0.52, 12),
+      new THREE.MeshStandardMaterial({ color: 0x7c4d25, roughness: 0.68 })
     );
     handleMesh.rotation.x = Math.PI / 3;
     toolGroup.add(handleMesh);
 
     const headMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.05, 0.14),
-      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6 })
+      new THREE.BoxGeometry(0.17, 0.045, 0.13),
+      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.55 })
     );
-    headMesh.position.set(0, -0.14, -0.24);
-    headMesh.rotation.x = 0.4;
+    headMesh.position.set(0, -0.13, -0.22);
+    headMesh.rotation.x = 0.35;
     toolGroup.add(headMesh);
 
-    toolGroup.position.set(0.34, -0.30, -0.58);
+    const BASE_TOOL_POS = new THREE.Vector3(0.36, -0.32, -0.58);
+    toolGroup.position.copy(BASE_TOOL_POS);
 
     function updateToolVisual() {
-      const scale = 1 + (state.toolLv - 1) * 0.18;
+      const scale = 1 + (state.toolLv - 1) * 0.16;
       headMesh.scale.set(scale, 1, scale);
-      const colors = [0xd4d4d8, 0x38bdf8, 0xeab308, 0xf97316, 0x10b981, 0xa855f7];
+      const colors = [0xe4e4e7, 0x38bdf8, 0xeab308, 0xf97316, 0x10b981, 0xa855f7];
       headMesh.material.color.setHex(colors[(state.toolLv - 1) % colors.length]);
     }
     updateToolVisual();
 
-    // --- Lightweight Dust Particles ---
+    // --- Dust Particles ---
     const particles = [];
-    const partGeo = new THREE.BoxGeometry(0.07, 0.07, 0.07);
-    const partMat = new THREE.MeshBasicMaterial({ color: 0xd9a76a });
-    for (let i = 0; i < 28; i++) {
+    const partGeo = new THREE.SphereGeometry(0.055, 6, 6);
+    const partMat = new THREE.MeshBasicMaterial({ color: 0xdca968, transparent: true, opacity: 0.85 });
+    for (let i = 0; i < 32; i++) {
       const p = new THREE.Mesh(partGeo, partMat);
       p.visible = false;
       scene.add(p);
-      particles.push({ mesh: p, vel: new THREE.Vector3(), life: 0 });
+      particles.push({ mesh: p, vel: new THREE.Vector3(), life: 0, maxLife: 0.45 });
     }
     let partIdx = 0;
     function spawnDustParticle(pos) {
       const p = particles[partIdx];
       partIdx = (partIdx + 1) % particles.length;
-      p.mesh.position.copy(pos);
-      p.mesh.position.y += 0.1;
-      p.vel.set((Math.random() - 0.5) * 2.2, 1.4 + Math.random() * 1.5, (Math.random() - 0.5) * 2.2);
-      p.life = 0.45;
+      p.mesh.position.set(pos.x, 0.12, pos.z);
+      p.vel.set((Math.random() - 0.5) * 2.4, 1.5 + Math.random() * 1.4, (Math.random() - 0.5) * 2.4);
+      p.maxLife = 0.45;
+      p.life = p.maxLife;
+      p.mesh.scale.setScalar(1);
       p.mesh.visible = true;
     }
 
@@ -920,8 +906,9 @@
     const player = {
       pos: new THREE.Vector3(0, 1.65, 2),
       yaw: 0,
-      pitch: -0.22,
-      bobTimer: 0
+      pitch: -0.24,
+      bobTimer: 0,
+      sweepAnim: 0
     };
 
     let moveInput = { x: 0, y: 0 };
@@ -979,7 +966,7 @@
     joyZone.addEventListener('touchend', resetJoy);
     joyZone.addEventListener('touchcancel', resetJoy);
 
-    // Touch Look on Canvas
+    // Touch Look
     let lookTouchId = null;
     let lastLookX = 0, lastLookY = 0;
 
@@ -1014,7 +1001,7 @@
     canvas.addEventListener('touchend', endLook);
     canvas.addEventListener('touchcancel', endLook);
 
-    // Desktop Mouse & Keyboard Support
+    // Desktop Mouse & Keyboard
     const keys = {};
     window.addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code === 'Space') isSweeping = true; });
     window.addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'Space') isSweeping = false; });
@@ -1047,7 +1034,7 @@
       }
     });
 
-    // --- UI & Shop Logic ---
+    // --- UI & Shop ---
     function showFloat(text) {
       const el = document.createElement('div');
       el.className = 'float-msg';
@@ -1136,8 +1123,6 @@
       }
     });
 
-    // Sell at Tent
-    const actionHint = document.getElementById('action-hint');
     function sellSand() {
       if (state.bag > 0.01) {
         const earned = Math.max(1, Math.round(state.bag * 12));
@@ -1147,62 +1132,70 @@
         showFloat(`+${earned} 💰 تم البيع!`);
       }
     }
-    actionHint.addEventListener('click', sellSand);
 
-    // --- Raycaster for Ground Scrubbing ---
+    // --- Smooth Dust Cleaning on DataTexture ---
     const raycaster = new THREE.Raycaster();
     const centerNDC = new THREE.Vector2(0, 0);
-    let dustNeedsUpdate = false;
+    let dustDirty = false;
+    let remainingDustSum = totalDustInitial;
 
-    function cleanAtPoint(wx, wz, radius, power) {
+    function cleanDustSmooth(wx, wz, radius, strength) {
       const maxBag = getMaxBag();
       if (state.bag >= maxBag) return false;
 
-      const minGx = Math.max(0, Math.floor((wx - radius + SECTOR_SIZE / 2) / CELL_SIZE));
-      const maxGx = Math.min(GRID_RES - 1, Math.floor((wx + radius + SECTOR_SIZE / 2) / CELL_SIZE));
-      const minGz = Math.max(0, Math.floor((wz - radius + SECTOR_SIZE / 2) / CELL_SIZE));
-      const maxGz = Math.min(GRID_RES - 1, Math.floor((wz + radius + SECTOR_SIZE / 2) / CELL_SIZE));
+      const gxCenter = ((wx / SECTOR_SIZE) + 0.5) * DUST_RES;
+      const gzCenter = ((wz / SECTOR_SIZE) + 0.5) * DUST_RES;
+      const rCells = (radius / SECTOR_SIZE) * DUST_RES;
 
-      let cleanedAny = false;
-      for (let gz = minGz; gz <= maxGz; gz++) {
-        for (let gx = minGx; gx <= maxGx; gx++) {
-          const idx = gz * GRID_RES + gx;
-          if (dustData[idx] <= 0.02) continue;
+      const minX = Math.max(0, Math.floor(gxCenter - rCells));
+      const maxX = Math.min(DUST_RES - 1, Math.ceil(gxCenter + rCells));
+      const minZ = Math.max(0, Math.floor(gzCenter - rCells));
+      const maxZ = Math.min(DUST_RES - 1, Math.ceil(gzCenter + rCells));
 
-          const cx = (gx - GRID_RES / 2 + 0.5) * CELL_SIZE;
-          const cz = (gz - GRID_RES / 2 + 0.5) * CELL_SIZE;
-          if (Math.hypot(cx - wx, cz - wz) <= radius) {
-            const removed = Math.min(dustData[idx], power);
-            dustData[idx] -= removed;
-            state.bag = Math.min(maxBag, state.bag + removed * 0.25);
-            cleanedAny = true;
-
-            if (dustData[idx] <= 0.02) {
-              dustData[idx] = 0;
-              dummy.scale.set(0, 0, 0);
-            } else {
-              dummy.position.set(cx, 0.04 * dustData[idx], cz);
-              dummy.scale.set(1, dustData[idx], 1);
+      let cleaned = false;
+      for (let z = minZ; z <= maxZ; z++) {
+        for (let x = minX; x <= maxX; x++) {
+          const d = Math.hypot(x - gxCenter, z - gzCenter);
+          if (d <= rCells) {
+            const pIdx = (z * DUST_RES + x) * 4 + 3;
+            const curA = dustAlphaArray[pIdx];
+            if (curA > 0) {
+              const falloff = 1 - d / rCells;
+              const removeAmt = Math.min(curA, Math.ceil(strength * falloff * 255));
+              if (removeAmt > 0) {
+                dustAlphaArray[pIdx] = curA - removeAmt;
+                state.bag = Math.min(maxBag, state.bag + (removeAmt / 255) * 0.04);
+                cleaned = true;
+                dustDirty = true;
+              }
             }
-            dummy.updateMatrix();
-            dustMesh.setMatrixAt(idx, dummy.matrix);
-            dustNeedsUpdate = true;
           }
         }
       }
-      return cleanedAny;
+      return cleaned;
     }
 
-    // --- Main Game Loop ---
+    function recomputeCleanPercent() {
+      let sum = 0;
+      for (let i = 3; i < dustAlphaArray.length; i += 4) {
+        sum += dustAlphaArray[i];
+      }
+      remainingDustSum = sum;
+      return totalDustInitial > 0 ? Math.min(100, Math.max(0, (1 - sum / totalDustInitial) * 100)) : 100;
+    }
+
+    // --- Main Loop ---
     const clock = new THREE.Clock();
     let botTimer = 0;
     let saveTimer = 0;
+    let cleanPctCache = 0;
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
 
-      // Keyboard movement merge
+      // Movement
       let kx = moveInput.x;
       let ky = moveInput.y;
       if (keys['KeyW'] || keys['ArrowUp']) ky = -1;
@@ -1210,8 +1203,7 @@
       if (keys['KeyA'] || keys['ArrowLeft']) kx = -1;
       if (keys['KeyD'] || keys['ArrowRight']) kx = 1;
 
-      // Move Player
-      const baseSpeed = 5.5 + (state.speedLv - 1) * 0.9;
+      const baseSpeed = 5.6 + (state.speedLv - 1) * 0.9;
       const moveSpeed = turboActive ? baseSpeed * 1.55 : baseSpeed;
       const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
       const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
@@ -1220,23 +1212,33 @@
         .addScaledVector(forward, -ky)
         .addScaledVector(right, kx);
 
-      if (moveVec.lengthSq() > 0.001) {
+      const isMoving = moveVec.lengthSq() > 0.001;
+      if (isMoving) {
         moveVec.normalize().multiplyScalar(moveSpeed * dt);
         player.pos.add(moveVec);
         player.pos.x = Math.max(-27, Math.min(27, player.pos.x));
         player.pos.z = Math.max(-27, Math.min(27, player.pos.z));
-        player.bobTimer += dt * 10;
+        player.bobTimer += dt * (turboActive ? 14 : 10);
       } else {
         player.bobTimer = 0;
       }
 
       camera.position.set(
         player.pos.x,
-        player.pos.y + Math.sin(player.bobTimer) * 0.04,
+        player.pos.y + Math.sin(player.bobTimer) * 0.045,
         player.pos.z
       );
       camera.rotation.y = player.yaw;
       camera.rotation.x = player.pitch;
+
+      // Keep sky & sun relative to player
+      skyDome.position.set(player.pos.x, 0, player.pos.z);
+
+      // Sell Ring Pulse Animation
+      if (sellRing) {
+        const pulse = 1 + Math.sin(elapsed * 4) * 0.06;
+        sellRing.scale.set(pulse, pulse, 1);
+      }
 
       // Turbo Timers
       if (turboActive) {
@@ -1245,43 +1247,53 @@
       }
       if (turboCooldown > 0) turboCooldown = Math.max(0, turboCooldown - dt);
 
-      // Sweep / Scrubbing Action
+      // Scrubbing Raycast
       const crosshair = document.getElementById('crosshair');
       let scrubbingNow = false;
 
       if (isSweeping || turboActive) {
         raycaster.setFromCamera(centerNDC, camera);
         const hits = raycaster.intersectObject(ground);
-        if (hits.length > 0 && hits[0].distance < 5.5) {
+        if (hits.length > 0 && hits[0].distance < 5.6) {
           const hitPt = hits[0].point;
-          const radius = (1.1 + (state.toolLv - 1) * 0.35) * (turboActive ? 1.5 : 1);
-          const power = (2.6 + (state.toolLv - 1) * 0.8) * dt * (turboActive ? 2 : 1);
-          scrubbingNow = cleanAtPoint(hitPt.x, hitPt.z, radius, power);
-          if (scrubbingNow && Math.random() < 0.45) spawnDustParticle(hitPt);
+          const radius = (1.25 + (state.toolLv - 1) * 0.35) * (turboActive ? 1.5 : 1);
+          const strength = (1.45 + (state.toolLv - 1) * 0.45) * dt * (turboActive ? 1.9 : 1);
+          scrubbingNow = cleanDustSmooth(hitPt.x, hitPt.z, radius, strength);
+          if (scrubbingNow && Math.random() < 0.55) spawnDustParticle(hitPt);
         }
       }
 
-      if (dustNeedsUpdate) {
-        dustMesh.instanceMatrix.needsUpdate = true;
-        dustNeedsUpdate = false;
+      if (dustDirty) {
+        dustDataTex.needsUpdate = true;
+        dustDirty = false;
+        cleanPctCache = recomputeCleanPercent();
       }
 
-      // Viewmodel Animation
+      // Viewmodel Realistic Scrubbing & Walk Bob Animation
       if (scrubbingNow || isSweeping) {
+        player.sweepAnim += dt * (turboActive ? 22 : 15);
         crosshair.classList.add('active');
-        toolGroup.position.x = 0.30 + Math.sin(performance.now() * 0.022) * 0.09;
-        toolGroup.rotation.z = Math.sin(performance.now() * 0.022) * 0.28;
+        toolGroup.position.x = BASE_TOOL_POS.x - 0.05 + Math.sin(player.sweepAnim) * 0.11;
+        toolGroup.position.y = BASE_TOOL_POS.y + Math.abs(Math.cos(player.sweepAnim)) * 0.035;
+        toolGroup.rotation.z = Math.sin(player.sweepAnim) * 0.32;
+        toolGroup.rotation.x = Math.cos(player.sweepAnim) * 0.14;
       } else {
         crosshair.classList.remove('active');
-        toolGroup.position.x += (0.34 - toolGroup.position.x) * 10 * dt;
-        toolGroup.rotation.z += (0 - toolGroup.rotation.z) * 10 * dt;
+        const bobX = isMoving ? Math.cos(player.bobTimer * 0.5) * 0.02 : 0;
+        const bobY = isMoving ? Math.abs(Math.sin(player.bobTimer * 0.5)) * 0.02 : 0;
+        const lerpRate = 1 - Math.exp(-12 * dt);
+        toolGroup.position.x += (BASE_TOOL_POS.x + bobX - toolGroup.position.x) * lerpRate;
+        toolGroup.position.y += (BASE_TOOL_POS.y - bobY - toolGroup.position.y) * lerpRate;
+        toolGroup.rotation.z += (0 - toolGroup.rotation.z) * lerpRate;
+        toolGroup.rotation.x += (0 - toolGroup.rotation.x) * lerpRate;
       }
 
-      // Gems Collection
+      // Gems Float & Spin Animation
       for (const gem of gems) {
         if (!gem.visible) continue;
-        gem.rotation.y += dt * 2.2;
-        if (gem.position.distanceTo(player.pos) < 2.1) {
+        gem.rotation.y += dt * 2.4;
+        gem.position.y = gem.userData.baseY + Math.sin(elapsed * 3.2 + gem.userData.phase) * 0.12;
+        if (gem.position.distanceTo(player.pos) < 2.15) {
           gem.visible = false;
           const bonus = 5 + state.toolLv * 2;
           state.coins += bonus;
@@ -1289,13 +1301,13 @@
           setTimeout(() => {
             const a = Math.random() * Math.PI * 2;
             const r = 7 + Math.random() * 19;
-            gem.position.set(Math.cos(a) * r, 0.35, Math.sin(a) * r);
+            gem.position.set(Math.cos(a) * r, gem.userData.baseY, Math.sin(a) * r);
             gem.visible = true;
           }, 12000);
         }
       }
 
-      // Passive Bots Income
+      // Bots Income
       if (state.bots > 0) {
         botTimer += dt;
         if (botTimer >= 1.5) {
@@ -1304,39 +1316,35 @@
         }
       }
 
-      // Particles Update
+      // Particles Animation
       for (const p of particles) {
         if (!p.mesh.visible) continue;
         p.life -= dt;
         if (p.life <= 0) { p.mesh.visible = false; continue; }
-        p.vel.y -= 4.5 * dt;
+        p.vel.y -= 5.2 * dt;
         p.mesh.position.addScaledVector(p.vel, dt);
+        const ratio = Math.max(0, p.life / p.maxLife);
+        p.mesh.scale.setScalar(ratio);
       }
 
-      // Tent Proximity Auto-Sell
+      // Tent Auto-Sell
       const distToSell = Math.hypot(player.pos.x - TENT_POS.x, player.pos.z - (TENT_POS.z + 3.4));
       if (distToSell < 3.4 && state.bag > 0.01) {
-        actionHint.style.display = 'block';
         sellSand();
-      } else {
-        actionHint.style.display = 'none';
       }
 
-      // Calculate Clean %
-      let remaining = 0;
-      for (let i = 0; i < dustData.length; i++) remaining += dustData[i];
-      const cleanPct = totalDustInitial > 0 ? Math.min(100, Math.max(0, (1 - remaining / totalDustInitial) * 100)) : 100;
-      if (cleanPct >= 99.2) {
+      if (cleanPctCache >= 99.0) {
         state.coins += 50;
         showFloat('🎉 نظّفت الصحراء! +50 💰');
-        initDust();
+        resetDustLayer();
+        cleanPctCache = 0;
       }
 
-      // Update HUD
+      // HUD Updates
       const maxBag = getMaxBag();
       document.getElementById('weight-display').textContent = `${state.bag.toFixed(2)} / ${maxBag} KG`;
       document.getElementById('weight-fill').style.width = `${Math.min(100, (state.bag / maxBag) * 100)}%`;
-      document.getElementById('clean-display').textContent = `${cleanPct.toFixed(1)}%`;
+      document.getElementById('clean-display').textContent = `${cleanPctCache.toFixed(1)}%`;
       document.getElementById('coins-display').textContent = `${state.coins} 💰`;
       document.getElementById('shop-dist').textContent = `⛺ الخيمة: ${Math.round(distToSell)}m`;
 
@@ -1354,7 +1362,6 @@
         turboBtn.textContent = '⚡ تيربو جاهز';
       }
 
-      // Compass Direction
       const deg = ((-player.yaw * 180 / Math.PI) % 360 + 360) % 360;
       const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
       const idx = Math.round(deg / 45) % 8;
