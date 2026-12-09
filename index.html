@@ -30,48 +30,25 @@
       height: 100%;
       display: block;
       z-index: 1;
+      cursor: crosshair;
     }
 
-    /* Debug Error Box */
-    #debug-error-box {
+    /* Pointer Lock Hint for PC */
+    #lock-hint {
       position: fixed;
-      top: 68px;
+      top: 56%;
       left: 50%;
       transform: translateX(-50%);
-      width: min(92vw, 520px);
-      max-height: 42vh;
-      overflow: auto;
-      background: rgba(127, 29, 29, 0.95);
-      border: 2px solid #fca5a5;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid #f97316;
       color: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: monospace;
-      font-size: 11px;
-      z-index: 999;
-      display: none;
-      user-select: text;
-      -webkit-user-select: text;
-      touch-action: pan-y;
-    }
-
-    #debug-error-box .err-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: #fde047;
-    }
-
-    #debug-error-box button {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid #fecaca;
-      color: #fff;
-      border-radius: 5px;
-      padding: 2px 8px;
-      font-size: 10px;
-      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
 
     /* Crosshair */
@@ -79,19 +56,19 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       transform: translate(-50%, -50%);
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.92);
       border-radius: 50%;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.65);
       pointer-events: none;
       z-index: 8;
-      transition: transform 0.1s ease, border-color 0.1s ease;
+      transition: transform 0.08s ease, border-color 0.08s ease;
     }
 
     #crosshair.active {
-      transform: translate(-50%, -50%) scale(1.45);
+      transform: translate(-50%, -50%) scale(1.4);
       border-color: #f97316;
     }
 
@@ -101,7 +78,7 @@
       inset: 0;
       z-index: 10;
       pointer-events: none;
-      padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -121,27 +98,28 @@
     }
 
     .hud-chip-btn {
-      background: rgba(18, 20, 24, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(18, 20, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #f8fafc;
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
+    .hud-chip-btn:hover { border-color: #f97316; }
     .hud-chip-btn:active { transform: scale(0.95); }
 
     .compass-ruler {
       flex: 1;
-      max-width: 340px;
-      margin: 0 10px;
+      max-width: 360px;
+      margin: 0 12px;
       text-align: center;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .ruler-ticks {
@@ -165,10 +143,10 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      background: rgba(18, 20, 24, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(18, 20, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 12px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       color: #fff;
     }
 
@@ -200,35 +178,19 @@
       line-height: 1.15;
     }
 
-    .sector-id {
-      font-size: 9px;
-      font-weight: 700;
-      color: #cbd5e1;
-      letter-spacing: 0.6px;
-    }
-
-    .sector-pct {
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .sector-sub {
-      font-size: 8px;
-      font-weight: 700;
-      color: #94a3b8;
-      letter-spacing: 0.8px;
-    }
+    .sector-id { font-size: 9px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.6px; }
+    .sector-pct { font-size: 16px; font-weight: 900; color: #ffffff; }
+    .sector-sub { font-size: 8px; font-weight: 700; color: #94a3b8; letter-spacing: 0.8px; }
 
     #section-banner {
       position: fixed;
       top: 22%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       border: 2px solid #22c55e;
       color: #4ade80;
-      padding: 10px 22px;
+      padding: 10px 24px;
       border-radius: 10px;
       font-size: 16px;
       font-weight: 900;
@@ -262,9 +224,9 @@
     .tank-visual {
       width: 24px;
       height: 54px;
-      border: 2px solid rgba(255, 255, 255, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.78);
       border-radius: 6px;
-      background: rgba(15, 18, 22, 0.7);
+      background: rgba(15, 18, 22, 0.72);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -278,11 +240,7 @@
       transition: height 0.12s ease;
     }
 
-    .tank-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .tank-info { display: flex; flex-direction: column; gap: 3px; }
 
     .tool-tag {
       background: #f59e0b;
@@ -304,11 +262,7 @@
       line-height: 1;
     }
 
-    .weight-readout span {
-      font-size: 12px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
+    .weight-readout span { font-size: 12px; font-weight: 700; color: #e2e8f0; }
 
     .center-dock {
       display: flex;
@@ -319,30 +273,26 @@
     }
 
     .tool-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: rgba(18, 20, 24, 0.72);
+      background: rgba(18, 20, 24, 0.76);
       border: 2.5px solid #f97316;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      font-size: 21px;
     }
 
-    .action-pills {
-      display: flex;
-      gap: 6px;
-    }
+    .action-pills { display: flex; gap: 6px; }
 
     .mini-key {
-      background: rgba(15, 18, 22, 0.8);
+      background: rgba(15, 18, 22, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #f1f5f9;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -352,7 +302,7 @@
       color: #0f172a;
       padding: 0 4px;
       border-radius: 3px;
-      margin-right: 3px;
+      margin-right: 4px;
     }
 
     .bottom-right-stack {
@@ -363,31 +313,22 @@
       pointer-events: auto;
     }
 
-    .touch-controls-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     #sweep-btn {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fb923c, #ea580c);
       border: 3px solid rgba(255, 255, 255, 0.85);
       color: #fff;
-      font-size: 26px;
-      display: flex;
+      font-size: 25px;
+      display: none; /* Shown on touch devices */
       align-items: center;
       justify-content: center;
       box-shadow: 0 6px 18px rgba(234, 88, 12, 0.5);
       cursor: pointer;
     }
 
-    #sweep-btn.pressing {
-      transform: scale(0.9);
-      background: #c2410c;
-    }
+    #sweep-btn.pressing { transform: scale(0.9); background: #c2410c; }
 
     .money-readout {
       display: flex;
@@ -413,6 +354,7 @@
       justify-content: center;
     }
 
+    /* Touch Joystick (Hidden on Desktop PC) */
     #joystick-zone {
       position: fixed;
       left: 16px;
@@ -425,6 +367,7 @@
       z-index: 12;
       pointer-events: auto;
       touch-action: none;
+      display: none;
     }
 
     #joystick-knob {
@@ -439,6 +382,13 @@
       pointer-events: none;
     }
 
+    @media (pointer: coarse) {
+      #joystick-zone { display: block; }
+      #sweep-btn { display: flex; }
+      #lock-hint { display: none !important; }
+    }
+
+    /* Supply Terminal Modal */
     #shop-modal {
       position: fixed;
       inset: 0;
@@ -455,7 +405,7 @@
       border: 2px solid #f97316;
       border-radius: 14px;
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       padding: 16px;
       color: #f8fafc;
     }
@@ -469,12 +419,7 @@
       margin-bottom: 12px;
     }
 
-    .terminal-head h3 {
-      margin: 0;
-      font-size: 16px;
-      color: #fb923c;
-      letter-spacing: 0.5px;
-    }
+    .terminal-head h3 { margin: 0; font-size: 16px; color: #fb923c; letter-spacing: 0.5px; }
 
     .close-btn {
       background: rgba(255,255,255,0.1);
@@ -542,23 +487,16 @@
 
   <canvas id="game-canvas"></canvas>
   <div id="crosshair"></div>
+  <div id="lock-hint">اضغط داخل الشاشة لإخفاء الماوس والتحكم بالكاميرا (WASD للمشي • كليك يسار للكنس • Tab للمتجر)</div>
   <div id="section-banner">SECTION COMPLETE<br><span style="font-size:12px;color:#fff">+15.00 $ BONUS</span></div>
-
-  <div id="debug-error-box">
-    <div class="err-head">
-      <span>⚠️ Runtime / Script Error</span>
-      <button id="hide-err-btn">Hide</button>
-    </div>
-    <div id="debug-error-list"></div>
-  </div>
 
   <div id="joystick-zone"><div id="joystick-knob"></div></div>
 
   <div id="hud">
     <div class="top-hud">
       <div class="top-left-btns">
-        <button class="hud-chip-btn" id="open-shop-btn">🛠️ SUPPLY</button>
-        <button class="hud-chip-btn" id="sell-now-btn">📦 DEPOT</button>
+        <button class="hud-chip-btn" id="open-shop-btn">🛠️ SUPPLY [Tab]</button>
+        <button class="hud-chip-btn" id="sell-now-btn">📦 DEPOT [F]</button>
       </div>
 
       <div class="compass-ruler">
@@ -598,9 +536,7 @@
       </div>
 
       <div class="bottom-right-stack">
-        <div class="touch-controls-row">
-          <button id="sweep-btn" aria-label="Clean">🪥</button>
-        </div>
+        <button id="sweep-btn" aria-label="Clean">🪥</button>
         <div class="money-readout">
           <span id="coins-text">0.00</span>
           <div class="coin-badge">$</div>
@@ -650,849 +586,870 @@
     </div>
   </div>
 
-  <script>
-    // --- On-Screen Error Catcher ---
-    (function setupErrorDisplay() {
-      const box = document.getElementById('debug-error-box');
-      const list = document.getElementById('debug-error-list');
-      const hideBtn = document.getElementById('hide-err-btn');
-      hideBtn.addEventListener('click', () => { box.style.display = 'none'; });
-
-      window.showScriptError = function(msg) {
-        box.style.display = 'block';
-        const line = document.createElement('div');
-        line.style.marginBottom = '6px';
-        line.style.borderBottom = '1px solid rgba(255,255,255,0.2)';
-        line.style.paddingBottom = '4px';
-        line.textContent = msg;
-        list.appendChild(line);
-      };
-
-      window.onerror = function(message, source, lineno, colno, error) {
-        const detail = `${message} (Line ${lineno}:${colno})${error && error.stack ? '\n' + error.stack.split('\n')[1] : ''}`;
-        window.showScriptError(detail);
-      };
-
-      window.addEventListener('unhandledrejection', function(event) {
-        const reason = event.reason && (event.reason.message || String(event.reason));
-        window.showScriptError('Promise Error: ' + reason);
-      });
-    })();
-  </script>
-
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onerror="
     const fb = document.createElement('script');
     fb.src = 'https://unpkg.com/three@0.128.0/build/three.min.js';
-    fb.onerror = () => window.showScriptError('Failed to load Three.js from both jsdelivr and unpkg.');
     document.head.appendChild(fb);
   "></script>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
+      if (!window.THREE) return;
+
+      const SAVE_KEY = 'moon_sweepers_desert_v1';
+      const TOOLS = [
+        { name: 'TOOTHBRUSH', icon: '🪥', radius: 0.65, power: 1.4, color: 0xf97316 },
+        { name: 'NAIL BRUSH', icon: '🧽', radius: 1.05, power: 2.1, color: 0x38bdf8 },
+        { name: 'HAND BRUSH', icon: '🧹', radius: 1.45, power: 2.9, color: 0xeab308 },
+        { name: 'HEAVY BROOM', icon: '🪠', radius: 1.95, power: 3.8, color: 0x22c55e },
+        { name: 'SAND VACUUM', icon: '🌪️', radius: 2.55, power: 5.0, color: 0xa855f7 }
+      ];
+
+      let state = {
+        coins: 0,
+        dust: 0,
+        capsules: 0,
+        toolIdx: 0,
+        tankLv: 1,
+        speedLv: 1,
+        bots: 0
+      };
       try {
-        if (!window.THREE) {
-          window.showScriptError('THREE global is undefined. Check network/CDN access.');
+        const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+        if (saved) state = { ...state, ...saved };
+      } catch (e) {}
+
+      function saveState() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function getMaxDust() { return +(0.50 + (state.tankLv - 1) * 0.45).toFixed(2); }
+      function getToolCost() { return +(10 * Math.pow(1.85, state.toolIdx)).toFixed(2); }
+      function getTankCost() { return +(8 * Math.pow(1.65, state.tankLv - 1)).toFixed(2); }
+      function getBotCost() { return +(25 * Math.pow(1.9, state.bots)).toFixed(2); }
+      function getSpeedCost() { return +(12 * Math.pow(1.65, state.speedLv - 1)).toFixed(2); }
+
+      // --- Three.js Setup ---
+      const canvas = document.getElementById('game-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+
+      const scene = new THREE.Scene();
+      const FOG_COLOR = 0xdcb482;
+      scene.background = new THREE.Color(FOG_COLOR);
+      scene.fog = new THREE.FogExp2(FOG_COLOR, 0.012);
+
+      const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 180);
+      camera.rotation.order = 'YXZ';
+
+      function onResize() {
+        const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        camera.aspect = Math.max(0.1, w / Math.max(1, h));
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      window.addEventListener('resize', onResize);
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
+      onResize();
+
+      // Sky Dome
+      const skyCanvas = document.createElement('canvas');
+      skyCanvas.width = 32; skyCanvas.height = 256;
+      const sCtx = skyCanvas.getContext('2d');
+      const grad = sCtx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0.0, '#3b7ab8');
+      grad.addColorStop(0.5, '#95bedc');
+      grad.addColorStop(0.85, '#e8c696');
+      grad.addColorStop(1.0, '#dcb482');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, 32, 256);
+
+      const skyDome = new THREE.Mesh(
+        new THREE.SphereGeometry(140, 20, 14),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas), side: THREE.BackSide, fog: false })
+      );
+      scene.add(skyDome);
+
+      // Lighting
+      scene.add(new THREE.HemisphereLight(0xfff8eb, 0xb07c44, 0.88));
+      const sun = new THREE.DirectionalLight(0xffe6ba, 1.35);
+      sun.position.set(26, 40, -22);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.near = 5;
+      sun.shadow.camera.far = 110;
+      sun.shadow.camera.left = -35;
+      sun.shadow.camera.right = 35;
+      sun.shadow.camera.top = 35;
+      sun.shadow.camera.bottom = -35;
+      sun.shadow.bias = -0.0005;
+      scene.add(sun);
+
+      // Sand Base Texture
+      function buildSandTexture() {
+        const size = 512;
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const i = (y * size + x) * 4;
+            const u = (x / size) * Math.PI * 2;
+            const v = (y / size) * Math.PI * 2;
+            const ripple = Math.sin(v * 14 + Math.sin(u * 3) * 1.1) * 0.5 + 0.5;
+            const grain = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1);
+            const shade = ripple * 14 + grain * 10;
+            img.data[i] = Math.min(255, 224 + shade);
+            img.data[i + 1] = Math.min(255, 184 + shade * 0.85);
+            img.data[i + 2] = Math.min(255, 128 + shade * 0.65);
+            img.data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(18, 18);
+        return tex;
+      }
+
+      const baseSandTex = buildSandTexture();
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(160, 160),
+        new THREE.MeshStandardMaterial({ map: baseSandTex, roughness: 0.9 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // --- Hexagonal Sectors ---
+      const HEX_RADIUS = 5.4;
+      const HEX_RES = 40;
+      const hexSectors = [];
+      const DEPOT_POS = new THREE.Vector3(0, 0, -10);
+
+      function createHexSector(cx, cz, index) {
+        const size = HEX_RADIUS * 2;
+        const data = new Uint8Array(HEX_RES * HEX_RES * 4);
+        let initialDust = 0;
+
+        for (let py = 0; py < HEX_RES; py++) {
+          for (let px = 0; px < HEX_RES; px++) {
+            const idx = (py * HEX_RES + px) * 4;
+            const nx = (px / (HEX_RES - 1) - 0.5) * 2;
+            const ny = (py / (HEX_RES - 1) - 0.5) * 2;
+            const ax = Math.abs(nx);
+            const ay = Math.abs(ny);
+            const insideHex = (ay <= 0.866) && (ax * 0.866 + ay * 0.5 <= 0.866);
+
+            let alpha = 0;
+            if (insideHex) {
+              const noise = 0.78 + 0.22 * Math.sin(px * 0.45) * Math.cos(py * 0.45);
+              alpha = Math.floor(215 * noise);
+              initialDust += alpha;
+            }
+
+            data[idx] = 132;
+            data[idx + 1] = 92;
+            data[idx + 2] = 54;
+            data[idx + 3] = alpha;
+          }
+        }
+
+        const tex = new THREE.DataTexture(data, HEX_RES, HEX_RES, THREE.RGBAFormat);
+        tex.magFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearFilter;
+        tex.needsUpdate = true;
+
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(size, size),
+          new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.96, depthWrite: false })
+        );
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(cx, 0.015, cz);
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+
+        const borderPts = [];
+        for (let i = 0; i <= 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          borderPts.push(new THREE.Vector3(cx + Math.cos(a) * HEX_RADIUS * 0.98, 0.03, cz + Math.sin(a) * HEX_RADIUS * 0.98));
+        }
+        const borderMat = new THREE.LineBasicMaterial({ color: 0xf59e0b });
+        const borderLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPts), borderMat);
+        scene.add(borderLine);
+
+        return {
+          id: index + 1,
+          cx, cz,
+          data, tex, mesh, borderLine, borderMat,
+          initialDust,
+          remainingDust: initialDust,
+          completed: false
+        };
+      }
+
+      const hexCoords = [[0, 0]];
+      const dxStep = HEX_RADIUS * 1.52;
+      const dzStep = HEX_RADIUS * 1.75;
+      for (let ring = 1; ring <= 2; ring++) {
+        for (let q = -ring; q <= ring; q++) {
+          for (let r = -ring; r <= ring; r++) {
+            if (Math.abs(q + r) <= ring && !(q === 0 && r === 0)) {
+              const x = q * dxStep;
+              const z = (r + q * 0.5) * dzStep;
+              if (Math.hypot(x - DEPOT_POS.x, z - DEPOT_POS.z) > 6.5) {
+                hexCoords.push([x, z]);
+              }
+            }
+          }
+        }
+      }
+      hexCoords.forEach(([x, z]) => {
+        if (Math.hypot(x - DEPOT_POS.x, z - DEPOT_POS.z) > 6.0) {
+          hexSectors.push(createHexSector(x, z, hexSectors.length));
+        }
+      });
+
+      // Depot Station
+      function buildDepotStation() {
+        const group = new THREE.Group();
+        group.position.copy(DEPOT_POS);
+
+        const pad = new THREE.Mesh(
+          new THREE.CylinderGeometry(4.2, 4.5, 0.3, 8),
+          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7, metalness: 0.3 })
+        );
+        pad.position.y = 0.15;
+        pad.receiveShadow = true;
+        pad.castShadow = true;
+        group.add(pad);
+
+        const cabin = new THREE.Mesh(
+          new THREE.BoxGeometry(3.4, 2.8, 3.0),
+          new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 })
+        );
+        cabin.position.set(0, 1.65, -0.8);
+        cabin.castShadow = true;
+        group.add(cabin);
+
+        const stripe = new THREE.Mesh(
+          new THREE.BoxGeometry(3.46, 0.35, 3.06),
+          new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.4 })
+        );
+        stripe.position.set(0, 2.5, -0.8);
+        group.add(stripe);
+
+        const hopper = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.1, 0.7, 0.9, 12),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
+        );
+        hopper.position.set(0, 0.65, 1.8);
+        hopper.castShadow = true;
+        group.add(hopper);
+
+        const hopperRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.35, 1.65, 28),
+          new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide })
+        );
+        hopperRing.rotation.x = -Math.PI / 2;
+        hopperRing.position.set(0, 0.32, 1.8);
+        group.add(hopperRing);
+
+        scene.add(group);
+      }
+      buildDepotStation();
+
+      // Distant Dunes
+      const duneMat = new THREE.MeshStandardMaterial({ map: baseSandTex, roughness: 0.95 });
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const dune = new THREE.Mesh(new THREE.SphereGeometry(14, 14, 10), duneMat);
+        dune.scale.set(1.8, 0.42, 1.3);
+        dune.position.set(Math.cos(a) * 52, -1.6, Math.sin(a) * 52);
+        scene.add(dune);
+      }
+
+      // --- Connected First-Person Toothbrush / Tool Viewmodel ---
+      const toolGroup = new THREE.Group();
+      camera.add(toolGroup);
+      scene.add(camera);
+
+      // Handle aligned along local -Z
+      const handle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.014, 0.022, 0.48, 12),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 })
+      );
+      handle.rotation.x = Math.PI / 2;
+      handle.position.set(0, 0, -0.04);
+      toolGroup.add(handle);
+
+      const grip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.018, 0.023, 0.18, 12),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 })
+      );
+      grip.rotation.x = Math.PI / 2;
+      grip.position.set(0, 0, 0.08);
+      toolGroup.add(grip);
+
+      // Bristle Head directly attached to tip of handle (z = -0.24)
+      const brushHead = new THREE.Mesh(
+        new THREE.BoxGeometry(0.055, 0.036, 0.10),
+        new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.8 })
+      );
+      brushHead.position.set(0, -0.016, -0.23);
+      toolGroup.add(brushHead);
+
+      const TOOL_REST_POS = new THREE.Vector3(0.32, -0.25, -0.45);
+      toolGroup.position.copy(TOOL_REST_POS);
+      toolGroup.rotation.set(-0.22, 0.12, 0);
+
+      function syncToolAppearance() {
+        const t = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
+        brushHead.material.color.setHex(t.color);
+        const wScale = 1 + state.toolIdx * 0.65;
+        brushHead.scale.set(wScale, 1, 1.1);
+        document.getElementById('tool-tag-name').textContent = t.name;
+        document.getElementById('tool-icon-circle').textContent = t.icon;
+        document.getElementById('sweep-btn').textContent = t.icon;
+      }
+      syncToolAppearance();
+
+      // 3D Robot Vacuums
+      const robotMeshes = [];
+      function spawnRobotMesh() {
+        const bot = new THREE.Group();
+        const body = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.55, 0.6, 0.24, 16),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+        );
+        body.position.y = 0.14;
+        body.castShadow = true;
+        bot.add(body);
+
+        const bumper = new THREE.Mesh(
+          new THREE.TorusGeometry(0.56, 0.05, 8, 16),
+          new THREE.MeshStandardMaterial({ color: 0xf97316 })
+        );
+        bumper.rotation.x = Math.PI / 2;
+        bumper.position.y = 0.12;
+        bot.add(bumper);
+
+        const a = Math.random() * Math.PI * 2;
+        bot.position.set(Math.cos(a) * 6, 0, Math.sin(a) * 6);
+        bot.userData = { angle: a, timer: 0 };
+        scene.add(bot);
+        robotMeshes.push(bot);
+      }
+      for (let i = 0; i < state.bots; i++) spawnRobotMesh();
+
+      // Dust Particles
+      const particles = [];
+      const pGeo = new THREE.BoxGeometry(0.05, 0.05, 0.05);
+      const pMat = new THREE.MeshBasicMaterial({ color: 0xc28e54 });
+      for (let i = 0; i < 24; i++) {
+        const m = new THREE.Mesh(pGeo, pMat);
+        m.visible = false;
+        scene.add(m);
+        particles.push({ mesh: m, vel: new THREE.Vector3(), life: 0 });
+      }
+      let pCursor = 0;
+      function emitDust(pt) {
+        const p = particles[pCursor];
+        pCursor = (pCursor + 1) % particles.length;
+        p.mesh.position.set(pt.x, 0.08, pt.z);
+        p.vel.set((Math.random() - 0.5) * 1.8, 1.2 + Math.random(), (Math.random() - 0.5) * 1.8);
+        p.life = 0.35;
+        p.mesh.visible = true;
+      }
+
+      // --- Fixed Keyboard, Mouse Pointer Lock & Touch Controls ---
+      const player = {
+        pos: new THREE.Vector3(0, 1.65, 2.5),
+        yaw: 0,
+        pitch: -0.28,
+        bob: 0,
+        scrubPhase: 0
+      };
+
+      const activeKeys = new Set();
+      let touchMove = { x: 0, y: 0 };
+      let isCleaning = false;
+      let turboTimer = 0;
+
+      const shopModal = document.getElementById('shop-modal');
+      const lockHint = document.getElementById('lock-hint');
+      const sweepBtn = document.getElementById('sweep-btn');
+
+      function clearAllInputs() {
+        activeKeys.clear();
+        isCleaning = false;
+        sweepBtn.classList.remove('pressing');
+      }
+
+      window.addEventListener('blur', clearAllInputs);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearAllInputs();
+      });
+
+      // Keyboard handling (uses physical e.code so Arabic/English layout never breaks WASD)
+      window.addEventListener('keydown', (e) => {
+        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (e.code === 'Tab') {
+          if (shopModal.style.display === 'flex') {
+            shopModal.style.display = 'none';
+          } else {
+            if (document.pointerLockElement === canvas) document.exitPointerLock();
+            clearAllInputs();
+            refreshShop();
+            shopModal.style.display = 'flex';
+          }
           return;
         }
+        if (shopModal.style.display === 'flex') return;
 
-        // --- Game State & Progression ---
-        const SAVE_KEY = 'moon_sweepers_desert_v1';
-        const TOOLS = [
-          { name: 'TOOTHBRUSH', icon: '🪥', radius: 0.65, power: 1.4, color: 0xf97316 },
-          { name: 'NAIL BRUSH', icon: '🧽', radius: 1.05, power: 2.1, color: 0x38bdf8 },
-          { name: 'HAND BRUSH', icon: '🧹', radius: 1.45, power: 2.9, color: 0xeab308 },
-          { name: 'HEAVY BROOM', icon: '🪠', radius: 1.95, power: 3.8, color: 0x22c55e },
-          { name: 'SAND VACUUM', icon: '🌪️', radius: 2.55, power: 5.0, color: 0xa855f7 }
-        ];
+        activeKeys.add(e.code);
+        if (e.code === 'Space') isCleaning = true;
+        if (e.code === 'KeyQ') packCapsule();
+        if (e.code === 'KeyE') activateTurbo();
+        if (e.code === 'KeyF') depositAtDepot();
+      });
 
-        let state = {
-          coins: 0,
-          dust: 0,
-          capsules: 0,
-          toolIdx: 0,
-          tankLv: 1,
-          speedLv: 1,
-          bots: 0
-        };
-        try {
-          const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-          if (saved) state = { ...state, ...saved };
-        } catch (e) {}
+      window.addEventListener('keyup', (e) => {
+        activeKeys.delete(e.code);
+        if (e.code === 'Space') isCleaning = false;
+      });
 
-        function saveState() {
-          try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+      // Desktop Pointer Lock (Hides cursor & enables smooth FPS look)
+      canvas.addEventListener('mousedown', (e) => {
+        if (shopModal.style.display === 'flex') return;
+        if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
+          canvas.requestPointerLock();
         }
-
-        function getMaxDust() { return +(0.50 + (state.tankLv - 1) * 0.45).toFixed(2); }
-        function getToolCost() { return +(10 * Math.pow(1.85, state.toolIdx)).toFixed(2); }
-        function getTankCost() { return +(8 * Math.pow(1.65, state.tankLv - 1)).toFixed(2); }
-        function getBotCost() { return +(25 * Math.pow(1.9, state.bots)).toFixed(2); }
-        function getSpeedCost() { return +(12 * Math.pow(1.65, state.speedLv - 1)).toFixed(2); }
-
-        // --- Three.js Renderer & Scene ---
-        const canvas = document.getElementById('game-canvas');
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.08;
-
-        const scene = new THREE.Scene();
-        const FOG_COLOR = 0xdcb482;
-        scene.background = new THREE.Color(FOG_COLOR);
-        scene.fog = new THREE.FogExp2(FOG_COLOR, 0.012);
-
-        const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 180);
-        camera.rotation.order = 'YXZ';
-
-        function onResize() {
-          const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-          const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-          camera.aspect = Math.max(0.1, w / Math.max(1, h));
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h, false);
+        if (e.button === 0) {
+          isCleaning = true;
         }
-        window.addEventListener('resize', onResize);
-        if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
-        onResize();
+      });
 
-        // Sky Dome
-        const skyCanvas = document.createElement('canvas');
-        skyCanvas.width = 32; skyCanvas.height = 256;
-        const sCtx = skyCanvas.getContext('2d');
-        const grad = sCtx.createLinearGradient(0, 0, 0, 256);
-        grad.addColorStop(0.0, '#3b7ab8');
-        grad.addColorStop(0.5, '#95bedc');
-        grad.addColorStop(0.85, '#e8c696');
-        grad.addColorStop(1.0, '#dcb482');
-        sCtx.fillStyle = grad;
-        sCtx.fillRect(0, 0, 32, 256);
-
-        const skyDome = new THREE.Mesh(
-          new THREE.SphereGeometry(140, 20, 14),
-          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas), side: THREE.BackSide, fog: false })
-        );
-        scene.add(skyDome);
-
-        // Lighting
-        scene.add(new THREE.HemisphereLight(0xfff8eb, 0xb07c44, 0.88));
-        const sun = new THREE.DirectionalLight(0xffe6ba, 1.35);
-        sun.position.set(26, 40, -22);
-        sun.castShadow = true;
-        sun.shadow.mapSize.set(1024, 1024);
-        sun.shadow.camera.near = 5;
-        sun.shadow.camera.far = 110;
-        sun.shadow.camera.left = -35;
-        sun.shadow.camera.right = 35;
-        sun.shadow.camera.top = 35;
-        sun.shadow.camera.bottom = -35;
-        sun.shadow.bias = -0.0005;
-        scene.add(sun);
-
-        // --- Sand Base Texture ---
-        function buildSandTexture() {
-          const size = 512;
-          const c = document.createElement('canvas');
-          c.width = c.height = size;
-          const ctx = c.getContext('2d');
-          const img = ctx.createImageData(size, size);
-          for (let y = 0; y < size; y++) {
-            for (let x = 0; x < size; x++) {
-              const i = (y * size + x) * 4;
-              const u = (x / size) * Math.PI * 2;
-              const v = (y / size) * Math.PI * 2;
-              const ripple = Math.sin(v * 14 + Math.sin(u * 3) * 1.1) * 0.5 + 0.5;
-              const grain = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1);
-              const shade = ripple * 14 + grain * 10;
-              img.data[i] = Math.min(255, 224 + shade);
-              img.data[i + 1] = Math.min(255, 184 + shade * 0.85);
-              img.data[i + 2] = Math.min(255, 128 + shade * 0.65);
-              img.data[i + 3] = 255;
-            }
-          }
-          ctx.putImageData(img, 0, 0);
-          const tex = new THREE.CanvasTexture(c);
-          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(18, 18);
-          return tex;
+      window.addEventListener('mouseup', (e) => {
+        if (e.button === 0) {
+          isCleaning = false;
+          sweepBtn.classList.remove('pressing');
         }
+      });
 
-        const baseSandTex = buildSandTexture();
-        const ground = new THREE.Mesh(
-          new THREE.PlaneGeometry(160, 160),
-          new THREE.MeshStandardMaterial({ map: baseSandTex, roughness: 0.9 })
-        );
-        ground.rotation.x = -Math.PI / 2;
-        ground.receiveShadow = true;
-        scene.add(ground);
-
-        // --- Hexagonal Sectors System ---
-        const HEX_RADIUS = 5.4;
-        const HEX_RES = 40;
-        const hexSectors = [];
-        const DEPOT_POS = new THREE.Vector3(0, 0, -10);
-
-        function createHexSector(cx, cz, index) {
-          const size = HEX_RADIUS * 2;
-          const data = new Uint8Array(HEX_RES * HEX_RES * 4);
-          let initialDust = 0;
-
-          for (let py = 0; py < HEX_RES; py++) {
-            for (let px = 0; px < HEX_RES; px++) {
-              const idx = (py * HEX_RES + px) * 4;
-              const nx = (px / (HEX_RES - 1) - 0.5) * 2;
-              const ny = (py / (HEX_RES - 1) - 0.5) * 2;
-              const ax = Math.abs(nx);
-              const ay = Math.abs(ny);
-              const insideHex = (ay <= 0.866) && (ax * 0.866 + ay * 0.5 <= 0.866);
-
-              let alpha = 0;
-              if (insideHex) {
-                const noise = 0.78 + 0.22 * Math.sin(px * 0.45) * Math.cos(py * 0.45);
-                alpha = Math.floor(215 * noise);
-                initialDust += alpha;
-              }
-
-              data[idx] = 132;
-              data[idx + 1] = 92;
-              data[idx + 2] = 54;
-              data[idx + 3] = alpha;
-            }
-          }
-
-          const tex = new THREE.DataTexture(data, HEX_RES, HEX_RES, THREE.RGBAFormat);
-          tex.magFilter = THREE.LinearFilter;
-          tex.minFilter = THREE.LinearFilter;
-          tex.needsUpdate = true;
-
-          const mesh = new THREE.Mesh(
-            new THREE.PlaneGeometry(size, size),
-            new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.96, depthWrite: false })
-          );
-          mesh.rotation.x = -Math.PI / 2;
-          mesh.position.set(cx, 0.015, cz);
-          mesh.receiveShadow = true;
-          scene.add(mesh);
-
-          const borderPts = [];
-          for (let i = 0; i <= 6; i++) {
-            const a = (i / 6) * Math.PI * 2;
-            borderPts.push(new THREE.Vector3(cx + Math.cos(a) * HEX_RADIUS * 0.98, 0.03, cz + Math.sin(a) * HEX_RADIUS * 0.98));
-          }
-          const borderMat = new THREE.LineBasicMaterial({ color: 0xf59e0b });
-          const borderLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPts), borderMat);
-          scene.add(borderLine);
-
-          return {
-            id: index + 1,
-            cx, cz,
-            data, tex, mesh, borderLine, borderMat,
-            initialDust,
-            remainingDust: initialDust,
-            completed: false
-          };
+      document.addEventListener('pointerlockchange', () => {
+        const locked = document.pointerLockElement === canvas;
+        lockHint.style.opacity = locked ? '0' : '1';
+        if (!locked) {
+          isCleaning = false;
         }
+      });
 
-        const hexCoords = [[0, 0]];
-        const dxStep = HEX_RADIUS * 1.52;
-        const dzStep = HEX_RADIUS * 1.75;
-        for (let ring = 1; ring <= 2; ring++) {
-          for (let q = -ring; q <= ring; q++) {
-            for (let r = -ring; r <= ring; r++) {
-              if (Math.abs(q + r) <= ring && !(q === 0 && r === 0)) {
-                const x = q * dxStep;
-                const z = (r + q * 0.5) * dzStep;
-                if (Math.hypot(x - DEPOT_POS.x, z - DEPOT_POS.z) > 6.5) {
-                  hexCoords.push([x, z]);
-                }
-              }
-            }
+      document.addEventListener('mousemove', (e) => {
+        if (document.pointerLockElement === canvas) {
+          player.yaw -= e.movementX * 0.0024;
+          player.pitch = Math.max(-1.25, Math.min(0.75, player.pitch - e.movementY * 0.0022));
+        }
+      });
+
+      // Touch Joystick & Look (for Mobile)
+      const joyZone = document.getElementById('joystick-zone');
+      const joyKnob = document.getElementById('joystick-knob');
+      let joyId = null;
+
+      function updateJoy(cx, cy) {
+        const r = joyZone.getBoundingClientRect();
+        const midX = r.left + r.width / 2;
+        const midY = r.top + r.height / 2;
+        const maxR = r.width / 2 - 16;
+        let dx = cx - midX, dy = cy - midY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+        joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+        touchMove.x = dx / maxR;
+        touchMove.y = dy / maxR;
+      }
+
+      joyZone.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const t = e.changedTouches[0];
+        joyId = t.identifier;
+        updateJoy(t.clientX, t.clientY);
+      }, { passive: false });
+
+      joyZone.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        for (const t of e.changedTouches) if (t.identifier === joyId) updateJoy(t.clientX, t.clientY);
+      }, { passive: false });
+
+      const endJoy = (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === joyId) {
+            joyId = null;
+            touchMove.x = 0; touchMove.y = 0;
+            joyKnob.style.transform = 'translate(-50%, -50%)';
           }
         }
-        hexCoords.forEach(([x, z]) => {
-          if (Math.hypot(x - DEPOT_POS.x, z - DEPOT_POS.z) > 6.0) {
-            hexSectors.push(createHexSector(x, z, hexSectors.length));
-          }
-        });
+      };
+      joyZone.addEventListener('touchend', endJoy);
+      joyZone.addEventListener('touchcancel', endJoy);
 
-        // --- Depot Station ---
-        let hopperRing;
-        function buildDepotStation() {
-          const group = new THREE.Group();
-          group.position.copy(DEPOT_POS);
-
-          const pad = new THREE.Mesh(
-            new THREE.CylinderGeometry(4.2, 4.5, 0.3, 8),
-            new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7, metalness: 0.3 })
-          );
-          pad.position.y = 0.15;
-          pad.receiveShadow = true;
-          pad.castShadow = true;
-          group.add(pad);
-
-          const cabin = new THREE.Mesh(
-            new THREE.BoxGeometry(3.4, 2.8, 3.0),
-            new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 })
-          );
-          cabin.position.set(0, 1.65, -0.8);
-          cabin.castShadow = true;
-          group.add(cabin);
-
-          const stripe = new THREE.Mesh(
-            new THREE.BoxGeometry(3.46, 0.35, 3.06),
-            new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.4 })
-          );
-          stripe.position.set(0, 2.5, -0.8);
-          group.add(stripe);
-
-          const hopper = new THREE.Mesh(
-            new THREE.CylinderGeometry(1.1, 0.7, 0.9, 12),
-            new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
-          );
-          hopper.position.set(0, 0.65, 1.8);
-          hopper.castShadow = true;
-          group.add(hopper);
-
-          hopperRing = new THREE.Mesh(
-            new THREE.RingGeometry(1.35, 1.65, 28),
-            new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide })
-          );
-          hopperRing.rotation.x = -Math.PI / 2;
-          hopperRing.position.set(0, 0.32, 1.8);
-          group.add(hopperRing);
-
-          scene.add(group);
+      let lookId = null, lastTouchX = 0, lastTouchY = 0;
+      canvas.addEventListener('touchstart', (e) => {
+        for (const t of e.changedTouches) {
+          if (lookId === null) { lookId = t.identifier; lastTouchX = t.clientX; lastTouchY = t.clientY; }
         }
-        buildDepotStation();
+      }, { passive: true });
 
-        // Distant Dunes
-        const duneMat = new THREE.MeshStandardMaterial({ map: baseSandTex, roughness: 0.95 });
-        for (let i = 0; i < 16; i++) {
-          const a = (i / 16) * Math.PI * 2;
-          const dune = new THREE.Mesh(new THREE.SphereGeometry(14, 14, 10), duneMat);
-          dune.scale.set(1.8, 0.42, 1.3);
-          dune.position.set(Math.cos(a) * 52, -1.6, Math.sin(a) * 52);
-          scene.add(dune);
-        }
-
-        // --- First-Person Tool Viewmodel ---
-        const toolGroup = new THREE.Group();
-        camera.add(toolGroup);
-        scene.add(camera);
-
-        const handle = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.016, 0.024, 0.54, 12),
-          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 })
-        );
-        handle.rotation.x = Math.PI / 2.6;
-        toolGroup.add(handle);
-
-        const grip = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.021, 0.025, 0.22, 12),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 })
-        );
-        grip.rotation.x = Math.PI / 2.6;
-        grip.position.set(0, -0.05, 0.12);
-        toolGroup.add(grip);
-
-        const brushHead = new THREE.Mesh(
-          new THREE.BoxGeometry(0.065, 0.032, 0.11),
-          new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.8 })
-        );
-        brushHead.position.set(0, 0.08, -0.24);
-        brushHead.rotation.x = 0.35;
-        toolGroup.add(brushHead);
-
-        const TOOL_REST_POS = new THREE.Vector3(0.32, -0.26, -0.52);
-        toolGroup.position.copy(TOOL_REST_POS);
-
-        function syncToolAppearance() {
-          const t = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
-          brushHead.material.color.setHex(t.color);
-          const wScale = 1 + state.toolIdx * 0.65;
-          brushHead.scale.set(wScale, 1, 1.1);
-          document.getElementById('tool-tag-name').textContent = t.name;
-          document.getElementById('tool-icon-circle').textContent = t.icon;
-          document.getElementById('sweep-btn').textContent = t.icon;
-        }
-        syncToolAppearance();
-
-        // --- 3D Robot Vacuums ---
-        const robotMeshes = [];
-        function spawnRobotMesh() {
-          const bot = new THREE.Group();
-          const body = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.55, 0.6, 0.24, 16),
-            new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
-          );
-          body.position.y = 0.14;
-          body.castShadow = true;
-          bot.add(body);
-
-          const bumper = new THREE.Mesh(
-            new THREE.TorusGeometry(0.56, 0.05, 8, 16),
-            new THREE.MeshStandardMaterial({ color: 0xf97316 })
-          );
-          bumper.rotation.x = Math.PI / 2;
-          bumper.position.y = 0.12;
-          bot.add(bumper);
-
-          const a = Math.random() * Math.PI * 2;
-          bot.position.set(Math.cos(a) * 6, 0, Math.sin(a) * 6);
-          bot.userData = { angle: a, timer: 0 };
-          scene.add(bot);
-          robotMeshes.push(bot);
-        }
-        for (let i = 0; i < state.bots; i++) spawnRobotMesh();
-
-        // --- Dust Particles ---
-        const particles = [];
-        const pGeo = new THREE.BoxGeometry(0.05, 0.05, 0.05);
-        const pMat = new THREE.MeshBasicMaterial({ color: 0xc28e54 });
-        for (let i = 0; i < 24; i++) {
-          const m = new THREE.Mesh(pGeo, pMat);
-          m.visible = false;
-          scene.add(m);
-          particles.push({ mesh: m, vel: new THREE.Vector3(), life: 0 });
-        }
-        let pCursor = 0;
-        function emitDust(pt) {
-          const p = particles[pCursor];
-          pCursor = (pCursor + 1) % particles.length;
-          p.mesh.position.set(pt.x, 0.08, pt.z);
-          p.vel.set((Math.random() - 0.5) * 1.8, 1.2 + Math.random(), (Math.random() - 0.5) * 1.8);
-          p.life = 0.35;
-          p.mesh.visible = true;
-        }
-
-        // --- Controls ---
-        const player = {
-          pos: new THREE.Vector3(0, 1.65, 2.5),
-          yaw: 0,
-          pitch: -0.28,
-          bob: 0,
-          scrubPhase: 0
-        };
-
-        let moveVecInput = { x: 0, y: 0 };
-        let isCleaning = false;
-        let turboTimer = 0;
-
-        const joyZone = document.getElementById('joystick-zone');
-        const joyKnob = document.getElementById('joystick-knob');
-        let joyId = null;
-
-        function updateJoy(cx, cy) {
-          const r = joyZone.getBoundingClientRect();
-          const midX = r.left + r.width / 2;
-          const midY = r.top + r.height / 2;
-          const maxR = r.width / 2 - 16;
-          let dx = cx - midX, dy = cy - midY;
-          const dist = Math.hypot(dx, dy);
-          if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-          joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-          moveVecInput.x = dx / maxR;
-          moveVecInput.y = dy / maxR;
-        }
-
-        joyZone.addEventListener('touchstart', (e) => {
-          e.preventDefault();
-          const t = e.changedTouches[0];
-          joyId = t.identifier;
-          updateJoy(t.clientX, t.clientY);
-        }, { passive: false });
-
-        joyZone.addEventListener('touchmove', (e) => {
-          e.preventDefault();
-          for (const t of e.changedTouches) if (t.identifier === joyId) updateJoy(t.clientX, t.clientY);
-        }, { passive: false });
-
-        const endJoy = (e) => {
-          for (const t of e.changedTouches) {
-            if (t.identifier === joyId) {
-              joyId = null;
-              moveVecInput.x = 0; moveVecInput.y = 0;
-              joyKnob.style.transform = 'translate(-50%, -50%)';
-            }
-          }
-        };
-        joyZone.addEventListener('touchend', endJoy);
-        joyZone.addEventListener('touchcancel', endJoy);
-
-        let lookId = null, lastX = 0, lastY = 0;
-        canvas.addEventListener('touchstart', (e) => {
-          for (const t of e.changedTouches) {
-            if (lookId === null) { lookId = t.identifier; lastX = t.clientX; lastY = t.clientY; }
-          }
-        }, { passive: true });
-
-        canvas.addEventListener('touchmove', (e) => {
-          for (const t of e.changedTouches) {
-            if (t.identifier === lookId) {
-              player.yaw -= (t.clientX - lastX) * 0.0055;
-              player.pitch = Math.max(-1.2, Math.min(0.6, player.pitch - (t.clientY - lastY) * 0.0045));
-              lastX = t.clientX; lastY = t.clientY;
-            }
-          }
-        }, { passive: true });
-
-        const endLook = (e) => {
-          for (const t of e.changedTouches) if (t.identifier === lookId) lookId = null;
-        };
-        canvas.addEventListener('touchend', endLook);
-        canvas.addEventListener('touchcancel', endLook);
-
-        const keys = {};
-        window.addEventListener('keydown', (e) => {
-          keys[e.code] = true;
-          if (e.code === 'Space') isCleaning = true;
-          if (e.code === 'KeyQ') packCapsule();
-          if (e.code === 'KeyE') activateTurbo();
-        });
-        window.addEventListener('keyup', (e) => {
-          keys[e.code] = false;
-          if (e.code === 'Space') isCleaning = false;
-        });
-
-        let mouseLook = false;
-        canvas.addEventListener('mousedown', (e) => { mouseLook = true; lastX = e.clientX; lastY = e.clientY; });
-        window.addEventListener('mouseup', () => { mouseLook = false; isCleaning = false; sweepBtn.classList.remove('pressing'); });
-        window.addEventListener('mousemove', (e) => {
-          if (!mouseLook) return;
-          player.yaw -= (e.clientX - lastX) * 0.004;
-          player.pitch = Math.max(-1.2, Math.min(0.6, player.pitch - (e.clientY - lastY) * 0.0035));
-          lastX = e.clientX; lastY = e.clientY;
-        });
-
-        const sweepBtn = document.getElementById('sweep-btn');
-        sweepBtn.addEventListener('touchstart', (e) => { e.preventDefault(); isCleaning = true; sweepBtn.classList.add('pressing'); }, { passive: false });
-        sweepBtn.addEventListener('touchend', () => { isCleaning = false; sweepBtn.classList.remove('pressing'); });
-        sweepBtn.addEventListener('mousedown', () => { isCleaning = true; sweepBtn.classList.add('pressing'); });
-
-        function toast(msg) {
-          const el = document.createElement('div');
-          el.className = 'float-toast';
-          el.textContent = msg;
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 850);
-        }
-
-        function packCapsule() {
-          if (state.dust >= 0.1) {
-            state.capsules++;
-            toast(`📦 Capsule Packed! (${state.capsules} ready for Depot)`);
-            saveState();
-          } else {
-            toast('Sweep more dust first!');
+      canvas.addEventListener('touchmove', (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === lookId) {
+            player.yaw -= (t.clientX - lastTouchX) * 0.0055;
+            player.pitch = Math.max(-1.25, Math.min(0.75, player.pitch - (t.clientY - lastTouchY) * 0.0045));
+            lastTouchX = t.clientX; lastTouchY = t.clientY;
           }
         }
+      }, { passive: true });
 
-        function activateTurbo() {
-          if (turboTimer <= 0) {
-            turboTimer = 5.0;
-            toast('⚡ TURBO SUCTION ACTIVE!');
-          }
+      const endLook = (e) => {
+        for (const t of e.changedTouches) if (t.identifier === lookId) lookId = null;
+      };
+      canvas.addEventListener('touchend', endLook);
+      canvas.addEventListener('touchcancel', endLook);
+
+      sweepBtn.addEventListener('touchstart', (e) => { e.preventDefault(); isCleaning = true; sweepBtn.classList.add('pressing'); }, { passive: false });
+      sweepBtn.addEventListener('touchend', () => { isCleaning = false; sweepBtn.classList.remove('pressing'); });
+
+      // Actions & Shop
+      function toast(msg) {
+        const el = document.createElement('div');
+        el.className = 'float-toast';
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 850);
+      }
+
+      function packCapsule() {
+        if (state.dust >= 0.1) {
+          state.capsules++;
+          toast(`📦 Capsule Packed! (${state.capsules} ready for Depot)`);
+          saveState();
+        } else {
+          toast('Sweep more dust first!');
+        }
+      }
+
+      function activateTurbo() {
+        if (turboTimer <= 0) {
+          turboTimer = 5.0;
+          toast('⚡ TURBO SUCTION ACTIVE!');
+        }
+      }
+
+      function depositAtDepot() {
+        if (state.dust > 0.005) {
+          const payout = +(state.dust * 18 + state.capsules * 4).toFixed(2);
+          state.coins = +(state.coins + payout).toFixed(2);
+          state.dust = 0;
+          state.capsules = 0;
+          saveState();
+          toast(`+${payout.toFixed(2)} $ Deposited!`);
+        }
+      }
+
+      document.getElementById('pack-capsule-btn').addEventListener('click', packCapsule);
+      document.getElementById('turbo-btn').addEventListener('click', activateTurbo);
+      document.getElementById('sell-now-btn').addEventListener('click', () => {
+        const d = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
+        if (d < 4.8) depositAtDepot();
+        else toast('Walk closer to the Depot Hopper!');
+      });
+
+      document.getElementById('open-shop-btn').addEventListener('click', () => {
+        if (document.pointerLockElement === canvas) document.exitPointerLock();
+        clearAllInputs();
+        refreshShop();
+        shopModal.style.display = 'flex';
+      });
+      document.getElementById('close-shop-btn').addEventListener('click', () => {
+        shopModal.style.display = 'none';
+      });
+
+      function refreshShop() {
+        const nextTool = TOOLS[state.toolIdx + 1];
+        const bTool = document.getElementById('buy-tool-btn');
+        if (nextTool) {
+          document.getElementById('upg-tool-name').textContent = `Next: ${nextTool.name}`;
+          const tc = getToolCost();
+          bTool.textContent = `${tc.toFixed(2)} $`;
+          bTool.disabled = state.coins < tc;
+        } else {
+          document.getElementById('upg-tool-name').textContent = 'Max Tool Unlocked';
+          bTool.textContent = 'MAX';
+          bTool.disabled = true;
         }
 
-        function depositAtDepot() {
-          if (state.dust > 0.005) {
-            const payout = +(state.dust * 18 + state.capsules * 4).toFixed(2);
-            state.coins = +(state.coins + payout).toFixed(2);
-            state.dust = 0;
-            state.capsules = 0;
-            saveState();
-            toast(`+${payout.toFixed(2)} $ Deposited!`);
-          }
-        }
+        document.getElementById('upg-tank-name').textContent = `Canister (${getMaxDust().toFixed(2)} KG)`;
+        const tankC = getTankCost();
+        const bTank = document.getElementById('buy-tank-btn');
+        bTank.textContent = `${tankC.toFixed(2)} $`;
+        bTank.disabled = state.coins < tankC;
 
-        document.getElementById('pack-capsule-btn').addEventListener('click', packCapsule);
-        document.getElementById('turbo-btn').addEventListener('click', activateTurbo);
-        document.getElementById('sell-now-btn').addEventListener('click', () => {
-          const d = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
-          if (d < 4.5) depositAtDepot();
-          else toast('Walk closer to the Depot Hopper!');
-        });
+        document.getElementById('upg-bot-name').textContent = `Mk I Robot Vacuum (${state.bots})`;
+        const botC = getBotCost();
+        const bBot = document.getElementById('buy-bot-btn');
+        bBot.textContent = `${botC.toFixed(2)} $`;
+        bBot.disabled = state.coins < botC;
 
-        const shopModal = document.getElementById('shop-modal');
-        document.getElementById('open-shop-btn').addEventListener('click', () => {
+        document.getElementById('upg-speed-name').textContent = `Suit Thrusters (Lv.${state.speedLv})`;
+        const spdC = getSpeedCost();
+        const bSpd = document.getElementById('buy-speed-btn');
+        bSpd.textContent = `${spdC.toFixed(2)} $`;
+        bSpd.disabled = state.coins < spdC;
+      }
+
+      document.getElementById('buy-tool-btn').addEventListener('click', () => {
+        const c = getToolCost();
+        if (state.coins >= c && state.toolIdx < TOOLS.length - 1) {
+          state.coins = +(state.coins - c).toFixed(2);
+          state.toolIdx++;
+          syncToolAppearance();
+          saveState();
           refreshShop();
-          shopModal.style.display = 'flex';
-        });
-        document.getElementById('close-shop-btn').addEventListener('click', () => { shopModal.style.display = 'none'; });
-
-        function refreshShop() {
-          const nextTool = TOOLS[state.toolIdx + 1];
-          const bTool = document.getElementById('buy-tool-btn');
-          if (nextTool) {
-            document.getElementById('upg-tool-name').textContent = `Next: ${nextTool.name}`;
-            const tc = getToolCost();
-            bTool.textContent = `${tc.toFixed(2)} $`;
-            bTool.disabled = state.coins < tc;
-          } else {
-            document.getElementById('upg-tool-name').textContent = 'Max Tool Unlocked';
-            bTool.textContent = 'MAX';
-            bTool.disabled = true;
-          }
-
-          document.getElementById('upg-tank-name').textContent = `Canister (${getMaxDust().toFixed(2)} KG)`;
-          const tankC = getTankCost();
-          const bTank = document.getElementById('buy-tank-btn');
-          bTank.textContent = `${tankC.toFixed(2)} $`;
-          bTank.disabled = state.coins < tankC;
-
-          document.getElementById('upg-bot-name').textContent = `Mk I Robot Vacuum (${state.bots})`;
-          const botC = getBotCost();
-          const bBot = document.getElementById('buy-bot-btn');
-          bBot.textContent = `${botC.toFixed(2)} $`;
-          bBot.disabled = state.coins < botC;
-
-          document.getElementById('upg-speed-name').textContent = `Suit Thrusters (Lv.${state.speedLv})`;
-          const spdC = getSpeedCost();
-          const bSpd = document.getElementById('buy-speed-btn');
-          bSpd.textContent = `${spdC.toFixed(2)} $`;
-          bSpd.disabled = state.coins < spdC;
         }
+      });
 
-        document.getElementById('buy-tool-btn').addEventListener('click', () => {
-          const c = getToolCost();
-          if (state.coins >= c && state.toolIdx < TOOLS.length - 1) {
-            state.coins = +(state.coins - c).toFixed(2);
-            state.toolIdx++;
-            syncToolAppearance();
-            saveState();
-            refreshShop();
-          }
-        });
+      document.getElementById('buy-tank-btn').addEventListener('click', () => {
+        const c = getTankCost();
+        if (state.coins >= c) {
+          state.coins = +(state.coins - c).toFixed(2);
+          state.tankLv++;
+          saveState();
+          refreshShop();
+        }
+      });
 
-        document.getElementById('buy-tank-btn').addEventListener('click', () => {
-          const c = getTankCost();
-          if (state.coins >= c) {
-            state.coins = +(state.coins - c).toFixed(2);
-            state.tankLv++;
-            saveState();
-            refreshShop();
-          }
-        });
+      document.getElementById('buy-bot-btn').addEventListener('click', () => {
+        const c = getBotCost();
+        if (state.coins >= c) {
+          state.coins = +(state.coins - c).toFixed(2);
+          state.bots++;
+          spawnRobotMesh();
+          saveState();
+          refreshShop();
+        }
+      });
 
-        document.getElementById('buy-bot-btn').addEventListener('click', () => {
-          const c = getBotCost();
-          if (state.coins >= c) {
-            state.coins = +(state.coins - c).toFixed(2);
-            state.bots++;
-            spawnRobotMesh();
-            saveState();
-            refreshShop();
-          }
-        });
+      document.getElementById('buy-speed-btn').addEventListener('click', () => {
+        const c = getSpeedCost();
+        if (state.coins >= c) {
+          state.coins = +(state.coins - c).toFixed(2);
+          state.speedLv++;
+          saveState();
+          refreshShop();
+        }
+      });
 
-        document.getElementById('buy-speed-btn').addEventListener('click', () => {
-          const c = getSpeedCost();
-          if (state.coins >= c) {
-            state.coins = +(state.coins - c).toFixed(2);
-            state.speedLv++;
-            saveState();
-            refreshShop();
-          }
-        });
+      // Hex Cleaning
+      const raycaster = new THREE.Raycaster();
+      const centerNDC = new THREE.Vector2(0, 0);
+      const sectionBanner = document.getElementById('section-banner');
 
-        // --- Hex Cleaning Logic ---
-        const raycaster = new THREE.Raycaster();
-        const centerNDC = new THREE.Vector2(0, 0);
-        const sectionBanner = document.getElementById('section-banner');
+      function cleanHexAtWorld(wx, wz, radius, power, addToPlayerTank = true) {
+        const maxDust = getMaxDust();
+        if (addToPlayerTank && state.dust >= maxDust) return false;
 
-        function cleanHexAtWorld(wx, wz, radius, power, addToPlayerTank = true) {
-          const maxDust = getMaxDust();
-          if (addToPlayerTank && state.dust >= maxDust) return false;
+        let cleanedAny = false;
+        const size = HEX_RADIUS * 2;
 
-          let cleanedAny = false;
-          const size = HEX_RADIUS * 2;
+        for (const hex of hexSectors) {
+          if (hex.completed) continue;
+          if (Math.hypot(wx - hex.cx, wz - hex.cz) > HEX_RADIUS + radius) continue;
 
-          for (const hex of hexSectors) {
-            if (hex.completed) continue;
-            if (Math.hypot(wx - hex.cx, wz - hex.cz) > HEX_RADIUS + radius) continue;
+          const uCenter = ((wx - hex.cx) / size + 0.5) * HEX_RES;
+          const vCenter = ((wz - hex.cz) / size + 0.5) * HEX_RES;
+          const rPx = (radius / size) * HEX_RES;
 
-            const uCenter = ((wx - hex.cx) / size + 0.5) * HEX_RES;
-            const vCenter = ((wz - hex.cz) / size + 0.5) * HEX_RES;
-            const rPx = (radius / size) * HEX_RES;
+          const minX = Math.max(0, Math.floor(uCenter - rPx));
+          const maxX = Math.min(HEX_RES - 1, Math.ceil(uCenter + rPx));
+          const minY = Math.max(0, Math.floor(vCenter - rPx));
+          const maxY = Math.min(HEX_RES - 1, Math.ceil(vCenter + rPx));
 
-            const minX = Math.max(0, Math.floor(uCenter - rPx));
-            const maxX = Math.min(HEX_RES - 1, Math.ceil(uCenter + rPx));
-            const minY = Math.max(0, Math.floor(vCenter - rPx));
-            const maxY = Math.min(HEX_RES - 1, Math.ceil(vCenter + rPx));
-
-            let hexDirty = false;
-            for (let py = minY; py <= maxY; py++) {
-              for (let px = minX; px <= maxX; px++) {
-                const d = Math.hypot(px - uCenter, py - vCenter);
-                if (d <= rPx) {
-                  const pIdx = (py * HEX_RES + px) * 4 + 3;
-                  const cur = hex.data[pIdx];
-                  if (cur > 0) {
-                    const falloff = 1 - d / rPx;
-                    const rem = Math.min(cur, Math.ceil(power * falloff * 255));
-                    if (rem > 0) {
-                      hex.data[pIdx] = cur - rem;
-                      hex.remainingDust -= rem;
-                      if (addToPlayerTank) {
-                        state.dust = Math.min(maxDust, state.dust + (rem / 255) * 0.035);
-                      }
-                      cleanedAny = true;
-                      hexDirty = true;
+          let hexDirty = false;
+          for (let py = minY; py <= maxY; py++) {
+            for (let px = minX; px <= maxX; px++) {
+              const d = Math.hypot(px - uCenter, py - vCenter);
+              if (d <= rPx) {
+                const pIdx = (py * HEX_RES + px) * 4 + 3;
+                const cur = hex.data[pIdx];
+                if (cur > 0) {
+                  const falloff = 1 - d / rPx;
+                  const rem = Math.min(cur, Math.ceil(power * falloff * 255));
+                  if (rem > 0) {
+                    hex.data[pIdx] = cur - rem;
+                    hex.remainingDust -= rem;
+                    if (addToPlayerTank) {
+                      state.dust = Math.min(maxDust, state.dust + (rem / 255) * 0.035);
                     }
+                    cleanedAny = true;
+                    hexDirty = true;
                   }
                 }
               }
             }
+          }
 
-            if (hexDirty) {
+          if (hexDirty) {
+            hex.tex.needsUpdate = true;
+            const pct = (1 - hex.remainingDust / hex.initialDust) * 100;
+            if (pct >= 96.5 && !hex.completed) {
+              hex.completed = true;
+              hex.data.fill(0);
               hex.tex.needsUpdate = true;
-              const pct = (1 - hex.remainingDust / hex.initialDust) * 100;
-              if (pct >= 96.5 && !hex.completed) {
-                hex.completed = true;
-                hex.data.fill(0);
-                hex.tex.needsUpdate = true;
-                hex.borderMat.color.setHex(0x22c55e);
-                state.coins = +(state.coins + 15).toFixed(2);
-                saveState();
-                sectionBanner.classList.add('show');
-                setTimeout(() => sectionBanner.classList.remove('show'), 2200);
-              }
+              hex.borderMat.color.setHex(0x22c55e);
+              state.coins = +(state.coins + 15).toFixed(2);
+              saveState();
+              sectionBanner.classList.add('show');
+              setTimeout(() => sectionBanner.classList.remove('show'), 2200);
             }
           }
-          return cleanedAny;
         }
-
-        // --- Main Loop ---
-        const clock = new THREE.Clock();
-
-        function animate() {
-          requestAnimationFrame(animate);
-          try {
-            const dt = Math.min(clock.getDelta(), 0.05);
-
-            let kx = moveVecInput.x, ky = moveVecInput.y;
-            if (keys['KeyW'] || keys['ArrowUp']) ky = -1;
-            if (keys['KeyS'] || keys['ArrowDown']) ky = 1;
-            if (keys['KeyA'] || keys['ArrowLeft']) kx = -1;
-            if (keys['KeyD'] || keys['ArrowRight']) kx = 1;
-
-            const speed = (5.2 + (state.speedLv - 1) * 0.85) * (turboTimer > 0 ? 1.45 : 1);
-            const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-            const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
-            const move = new THREE.Vector3().addScaledVector(forward, -ky).addScaledVector(right, kx);
-
-            const moving = move.lengthSq() > 0.001;
-            if (moving) {
-              move.normalize().multiplyScalar(speed * dt);
-              player.pos.add(move);
-              player.pos.x = Math.max(-28, Math.min(28, player.pos.x));
-              player.pos.z = Math.max(-28, Math.min(28, player.pos.z));
-              player.bob += dt * 11;
-            } else {
-              player.bob = 0;
-            }
-
-            camera.position.set(player.pos.x, player.pos.y + Math.sin(player.bob) * 0.035, player.pos.z);
-            camera.rotation.y = player.yaw;
-            camera.rotation.x = player.pitch;
-            skyDome.position.set(player.pos.x, 0, player.pos.z);
-
-            if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
-
-            const activeTool = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
-            const crosshair = document.getElementById('crosshair');
-            let scrubbed = false;
-
-            if (isCleaning || turboTimer > 0) {
-              raycaster.setFromCamera(centerNDC, camera);
-              const hits = raycaster.intersectObject(ground);
-              if (hits.length > 0 && hits[0].distance < 5.5) {
-                const pt = hits[0].point;
-                const rad = activeTool.radius * (turboTimer > 0 ? 1.4 : 1);
-                const pow = activeTool.power * dt * (turboTimer > 0 ? 1.8 : 1);
-                scrubbed = cleanHexAtWorld(pt.x, pt.z, rad, pow, true);
-                if (scrubbed && Math.random() < 0.5) emitDust(pt);
-              }
-            }
-
-            if (scrubbed || isCleaning) {
-              player.scrubPhase += dt * 18;
-              crosshair.classList.add('active');
-              toolGroup.position.x = TOOL_REST_POS.x - 0.06 + Math.sin(player.scrubPhase) * 0.09;
-              toolGroup.position.y = TOOL_REST_POS.y - 0.02 + Math.abs(Math.cos(player.scrubPhase)) * 0.025;
-              toolGroup.rotation.z = Math.sin(player.scrubPhase) * 0.25;
-            } else {
-              crosshair.classList.remove('active');
-              const lerp = 1 - Math.exp(-12 * dt);
-              toolGroup.position.x += (TOOL_REST_POS.x - toolGroup.position.x) * lerp;
-              toolGroup.position.y += (TOOL_REST_POS.y - toolGroup.position.y) * lerp;
-              toolGroup.rotation.z += (0 - toolGroup.rotation.z) * lerp;
-            }
-
-            for (const bot of robotMeshes) {
-              bot.userData.timer += dt;
-              if (bot.userData.timer > 3.5) {
-                bot.userData.timer = 0;
-                bot.userData.angle += (Math.random() - 0.5) * 2.2;
-              }
-              bot.position.x += Math.cos(bot.userData.angle) * 2.2 * dt;
-              bot.position.z += Math.sin(bot.userData.angle) * 2.2 * dt;
-              if (Math.hypot(bot.position.x, bot.position.z) > 22) {
-                bot.userData.angle = Math.atan2(-bot.position.z, -bot.position.x);
-              }
-              cleanHexAtWorld(bot.position.x, bot.position.z, 1.1, 1.4 * dt, false);
-              state.coins = +(state.coins + 0.35 * dt).toFixed(2);
-            }
-
-            for (const p of particles) {
-              if (!p.mesh.visible) continue;
-              p.life -= dt;
-              if (p.life <= 0) { p.mesh.visible = false; continue; }
-              p.vel.y -= 4.5 * dt;
-              p.mesh.position.addScaledVector(p.vel, dt);
-            }
-
-            const depotDist = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
-            if (depotDist < 2.6 && state.dust > 0.005) {
-              depositAtDepot();
-            }
-
-            let activeHex = hexSectors[0];
-            let bestD = Infinity;
-            for (const h of hexSectors) {
-              const d = Math.hypot(player.pos.x - h.cx, player.pos.z - h.cz);
-              if (d < bestD) { bestD = d; activeHex = h; }
-            }
-            if (activeHex) {
-              const hexPct = activeHex.completed ? 100 : Math.min(99.9, Math.max(0, (1 - activeHex.remainingDust / activeHex.initialDust) * 100));
-              document.getElementById('sector-hex-id').textContent = `H${String(activeHex.id).padStart(2, '0')}`;
-              document.getElementById('sector-label').textContent = `SECTOR ${String(activeHex.id).padStart(2, '0')}`;
-              document.getElementById('sector-pct-text').textContent = `${hexPct.toFixed(1)}%`;
-              document.getElementById('sector-ring').style.setProperty('--pct', `${hexPct}%`);
-            }
-
-            const maxD = getMaxDust();
-            document.getElementById('weight-readout').innerHTML = `${state.dust.toFixed(2)} <span>/ ${maxD.toFixed(2)} KG</span>`;
-            document.getElementById('tank-fill-bar').style.height = `${Math.min(100, (state.dust / maxD) * 100)}%`;
-            document.getElementById('coins-text').textContent = state.coins.toFixed(2);
-            document.getElementById('depot-dist-text').textContent = `DEPOT STATION: ${Math.round(depotDist)}m`;
-
-            const deg = ((-player.yaw * 180 / Math.PI) % 360 + 360) % 360;
-            const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-            const idx = Math.round(deg / 45) % 8;
-            document.getElementById('compass-ruler-text').textContent = `| . . ${dirs[(idx + 7) % 8]} . . | . . ${dirs[idx]} . . | . . ${dirs[(idx + 1) % 8]} . . |`;
-
-            renderer.render(scene, camera);
-          } catch (loopErr) {
-            window.showScriptError('Render Loop Error: ' + (loopErr && loopErr.message ? loopErr.message : String(loopErr)));
-          }
-        }
-
-        animate();
-      } catch (initErr) {
-        window.showScriptError('Init Error: ' + (initErr && initErr.message ? initErr.message : String(initErr)));
+        return cleanedAny;
       }
+
+      // Main Loop
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        // Compute fresh movement input every frame (prevents sticky keys!)
+        let moveX = touchMove.x;
+        let moveZ = touchMove.y;
+        if (activeKeys.has('KeyW') || activeKeys.has('ArrowUp')) moveZ -= 1;
+        if (activeKeys.has('KeyS') || activeKeys.has('ArrowDown')) moveZ += 1;
+        if (activeKeys.has('KeyA') || activeKeys.has('ArrowLeft')) moveX -= 1;
+        if (activeKeys.has('KeyD') || activeKeys.has('ArrowRight')) moveX += 1;
+
+        const speed = (5.4 + (state.speedLv - 1) * 0.85) * (turboTimer > 0 ? 1.45 : 1);
+        const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+        const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+        const move = new THREE.Vector3().addScaledVector(forward, -moveZ).addScaledVector(right, moveX);
+
+        const moving = move.lengthSq() > 0.001;
+        if (moving) {
+          move.normalize().multiplyScalar(speed * dt);
+          player.pos.add(move);
+          player.pos.x = Math.max(-28, Math.min(28, player.pos.x));
+          player.pos.z = Math.max(-28, Math.min(28, player.pos.z));
+          player.bob += dt * 11;
+        } else {
+          player.bob = 0;
+        }
+
+        camera.position.set(player.pos.x, player.pos.y + Math.sin(player.bob) * 0.035, player.pos.z);
+        camera.rotation.y = player.yaw;
+        camera.rotation.x = player.pitch;
+        skyDome.position.set(player.pos.x, 0, player.pos.z);
+
+        if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
+
+        const activeTool = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
+        const crosshair = document.getElementById('crosshair');
+        let scrubbed = false;
+
+        if (isCleaning || turboTimer > 0) {
+          raycaster.setFromCamera(centerNDC, camera);
+          const hits = raycaster.intersectObject(ground);
+          if (hits.length > 0 && hits[0].distance < 5.5) {
+            const pt = hits[0].point;
+            const rad = activeTool.radius * (turboTimer > 0 ? 1.4 : 1);
+            const pow = activeTool.power * dt * (turboTimer > 0 ? 1.8 : 1);
+            scrubbed = cleanHexAtWorld(pt.x, pt.z, rad, pow, true);
+            if (scrubbed && Math.random() < 0.5) emitDust(pt);
+          }
+        }
+
+        if (scrubbed || isCleaning) {
+          player.scrubPhase += dt * 18;
+          crosshair.classList.add('active');
+          toolGroup.position.x = TOOL_REST_POS.x - 0.06 + Math.sin(player.scrubPhase) * 0.09;
+          toolGroup.position.y = TOOL_REST_POS.y - 0.02 + Math.abs(Math.cos(player.scrubPhase)) * 0.025;
+          toolGroup.rotation.z = Math.sin(player.scrubPhase) * 0.25;
+        } else {
+          crosshair.classList.remove('active');
+          const lerp = 1 - Math.exp(-12 * dt);
+          toolGroup.position.x += (TOOL_REST_POS.x - toolGroup.position.x) * lerp;
+          toolGroup.position.y += (TOOL_REST_POS.y - toolGroup.position.y) * lerp;
+          toolGroup.rotation.z += (0 - toolGroup.rotation.z) * lerp;
+        }
+
+        for (const bot of robotMeshes) {
+          bot.userData.timer += dt;
+          if (bot.userData.timer > 3.5) {
+            bot.userData.timer = 0;
+            bot.userData.angle += (Math.random() - 0.5) * 2.2;
+          }
+          bot.position.x += Math.cos(bot.userData.angle) * 2.2 * dt;
+          bot.position.z += Math.sin(bot.userData.angle) * 2.2 * dt;
+          if (Math.hypot(bot.position.x, bot.position.z) > 22) {
+            bot.userData.angle = Math.atan2(-bot.position.z, -bot.position.x);
+          }
+          cleanHexAtWorld(bot.position.x, bot.position.z, 1.1, 1.4 * dt, false);
+          state.coins = +(state.coins + 0.35 * dt).toFixed(2);
+        }
+
+        for (const p of particles) {
+          if (!p.mesh.visible) continue;
+          p.life -= dt;
+          if (p.life <= 0) { p.mesh.visible = false; continue; }
+          p.vel.y -= 4.5 * dt;
+          p.mesh.position.addScaledVector(p.vel, dt);
+        }
+
+        const depotDist = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
+        if (depotDist < 2.6 && state.dust > 0.005) {
+          depositAtDepot();
+        }
+
+        let activeHex = hexSectors[0];
+        let bestD = Infinity;
+        for (const h of hexSectors) {
+          const d = Math.hypot(player.pos.x - h.cx, player.pos.z - h.cz);
+          if (d < bestD) { bestD = d; activeHex = h; }
+        }
+        if (activeHex) {
+          const hexPct = activeHex.completed ? 100 : Math.min(99.9, Math.max(0, (1 - activeHex.remainingDust / activeHex.initialDust) * 100));
+          document.getElementById('sector-hex-id').textContent = `H${String(activeHex.id).padStart(2, '0')}`;
+          document.getElementById('sector-label').textContent = `SECTOR ${String(activeHex.id).padStart(2, '0')}`;
+          document.getElementById('sector-pct-text').textContent = `${hexPct.toFixed(1)}%`;
+          document.getElementById('sector-ring').style.setProperty('--pct', `${hexPct}%`);
+        }
+
+        const maxD = getMaxDust();
+        document.getElementById('weight-readout').innerHTML = `${state.dust.toFixed(2)} <span>/ ${maxD.toFixed(2)} KG</span>`;
+        document.getElementById('tank-fill-bar').style.height = `${Math.min(100, (state.dust / maxD) * 100)}%`;
+        document.getElementById('coins-text').textContent = state.coins.toFixed(2);
+        document.getElementById('depot-dist-text').textContent = `DEPOT STATION: ${Math.round(depotDist)}m`;
+
+        const deg = ((-player.yaw * 180 / Math.PI) % 360 + 360) % 360;
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        const idx = Math.round(deg / 45) % 8;
+        document.getElementById('compass-ruler-text').textContent = `| . . ${dirs[(idx + 7) % 8]} . . | . . ${dirs[idx]} . . | . . ${dirs[(idx + 1) % 8]} . . |`;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
     });
   </script>
 </body>
