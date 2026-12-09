@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Moon Sweepers - Lunar Regolith Edition</title>
+  <title>Moon Sweepers - Fixed Edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,7 +18,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #05070c;
+      background: #04060b;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       touch-action: none;
     }
@@ -38,7 +38,7 @@
       top: 56%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(10, 14, 22, 0.88);
+      background: rgba(10, 14, 22, 0.9);
       border: 1.5px solid #f59e0b;
       color: #f8fafc;
       padding: 8px 18px;
@@ -48,7 +48,7 @@
       z-index: 15;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.65);
     }
 
     #crosshair {
@@ -60,14 +60,14 @@
       transform: translate(-50%, -50%);
       border: 2px solid rgba(255, 255, 255, 0.85);
       border-radius: 50%;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
       pointer-events: none;
       z-index: 8;
       transition: transform 0.08s ease, border-color 0.08s ease;
     }
 
     #crosshair.active {
-      transform: translate(-50%, -50%) scale(1.45);
+      transform: translate(-50%, -50%) scale(1.4);
       border-color: #f59e0b;
     }
 
@@ -97,8 +97,8 @@
     }
 
     .hud-chip-btn {
-      background: rgba(15, 19, 28, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 19, 28, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #f8fafc;
       border-radius: 8px;
       padding: 7px 13px;
@@ -135,12 +135,11 @@
       text-shadow: 0 1px 4px rgba(0,0,0,0.9);
     }
 
-    /* Top-Right Sector Ring (matching Moon Sweepers) */
     .sector-box {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(15, 19, 28, 0.72);
+      background: rgba(15, 19, 28, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 6px 13px;
@@ -175,7 +174,6 @@
     .sector-id { font-size: 9px; font-weight: 700; color: #94a3b8; letter-spacing: 0.7px; }
     .sector-pct { font-size: 18px; font-weight: 900; color: #ffffff; }
 
-    /* Right-side Keybind Hints (like Moon Sweepers) */
     .right-keys-hint {
       position: fixed;
       right: 18px;
@@ -195,22 +193,22 @@
       gap: 8px;
       font-size: 10px;
       font-weight: 800;
-      color: rgba(255,255,255,0.75);
+      color: rgba(255,255,255,0.8);
       letter-spacing: 0.6px;
       text-shadow: 0 1px 4px rgba(0,0,0,0.9);
     }
 
     .key-cap {
-      background: rgba(15, 19, 28, 0.85);
-      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(15, 19, 28, 0.88);
+      border: 1px solid rgba(255,255,255,0.38);
       color: #fff;
-      width: 22px;
+      width: 24px;
       height: 22px;
       border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
     }
 
@@ -219,7 +217,7 @@
       top: 22%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
-      background: rgba(12, 16, 24, 0.92);
+      background: rgba(12, 16, 24, 0.94);
       border: 2px solid #22c55e;
       color: #4ade80;
       padding: 10px 26px;
@@ -246,7 +244,6 @@
       width: 100%;
     }
 
-    /* Bottom-Left Canister & Tool Badge */
     .tank-panel {
       display: flex;
       align-items: flex-end;
@@ -257,9 +254,9 @@
     .tank-visual {
       width: 26px;
       height: 58px;
-      border: 2px solid rgba(255, 255, 255, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
-      background: rgba(12, 16, 22, 0.78);
+      background: rgba(12, 16, 22, 0.82);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -297,7 +294,6 @@
 
     .weight-readout span { font-size: 13px; font-weight: 700; color: #cbd5e1; }
 
-    /* Bottom-Center Tool Ring & Controls */
     .center-dock {
       display: flex;
       flex-direction: column;
@@ -310,7 +306,7 @@
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background: rgba(15, 19, 28, 0.82);
+      background: rgba(15, 19, 28, 0.85);
       border: 2.5px solid #f59e0b;
       display: flex;
       align-items: center;
@@ -340,7 +336,6 @@
       margin-right: 5px;
     }
 
-    /* Bottom-Right Gold Money Counter */
     .bottom-right-stack {
       display: flex;
       flex-direction: column;
@@ -421,7 +416,6 @@
       #lock-hint, .right-keys-hint { display: none !important; }
     }
 
-    /* Supply Terminal Modal */
     #shop-modal {
       position: fixed;
       inset: 0;
@@ -520,8 +514,8 @@
 
   <canvas id="game-canvas"></canvas>
   <div id="crosshair"></div>
-  <div id="lock-hint">اضغط داخل الشاشة للتحكم بالكاميرا (WASD للمشي • كليك يسار للكنس • Tab للمتجر)</div>
-  <div id="section-banner">SECTOR CLEANED<br><span style="font-size:12px;color:#fff">+15.00 $ BONUS</span></div>
+  <div id="lock-hint">اضغط داخل الشاشة للعب (WASD للمشي • كليك يسار مستمر للكنس • Tab للمتجر)</div>
+  <div id="section-banner">SECTOR CLEANED<br><span style="font-size:12px;color:#fff">+25.00 $ BONUS</span></div>
 
   <div id="joystick-zone"><div id="joystick-knob"></div></div>
 
@@ -540,7 +534,7 @@
 
       <div class="compass-ruler">
         <div class="ruler-ticks" id="compass-ruler-text">| . . N . . | . . NE . . | . . E . . |</div>
-        <div class="ruler-sub" id="depot-dist-text">LUNAR DEPOT: 10m</div>
+        <div class="ruler-sub" id="depot-dist-text">LUNAR DEPOT: 14m</div>
       </div>
 
       <div class="sector-box">
@@ -595,7 +589,7 @@
           <h4 id="upg-tool-name">Next: Heavy Wide Broom</h4>
           <p>Wider orange bristles & deeper regolith cut</p>
         </div>
-        <button class="upg-buy" id="buy-tool-btn">10.00 $</button>
+        <button class="upg-buy" id="buy-tool-btn">12.00 $</button>
       </div>
 
       <div class="upg-row">
@@ -634,19 +628,19 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (!window.THREE) return;
 
-      const SAVE_KEY = 'moon_sweepers_lunar_v2';
+      const SAVE_KEY = 'moon_sweepers_lunar_v3';
       const TOOLS = [
-        { name: 'HAND BROOM', icon: '🪥', radius: 0.72, power: 2.2, width: 0.24 },
-        { name: 'WIDE BROOM', icon: '🧹', radius: 1.15, power: 3.2, width: 0.38 },
-        { name: 'HEAVY PUSHER', icon: '🧽', radius: 1.60, power: 4.4, width: 0.52 },
-        { name: 'INDUSTRIAL SWEEPER', icon: '🚜', radius: 2.15, power: 5.8, width: 0.68 }
+        { name: 'HAND BROOM', icon: '🪥', radius: 0.55, power: 3.5, width: 0.42 },
+        { name: 'WIDE BROOM', icon: '🧹', radius: 0.85, power: 5.0, width: 0.68 },
+        { name: 'HEAVY PUSHER', icon: '🧽', radius: 1.25, power: 6.5, width: 0.92 },
+        { name: 'INDUSTRIAL SWEEPER', icon: '🚜', radius: 1.75, power: 8.5, width: 1.25 }
       ];
 
       let state = {
         coins: 0,
         dust: 0,
         capsules: 0,
-        toolIdx: 1, // Starts with Wide Broom like the screenshot
+        toolIdx: 1,
         tankLv: 1,
         speedLv: 1,
         bots: 0
@@ -672,14 +666,12 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x05070c);
-      scene.fog = new THREE.FogExp2(0x0b0e16, 0.0085);
+      scene.background = new THREE.Color(0x04060b);
+      scene.fog = new THREE.FogExp2(0x0a0d14, 0.006);
 
-      const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 220);
+      const camera = new THREE.PerspectiveCamera(65, 1, 0.1, 240);
       camera.rotation.order = 'YXZ';
 
       function onResize() {
@@ -696,38 +688,33 @@
       // --- Space Sky, Stars & Glowing Planet Earth ---
       const starGeo = new THREE.BufferGeometry();
       const starVerts = [];
-      for (let i = 0; i < 900; i++) {
+      for (let i = 0; i < 1100; i++) {
         const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(Math.random() * 0.92);
-        const r = 165;
+        const phi = Math.acos(Math.random() * 0.94);
+        const r = 180;
         starVerts.push(r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
       }
       starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
-      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.65, fog: false }));
+      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.7, fog: false }));
       scene.add(stars);
 
-      // Planet Earth in upper-left sky (matching screenshot)
       function buildEarthTexture() {
         const c = document.createElement('canvas');
         c.width = 256; c.height = 256;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#071326';
-        ctx.fillRect(0, 0, 256, 256);
-        // Atmospheric crescent glow
-        const g = ctx.createRadialGradient(145, 145, 50, 128, 128, 124);
-        g.addColorStop(0.0, '#1d4ed8');
-        g.addColorStop(0.55, '#38bdf8');
-        g.addColorStop(0.88, '#93c5fd');
-        g.addColorStop(1.0, '#020617');
+        const g = ctx.createRadialGradient(148, 148, 45, 128, 128, 122);
+        g.addColorStop(0.0, '#1e40af');
+        g.addColorStop(0.55, '#0284c7');
+        g.addColorStop(0.86, '#7dd3fc');
+        g.addColorStop(1.0, 'rgba(2, 6, 23, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(128, 128, 122, 0, Math.PI * 2);
         ctx.fill();
-        // Swirl clouds
-        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillStyle = 'rgba(255,255,255,0.42)';
         ctx.beginPath();
-        ctx.ellipse(150, 110, 48, 16, -0.4, 0, Math.PI * 2);
-        ctx.ellipse(115, 155, 55, 14, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(150, 112, 46, 14, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(115, 152, 52, 12, 0.25, 0, Math.PI * 2);
         ctx.fill();
         return new THREE.CanvasTexture(c);
       }
@@ -735,31 +722,31 @@
       const earthSprite = new THREE.Sprite(
         new THREE.SpriteMaterial({ map: buildEarthTexture(), fog: false, transparent: true })
       );
-      earthSprite.scale.set(34, 34, 1);
+      earthSprite.scale.set(36, 36, 1);
       scene.add(earthSprite);
 
-      // --- Crisp Lunar Lighting + Astronaut Shadow Caster ---
-      scene.add(new THREE.HemisphereLight(0xdbeafe, 0x334155, 0.45));
-      const sun = new THREE.DirectionalLight(0xffffff, 1.55);
-      sun.position.set(-28, 38, 22);
+      // --- Lunar Lighting & Player Shadow Caster ---
+      scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x475569, 0.55));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.45);
+      sun.position.set(-28, 36, 22);
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
-      sun.shadow.camera.near = 5;
-      sun.shadow.camera.far = 120;
+      sun.shadow.camera.near = 2;
+      sun.shadow.camera.far = 110;
       sun.shadow.camera.left = -35;
       sun.shadow.camera.right = 35;
       sun.shadow.camera.top = 35;
       sun.shadow.camera.bottom = -35;
-      sun.shadow.bias = -0.0004;
+      sun.shadow.bias = -0.0005;
       scene.add(sun);
 
-      // Invisible Astronaut Shadow Caster (casts player's silhouette shadow onto the regolith!)
+      // Astronaut shadow body (casts silhouette shadow onto ground in front of player)
       const shadowBody = new THREE.Group();
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 1.15, 10), new THREE.MeshBasicMaterial({ colorWrite: false }));
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.27, 1.15, 10), new THREE.MeshBasicMaterial({ colorWrite: false }));
       torso.position.y = 0.9;
       torso.castShadow = true;
       shadowBody.add(torso);
-      const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.65, 0.28), new THREE.MeshBasicMaterial({ colorWrite: false }));
+      const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.65, 0.26), new THREE.MeshBasicMaterial({ colorWrite: false }));
       backpack.position.set(0, 1.05, 0.24);
       backpack.castShadow = true;
       shadowBody.add(backpack);
@@ -769,33 +756,33 @@
       shadowBody.add(helmet);
       scene.add(shadowBody);
 
-      // --- Cratered Lunar Bedrock Texture (Revealed underneath when swept!) ---
+      // --- Realistic Cratered Lunar Bedrock Underneath (Procedural Multi-Scale) ---
       function buildLunarBedrockTexture() {
-        const size = 512;
+        const size = 1024;
         const c = document.createElement('canvas');
         c.width = c.height = size;
         const ctx = c.getContext('2d');
-        ctx.fillStyle = '#b8bec7';
+        ctx.fillStyle = '#adb4be';
         ctx.fillRect(0, 0, size, size);
 
-        // Fine mineral grain
-        for (let i = 0; i < 6000; i++) {
+        // Fine mineral noise
+        for (let i = 0; i < 18000; i++) {
           const x = Math.random() * size;
           const y = Math.random() * size;
-          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(30,41,59,0.14)';
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)';
           ctx.fillRect(x, y, 2, 2);
         }
 
-        // Small lunar craters & pockmarks (matching screenshot bedrock)
-        for (let i = 0; i < 65; i++) {
+        // Natural scattered pockmarks & micro-craters (organic, non-uniform)
+        for (let i = 0; i < 160; i++) {
           const cx = Math.random() * size;
           const cy = Math.random() * size;
-          const r = 4 + Math.random() * 14;
-          const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
-          grad.addColorStop(0.0, '#7c8490');
-          grad.addColorStop(0.7, '#9aa2ae');
-          grad.addColorStop(0.92, '#d5dbe3');
-          grad.addColorStop(1.0, 'rgba(184,190,199,0)');
+          const r = 3 + Math.pow(Math.random(), 2.2) * 20;
+          const grad = ctx.createRadialGradient(cx - r * 0.28, cy - r * 0.28, r * 0.08, cx, cy, r);
+          grad.addColorStop(0.0, '#78808c');
+          grad.addColorStop(0.65, '#98a0ac');
+          grad.addColorStop(0.9, '#cfd6df');
+          grad.addColorStop(1.0, 'rgba(173,180,190,0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -804,36 +791,35 @@
 
         const tex = new THREE.CanvasTexture(c);
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(14, 14);
+        tex.repeat.set(9, 9);
         return tex;
       }
 
       const bedrockTex = buildLunarBedrockTexture();
       const bedrockGround = new THREE.Mesh(
-        new THREE.PlaneGeometry(180, 180),
-        new THREE.MeshStandardMaterial({ map: bedrockTex, roughness: 0.92, metalness: 0.04 })
+        new THREE.PlaneGeometry(240, 240),
+        new THREE.MeshStandardMaterial({ map: bedrockTex, roughness: 0.94, metalness: 0.03 })
       );
       bedrockGround.rotation.x = -Math.PI / 2;
       bedrockGround.receiveShadow = true;
       scene.add(bedrockGround);
 
-      // --- 3D Thick Raised Regolith Dust Layer (Custom Shader with Crisp Cut Edges!) ---
-      const FIELD_SIZE = 44; // 44m x 44m lunar work sector
-      const DUST_RES = 256;  // High resolution for crisp broom paths
+      // --- Crisp 3D Raised Regolith Layer (512x512 High-Res with Sharp Cut Walls!) ---
+      const FIELD_SIZE = 44;
+      const DUST_RES = 512;
       const dustData = new Uint8Array(DUST_RES * DUST_RES);
       let initialTotalDust = 0;
 
-      // Fill regolith layer with subtle natural ripples
       for (let py = 0; py < DUST_RES; py++) {
         for (let px = 0; px < DUST_RES; px++) {
           const wx = (px / (DUST_RES - 1) - 0.5) * FIELD_SIZE;
           const wz = (py / (DUST_RES - 1) - 0.5) * FIELD_SIZE;
-          // Leave clean pad around depot
-          if (Math.hypot(wx, wz + 14) < 5.2) {
+          // Keep clean circular area around the Lunar Depot
+          if (Math.hypot(wx, wz + 15) < 5.0) {
             dustData[py * DUST_RES + px] = 0;
             continue;
           }
-          const h = 230 + Math.floor(25 * Math.sin(px * 0.12) * Math.cos(py * 0.12));
+          const h = 242 + Math.floor(13 * Math.sin(px * 0.05) * Math.cos(py * 0.05));
           dustData[py * DUST_RES + px] = h;
           initialTotalDust += h;
         }
@@ -845,16 +831,16 @@
       dustTex.minFilter = THREE.LinearFilter;
       dustTex.needsUpdate = true;
 
-      // High-density mesh so vertex displacement creates real 3D thickness & raised cut walls
-      const regolithGeo = new THREE.PlaneGeometry(FIELD_SIZE, FIELD_SIZE, 220, 220);
+      // High-density vertex grid (320x320) so cut edges are razor-sharp and 3D
+      const regolithGeo = new THREE.PlaneGeometry(FIELD_SIZE, FIELD_SIZE, 320, 320);
       regolithGeo.rotateX(-Math.PI / 2);
 
       const regolithMat = new THREE.ShaderMaterial({
         uniforms: {
           uDustMap: { value: dustTex },
           uTexelSize: { value: 1.0 / DUST_RES },
-          uMaxHeight: { value: 0.14 },
-          uSunDir: { value: new THREE.Vector3(-28, 38, 22).normalize() }
+          uMaxHeight: { value: 0.095 },
+          uSunDir: { value: new THREE.Vector3(-28, 36, 22).normalize() }
         },
         transparent: true,
         vertexShader: `
@@ -867,8 +853,8 @@
           void main() {
             vUv = uv;
             float h = texture2D(uDustMap, uv).r;
-            // Sharp step curve so swept channels have steep, crisp walls
-            float sculpted = smoothstep(0.06, 0.42, h) * (0.85 + 0.15 * h);
+            // Steep cliff transition so swept channels look cleanly carved
+            float sculpted = smoothstep(0.15, 0.55, h);
             vThickness = h;
             vec3 pos = position;
             pos.y += sculpted * uMaxHeight;
@@ -890,149 +876,146 @@
           }
 
           void main() {
-            // Cut away completely where swept clean so craters show through sharply
-            if (vThickness < 0.08) discard;
+            // Discard swept pixels sharply so cratered bedrock shows cleanly
+            if (vThickness < 0.25) discard;
 
-            // Sample neighboring dust heights to compute crisp 3D cliff/edge normals
             float hL = texture2D(uDustMap, vUv - vec2(uTexelSize, 0.0)).r;
             float hR = texture2D(uDustMap, vUv + vec2(uTexelSize, 0.0)).r;
             float hD = texture2D(uDustMap, vUv - vec2(0.0, uTexelSize)).r;
             float hU = texture2D(uDustMap, vUv + vec2(0.0, uTexelSize)).r;
 
-            float edgeSlope = 2.6;
-            vec3 normal = normalize(vec3((hL - hR) * edgeSlope, 1.0, (hD - hU) * edgeSlope));
+            // Strong cliff normal for crisp 3D edge lighting
+            float slope = 4.2;
+            vec3 normal = normalize(vec3((hL - hR) * slope, 1.0, (hD - hU) * slope));
 
-            // Directional lunar sunlight + ambient
             float diff = max(dot(normal, uSunDir), 0.0);
-            float rimDarken = smoothstep(0.08, 0.32, vThickness); // Dark bevel shadow right at cut edge
+            float grain = (hash(floor(vWorldPos.xz * 55.0)) - 0.5) * 0.045;
 
-            // Fine lunar regolith sparkle/grain
-            float grain = (hash(floor(vWorldPos.xz * 45.0)) - 0.5) * 0.04;
+            // Subtle crater dimples on top of untouched dust too (like Moon Sweepers!)
+            vec2 cell = fract(vWorldPos.xz * 0.65) - 0.5;
+            float dCell = length(cell);
+            float dimple = smoothstep(0.18, 0.04, dCell) * 0.06;
 
-            vec3 baseRegolith = vec3(0.76, 0.78, 0.81) + grain;
-            vec3 litColor = baseRegolith * (0.42 + 0.68 * diff) * (0.68 + 0.32 * rimDarken);
+            vec3 baseColor = vec3(0.79, 0.81, 0.84) + grain - dimple;
+            vec3 litColor = baseColor * (0.48 + 0.62 * diff);
 
-            // Subtle dark outline at the exact cut boundary (just like Moon Sweepers!)
-            float borderLine = smoothstep(0.08, 0.14, vThickness) * (1.0 - smoothstep(0.22, 0.36, vThickness));
-            litColor -= vec3(0.18) * borderLine;
+            // Crisp dark bevel line right along the cut wall edge
+            float edgeBevel = smoothstep(0.25, 0.34, vThickness) * (1.0 - smoothstep(0.48, 0.65, vThickness));
+            litColor -= vec3(0.24) * edgeBevel;
 
-            float alpha = smoothstep(0.08, 0.16, vThickness);
-            gl_FragColor = vec4(litColor, alpha);
+            gl_FragColor = vec4(litColor, 1.0);
           }
         `
       });
 
       const regolithMesh = new THREE.Mesh(regolithGeo, regolithMat);
-      regolithMesh.position.y = 0.004;
+      regolithMesh.position.y = 0.003;
       scene.add(regolithMesh);
 
-      // --- Lunar Hills in Background ---
+      // --- Distant Lunar Hills (Well Outside Playable Sector) ---
       const hillMat = new THREE.MeshStandardMaterial({ map: bedrockTex, color: 0xcbd5e1, roughness: 0.95 });
       const hillPositions = [
-        [18, -42, 26, 13], [-32, -38, 22, 10], [45, 10, 24, 11], [-44, 18, 25, 12], [0, 48, 30, 14]
+        [24, -58, 28, 14], [-38, -54, 24, 11], [58, 12, 26, 12], [-56, 20, 26, 12], [0, 62, 32, 15]
       ];
       hillPositions.forEach(([hx, hz, rad, height]) => {
         const hill = new THREE.Mesh(new THREE.SphereGeometry(rad, 24, 16), hillMat);
         hill.scale.set(1.5, height / rad, 1.3);
-        hill.position.set(hx, -1.5, hz);
+        hill.position.set(hx, -2.0, hz);
         scene.add(hill);
       });
 
-      // --- Lunar Depot Station ---
-      const DEPOT_POS = new THREE.Vector3(0, 0, -14);
+      // --- Lunar Depot Station (Bright Metallic & White, No Dark Triangle) ---
+      const DEPOT_POS = new THREE.Vector3(0, 0, -15);
       function buildLunarDepot() {
         const g = new THREE.Group();
         g.position.copy(DEPOT_POS);
 
         const pad = new THREE.Mesh(
-          new THREE.CylinderGeometry(4.4, 4.7, 0.25, 12),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6, metalness: 0.4 })
+          new THREE.CylinderGeometry(4.2, 4.5, 0.14, 24),
+          new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55, metalness: 0.35 })
         );
-        pad.position.y = 0.12;
+        pad.position.y = 0.07;
         pad.receiveShadow = true;
         g.add(pad);
 
         const cabin = new THREE.Mesh(
-          new THREE.BoxGeometry(3.6, 2.8, 3.0),
-          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 })
+          new THREE.BoxGeometry(3.5, 2.7, 2.8),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
         );
-        cabin.position.set(0, 1.6, -0.8);
+        cabin.position.set(0, 1.48, -0.8);
         cabin.castShadow = true;
         g.add(cabin);
 
         const stripe = new THREE.Mesh(
-          new THREE.BoxGeometry(3.66, 0.32, 3.06),
-          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 })
+          new THREE.BoxGeometry(3.56, 0.34, 2.86),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 })
         );
-        stripe.position.set(0, 2.45, -0.8);
+        stripe.position.set(0, 2.3, -0.8);
         g.add(stripe);
 
         const hopper = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.15, 0.75, 0.95, 16),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.3 })
+          new THREE.CylinderGeometry(1.1, 0.72, 0.85, 20),
+          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.35 })
         );
-        hopper.position.set(0, 0.6, 1.9);
+        hopper.position.set(0, 0.55, 1.8);
         hopper.castShadow = true;
         g.add(hopper);
 
         const ring = new THREE.Mesh(
-          new THREE.RingGeometry(1.35, 1.68, 32),
+          new THREE.RingGeometry(1.3, 1.62, 32),
           new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide })
         );
         ring.rotation.x = -Math.PI / 2;
-        ring.position.set(0, 0.26, 1.9);
+        ring.position.set(0, 0.16, 1.8);
         g.add(ring);
 
         scene.add(g);
       }
       buildLunarDepot();
 
-      // --- Detailed Wide Broom / Push Brush Viewmodel (Matching Screenshot) ---
-      const toolGroup = new THREE.Group();
-      camera.add(toolGroup);
-      scene.add(camera);
+      // --- Visible 3D Wide Broom in World Space (Always Visible & Sweeping Ground) ---
+      const broomGroup = new THREE.Group();
+      scene.add(broomGroup);
 
-      // Long metallic shaft
-      const shaft = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.013, 0.015, 1.15, 12),
-        new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.75, roughness: 0.25 })
+      // Long metallic pole extending down toward ground
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.018, 0.022, 1.65, 12),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.75, roughness: 0.25 })
       );
-      shaft.rotation.x = Math.PI / 2;
-      shaft.position.set(0, 0, -0.45);
-      toolGroup.add(shaft);
+      pole.rotation.x = Math.PI / 2;
+      pole.position.set(0, 0, -0.82);
+      broomGroup.add(pole);
 
-      // Joint bracket
-      const bracket = new THREE.Mesh(
-        new THREE.BoxGeometry(0.09, 0.045, 0.06),
+      // Joint connector
+      const joint = new THREE.Mesh(
+        new THREE.BoxGeometry(0.14, 0.06, 0.08),
         new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 })
       );
-      bracket.position.set(0, -0.01, -1.02);
-      toolGroup.add(bracket);
+      joint.position.set(0, -0.02, -1.62);
+      broomGroup.add(joint);
 
-      // Wide wooden/composite broom block
-      const broomBlock = new THREE.Mesh(
-        new THREE.BoxGeometry(0.38, 0.036, 0.065),
-        new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.7 })
+      // Wooden broom head
+      const broomHead = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.055, 0.095),
+        new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.65 })
       );
-      broomBlock.position.set(0, -0.025, -1.04);
-      toolGroup.add(broomBlock);
+      broomHead.position.set(0, -0.045, -1.65);
+      broomHead.castShadow = true;
+      broomGroup.add(broomHead);
 
-      // Dense Orange Bristles (matching screenshot's wide orange broom)
+      // Bright Orange Bristles (matching Moon Sweepers Wide Broom)
       const bristles = new THREE.Mesh(
-        new THREE.BoxGeometry(0.39, 0.055, 0.072),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.85 })
+        new THREE.BoxGeometry(0.70, 0.085, 0.105),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.8 })
       );
-      bristles.position.set(0, -0.062, -1.04);
-      toolGroup.add(bristles);
-
-      const TOOL_REST_POS = new THREE.Vector3(0.22, -0.34, -0.15);
-      toolGroup.position.copy(TOOL_REST_POS);
-      toolGroup.rotation.set(-0.26, 0.14, 0);
+      bristles.position.set(0, -0.105, -1.65);
+      bristles.castShadow = true;
+      broomGroup.add(bristles);
 
       function syncToolAppearance() {
         const t = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
-        broomBlock.scale.x = t.width / 0.38;
-        bristles.scale.x = t.width / 0.38;
+        broomHead.scale.x = t.width / 0.68;
+        bristles.scale.x = t.width / 0.68;
         document.getElementById('tool-tag-name').textContent = t.name;
         document.getElementById('tool-icon-circle').textContent = t.icon;
         document.getElementById('sweep-btn').textContent = t.icon;
@@ -1060,7 +1043,7 @@
         bot.add(roller);
 
         const a = Math.random() * Math.PI * 2;
-        bot.position.set(Math.cos(a) * 7, 0, Math.sin(a) * 7);
+        bot.position.set(Math.cos(a) * 8, 0, Math.sin(a) * 8);
         bot.userData = { angle: a, timer: 0 };
         scene.add(bot);
         robotMeshes.push(bot);
@@ -1069,9 +1052,9 @@
 
       // --- Regolith Pebble & Dust Spray Particles ---
       const particles = [];
-      const pGeo = new THREE.DodecahedronGeometry(0.035, 0);
+      const pGeo = new THREE.DodecahedronGeometry(0.032, 0);
       const pMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9 });
-      for (let i = 0; i < 45; i++) {
+      for (let i = 0; i < 50; i++) {
         const m = new THREE.Mesh(pGeo, pMat);
         m.visible = false;
         scene.add(m);
@@ -1083,13 +1066,13 @@
           const p = particles[pCursor];
           pCursor = (pCursor + 1) % particles.length;
           p.mesh.position.set(
-            pt.x + (Math.random() - 0.5) * 0.45,
-            0.12,
-            pt.z + (Math.random() - 0.5) * 0.45
+            pt.x + (Math.random() - 0.5) * 0.55,
+            0.1,
+            pt.z + (Math.random() - 0.5) * 0.55
           );
           p.vel.set(
             forwardDir.x * (1.2 + Math.random()) + (Math.random() - 0.5) * 1.4,
-            1.1 + Math.random() * 1.1,
+            1.15 + Math.random() * 1.0,
             forwardDir.z * (1.2 + Math.random()) + (Math.random() - 0.5) * 1.4
           );
           p.life = 0.42;
@@ -1097,7 +1080,7 @@
         }
       }
 
-      // --- Sweeping Logic (Carves Sharp 3D Channels in Regolith) ---
+      // --- Sweeping Logic (Carves Sharp Rectangular/Rounded Channels) ---
       let sectorBonusGiven = false;
       const sectionBanner = document.getElementById('section-banner');
 
@@ -1122,14 +1105,13 @@
               const idx = py * DUST_RES + px;
               const cur = dustData[idx];
               if (cur > 0) {
-                // Crisp flat-bottom brush profile with sharp walls (matching Moon Sweepers)
-                const edgeFactor = d < rPx * 0.78 ? 1.0 : (1.0 - (d - rPx * 0.78) / (rPx * 0.22));
-                const rem = Math.min(cur, Math.ceil(power * edgeFactor * 255));
+                // Crisp full removal inside brush radius
+                const rem = Math.min(cur, Math.ceil(power * 255));
                 if (rem > 0) {
                   dustData[idx] = cur - rem;
                   remainingDust -= rem;
                   if (addToTank) {
-                    state.dust = Math.min(maxDust, state.dust + (rem / 255) * 0.045);
+                    state.dust = Math.min(maxDust, state.dust + (rem / 255) * 0.012);
                   }
                   sweptAny = true;
                 }
@@ -1152,11 +1134,11 @@
         return sweptAny;
       }
 
-      // --- Controls (Desktop Pointer Lock + Fixed Keyboard + Mobile Touch) ---
+      // --- Controls ---
       const player = {
-        pos: new THREE.Vector3(0, 1.72, 2.0),
+        pos: new THREE.Vector3(0, 1.75, 2.0),
         yaw: 0,
-        pitch: -0.34,
+        pitch: -0.45,
         bob: 0,
         scrubPhase: 0
       };
@@ -1227,11 +1209,11 @@
       document.addEventListener('mousemove', (e) => {
         if (document.pointerLockElement === canvas) {
           player.yaw -= e.movementX * 0.0024;
-          player.pitch = Math.max(-1.28, Math.min(0.75, player.pitch - e.movementY * 0.0022));
+          player.pitch = Math.max(-1.25, Math.min(0.65, player.pitch - e.movementY * 0.0022));
         }
       });
 
-      // Touch controls for mobile
+      // Touch controls
       const joyZone = document.getElementById('joystick-zone');
       const joyKnob = document.getElementById('joystick-knob');
       let joyId = null;
@@ -1259,7 +1241,7 @@
       canvas.addEventListener('touchmove', (e) => {
         for (const t of e.changedTouches) if (t.identifier === lookId) {
           player.yaw -= (t.clientX - lastTX) * 0.0055;
-          player.pitch = Math.max(-1.28, Math.min(0.75, player.pitch - (t.clientY - lastTY) * 0.0045));
+          player.pitch = Math.max(-1.25, Math.min(0.65, player.pitch - (t.clientY - lastTY) * 0.0045));
           lastTX = t.clientX; lastTY = t.clientY;
         }
       }, { passive: true });
@@ -1309,8 +1291,8 @@
       document.getElementById('pack-capsule-btn').addEventListener('click', packCapsule);
       document.getElementById('turbo-btn').addEventListener('click', activateTurbo);
       document.getElementById('sell-now-btn').addEventListener('click', () => {
-        const d = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.9));
-        if (d < 5.2) depositAtDepot();
+        const d = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
+        if (d < 5.5) depositAtDepot();
         else toast('Walk closer to the Lunar Depot Hopper!');
       });
 
@@ -1413,7 +1395,7 @@
         if (activeKeys.has('KeyA') || activeKeys.has('ArrowLeft')) moveX -= 1;
         if (activeKeys.has('KeyD') || activeKeys.has('ArrowRight')) moveX += 1;
 
-        const speed = (5.2 + (state.speedLv - 1) * 0.85) * (turboTimer > 0 ? 1.45 : 1);
+        const speed = (5.4 + (state.speedLv - 1) * 0.85) * (turboTimer > 0 ? 1.45 : 1);
         const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
         const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
         const move = new THREE.Vector3().addScaledVector(forward, -moveZ).addScaledVector(right, moveX);
@@ -1432,47 +1414,64 @@
         camera.rotation.y = player.yaw;
         camera.rotation.x = player.pitch;
 
-        // Update astronaut shadow caster & sky elements relative to player
+        // Astronaut shadow & sky follow player
         shadowBody.position.set(player.pos.x, 0, player.pos.z);
         shadowBody.rotation.y = player.yaw;
         stars.position.set(player.pos.x, 0, player.pos.z);
-        earthSprite.position.set(player.pos.x - 52, 46, player.pos.z - 85);
+        earthSprite.position.set(player.pos.x - 56, 48, player.pos.z - 90);
 
         if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
 
-        // Broom sweeping on regolith
+        // Determine ground target point right in front of the player (or under crosshair)
         const activeTool = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
         const crosshair = document.getElementById('crosshair');
-        let swept = false;
 
-        if (isCleaning || turboTimer > 0) {
-          raycaster.setFromCamera(centerNDC, camera);
-          const hits = raycaster.intersectObject(bedrockGround);
-          if (hits.length > 0 && hits[0].distance < 6.0) {
-            const pt = hits[0].point;
-            const rad = activeTool.radius * (turboTimer > 0 ? 1.4 : 1);
-            const pow = activeTool.power * dt * (turboTimer > 0 ? 1.8 : 1);
-            swept = sweepRegolithAt(pt.x, pt.z, rad, pow, true);
-            if (swept && Math.random() < 0.65) emitRegolithSpray(pt, forward);
-          }
+        raycaster.setFromCamera(centerNDC, camera);
+        const hits = raycaster.intersectObject(bedrockGround);
+        let sweepTarget = new THREE.Vector3()
+          .copy(player.pos)
+          .addScaledVector(forward, 2.25);
+        sweepTarget.y = 0;
+
+        if (hits.length > 0 && hits[0].distance < 4.8) {
+          sweepTarget.copy(hits[0].point);
         }
 
-        // Broom push-and-sweep animation
+        let swept = false;
+        if (isCleaning || turboTimer > 0) {
+          const rad = activeTool.radius * (turboTimer > 0 ? 1.4 : 1);
+          const pow = activeTool.power * dt * (turboTimer > 0 ? 1.8 : 1);
+          swept = sweepRegolithAt(sweepTarget.x, sweepTarget.z, rad, pow, true);
+          if (swept && Math.random() < 0.7) emitRegolithSpray(sweepTarget, forward);
+        }
+
+        // Update 3D Wide Broom position in front of camera so it's always clearly visible!
         if (swept || isCleaning) {
-          player.scrubPhase += dt * 15;
+          player.scrubPhase += dt * 16;
           crosshair.classList.add('active');
-          toolGroup.position.x = TOOL_REST_POS.x - 0.14 + Math.sin(player.scrubPhase) * 0.12;
-          toolGroup.position.y = TOOL_REST_POS.y - 0.05 + Math.abs(Math.cos(player.scrubPhase)) * 0.02;
-          toolGroup.position.z = TOOL_REST_POS.z - 0.08 + Math.cos(player.scrubPhase) * 0.06;
-          toolGroup.rotation.y = 0.05 + Math.sin(player.scrubPhase) * 0.18;
         } else {
           crosshair.classList.remove('active');
-          const lerp = 1 - Math.exp(-12 * dt);
-          toolGroup.position.lerp(TOOL_REST_POS, lerp);
-          toolGroup.rotation.y += (0.14 - toolGroup.rotation.y) * lerp;
         }
 
-        // Autonomous Rover Bots carving paths
+        const swayX = (swept || isCleaning) ? Math.sin(player.scrubPhase) * 0.16 : 0.25;
+        const pushZ = (swept || isCleaning) ? -0.18 + Math.cos(player.scrubPhase) * 0.08 : 0;
+
+        // Position broom handle from player's right hip down toward the sweep target on ground
+        const handPos = new THREE.Vector3()
+          .copy(camera.position)
+          .addScaledVector(right, swayX)
+          .addScaledVector(forward, 0.35 + pushZ);
+        handPos.y -= 0.45;
+
+        broomGroup.position.copy(handPos);
+        const targetLook = new THREE.Vector3(
+          sweepTarget.x + right.x * (swept || isCleaning ? Math.sin(player.scrubPhase) * 0.22 : 0),
+          0.14,
+          sweepTarget.z + right.z * (swept || isCleaning ? Math.sin(player.scrubPhase) * 0.22 : 0)
+        );
+        broomGroup.lookAt(targetLook);
+
+        // Autonomous Rover Bots
         for (const bot of robotMeshes) {
           bot.userData.timer += dt;
           if (bot.userData.timer > 3.8) {
@@ -1485,21 +1484,21 @@
           if (Math.hypot(bot.position.x, bot.position.z) > 19) {
             bot.userData.angle = Math.atan2(-bot.position.z, -bot.position.x);
           }
-          sweepRegolithAt(bot.position.x, bot.position.z, 0.95, 2.2 * dt, false);
+          sweepRegolithAt(bot.position.x, bot.position.z, 0.85, 3.0 * dt, false);
           state.coins = +(state.coins + 0.4 * dt).toFixed(2);
         }
 
-        // Low-gravity lunar pebble spray
+        // Low-gravity lunar particles
         for (const p of particles) {
           if (!p.mesh.visible) continue;
           p.life -= dt;
           if (p.life <= 0) { p.mesh.visible = false; continue; }
-          p.vel.y -= 2.4 * dt; // Low lunar gravity!
+          p.vel.y -= 2.4 * dt;
           p.mesh.position.addScaledVector(p.vel, dt);
         }
 
         // Auto-deposit at Lunar Depot Hopper
-        const depotDist = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.9));
+        const depotDist = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
         if (depotDist < 2.8 && state.dust > 0.01) {
           depositAtDepot();
         }
