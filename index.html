@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Help Me To Clean The Desert - Realistic 3D</title>
+  <title>Desert Sweepers - Moon Sweepers Edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,8 +18,8 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #dfb379;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a1612;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       touch-action: none;
     }
 
@@ -32,257 +32,385 @@
       z-index: 1;
     }
 
-    /* HUD Overlay */
+    /* Crosshair */
+    #crosshair {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      z-index: 8;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+
+    #crosshair.active {
+      transform: translate(-50%, -50%) scale(1.45);
+      border-color: #f97316;
+    }
+
+    /* HUD Overlay - Exact Moon Sweepers Layout */
     #hud {
       position: fixed;
       inset: 0;
       z-index: 10;
       pointer-events: none;
+      padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     }
 
-    .top-bar {
+    /* Top Row */
+    .top-hud {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
       width: 100%;
     }
 
-    .glass-panel {
-      background: rgba(24, 18, 12, 0.62);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 214, 128, 0.42);
-      border-radius: 14px;
-      color: #fff8eb;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-    }
-
-    .weight-card {
-      padding: 8px 12px;
-      min-width: 122px;
+    .top-left-btns {
+      display: flex;
+      gap: 8px;
       pointer-events: auto;
     }
 
-    .weight-text {
-      font-size: 13px;
-      font-weight: 800;
-      direction: ltr;
-      text-align: center;
-      margin-bottom: 5px;
-    }
-
-    .weight-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .weight-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #34d399, #fbbf24, #ef4444);
-      transition: width 0.15s ease;
-    }
-
-    .compass-wrap {
-      flex: 1;
-      max-width: 245px;
-      min-width: 128px;
-      padding: 7px 10px;
-      text-align: center;
+    .hud-chip-btn {
+      background: rgba(18, 20, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .compass-track {
-      color: #ffefd0;
+    .hud-chip-btn:active { transform: scale(0.95); }
+
+    /* Moon Sweepers Top Ruler Compass */
+    .compass-ruler {
+      flex: 1;
+      max-width: 340px;
+      margin: 0 10px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .ruler-ticks {
+      font-family: monospace;
       font-size: 11px;
+      letter-spacing: 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding-bottom: 2px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .ruler-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fde047;
+      margin-top: 2px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Top Right Sector Progress Ring */
+    .sector-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(18, 20, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 6px 11px;
+      color: #fff;
+    }
+
+    .sector-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(#22c55e var(--pct, 0%), rgba(255,255,255,0.18) 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sector-ring-inner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #181a1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .sector-meta {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .sector-id {
+      font-size: 9px;
+      font-weight: 700;
+      color: #cbd5e1;
       letter-spacing: 0.6px;
     }
 
-    .shop-marker {
-      color: #ffd166;
-      font-weight: 800;
-      margin-top: 2px;
-      font-size: 11px;
+    .sector-pct {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
     }
 
-    .right-stats {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
+    .sector-sub {
+      font-size: 8px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.8px;
     }
 
-    .clean-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .clean-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-    }
-
-    .coins-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .coin-pill {
-      padding: 6px 11px;
-      color: #fde68a;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .shop-btn {
-      pointer-events: auto;
-      background: linear-gradient(135deg, #f59e0b, #b45309);
-      border: 1.5px solid rgba(254, 243, 199, 0.85);
-      border-radius: 12px;
-      padding: 7px 12px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.45);
-    }
-
-    #crosshair {
+    /* Section Complete Banner */
+    #section-banner {
       position: fixed;
-      top: 50%;
+      top: 22%;
       left: 50%;
-      width: 16px;
-      height: 16px;
-      transform: translate(-50%, -50%);
-      border: 2px solid rgba(255, 250, 235, 0.9);
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%) scale(0.9);
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid #22c55e;
+      color: #4ade80;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      z-index: 20;
+      opacity: 0;
       pointer-events: none;
-      z-index: 9;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      transition: all 0.25s ease;
+      text-align: center;
     }
 
-    #crosshair.active {
-      transform: translate(-50%, -50%) scale(1.35);
-      border-color: #fde047;
-      background: rgba(253, 224, 71, 0.22);
+    #section-banner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
     }
 
-    .bottom-bar {
+    /* Bottom Row - Moon Sweepers Style */
+    .bottom-hud {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       width: 100%;
-      padding: 0 4px;
     }
 
-    #joystick-zone {
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      background: rgba(255, 248, 231, 0.14);
-      border: 2px solid rgba(255, 215, 130, 0.48);
+    /* Bottom Left Tank + Weight */
+    .tank-panel {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .tank-visual {
+      width: 24px;
+      height: 54px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-radius: 6px;
+      background: rgba(15, 18, 22, 0.7);
       position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .tank-fill {
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      transition: height 0.12s ease;
+    }
+
+    .tank-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tool-tag {
+      background: #f59e0b;
+      color: #111827;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      width: fit-content;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .weight-readout {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      line-height: 1;
+    }
+
+    .weight-readout span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Bottom Center Tool Circle & Capsule Action */
+    .center-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .tool-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(18, 20, 24, 0.72);
+      border: 2.5px solid #f97316;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .action-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-key {
+      background: rgba(15, 18, 22, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f1f5f9;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mini-key b {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 0 4px;
+      border-radius: 3px;
+      margin-right: 3px;
+    }
+
+    /* Bottom Right Coins & Controls */
+    .bottom-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .touch-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #sweep-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fb923c, #ea580c);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      color: #fff;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.5);
+      cursor: pointer;
+    }
+
+    #sweep-btn.pressing {
+      transform: scale(0.9);
+      background: #c2410c;
+    }
+
+    .money-readout {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .coin-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047, #eab308);
+      border: 2px solid #fef9c3;
+      color: #713f12;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Floating Touch Joystick */
+    #joystick-zone {
+      position: fixed;
+      left: 16px;
+      bottom: 84px;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      z-index: 12;
       pointer-events: auto;
       touch-action: none;
     }
 
     #joystick-knob {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff2cc, #cf9848);
-      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.75);
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       pointer-events: none;
     }
 
-    .center-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .tool-badge {
-      padding: 6px 14px;
-      color: #fde68a;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .right-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      pointer-events: auto;
-    }
-
-    #turbo-btn {
-      background: rgba(24, 18, 12, 0.72);
-      border: 2px solid #38bdf8;
-      color: #e0f2fe;
-      border-radius: 99px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    #turbo-btn.ready {
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
-    }
-
-    #sweep-btn {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fcd34d, #d97706);
-      border: 3px solid #fef3c7;
-      color: #fff;
-      font-size: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
-      cursor: pointer;
-      touch-action: none;
-      transition: transform 0.08s ease;
-    }
-
-    #sweep-btn.pressing {
-      transform: scale(0.9);
-      background: radial-gradient(circle at 30% 30%, #f59e0b, #92400e);
-    }
-
-    /* Shop Modal */
+    /* Supply Terminal Modal */
     #shop-modal {
       position: fixed;
       inset: 0;
-      background: rgba(14, 10, 6, 0.8);
+      background: rgba(10, 12, 16, 0.82);
       z-index: 30;
       display: none;
       align-items: center;
@@ -290,101 +418,91 @@
       padding: 16px;
     }
 
-    .shop-box {
-      background: #231a12;
-      border: 2px solid #f59e0b;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 400px;
-      padding: 18px;
-      color: #fef3c7;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-    }
-
-    .shop-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 205, 110, 0.25);
-      padding-bottom: 10px;
-    }
-
-    .shop-header h2 {
-      margin: 0;
-      font-size: 18px;
-      color: #fbbf24;
-    }
-
-    .close-shop {
-      background: rgba(255, 255, 255, 0.12);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .upgrade-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 205, 110, 0.2);
+    .terminal-card {
+      background: #181c24;
+      border: 2px solid #f97316;
       border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      width: 100%;
+      max-width: 410px;
+      padding: 16px;
+      color: #f8fafc;
     }
 
-    .upgrade-info h4 {
-      margin: 0 0 3px 0;
-      font-size: 14px;
-      color: #fffbeb;
+    .terminal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .upgrade-info p {
+    .terminal-head h3 {
       margin: 0;
-      font-size: 11px;
-      color: #d6c3a5;
+      font-size: 16px;
+      color: #fb923c;
+      letter-spacing: 0.5px;
     }
 
-    .buy-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
+    .close-btn {
+      background: rgba(255,255,255,0.1);
       border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
       color: #fff;
-      font-weight: 800;
-      font-size: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
       cursor: pointer;
-      min-width: 78px;
     }
 
-    .buy-btn:disabled {
-      background: #57534e;
-      color: #a8a29e;
+    .upg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+
+    .upg-row h4 { margin: 0 0 2px 0; font-size: 13px; color: #fff; }
+    .upg-row p { margin: 0; font-size: 11px; color: #94a3b8; }
+
+    .upg-buy {
+      background: #22c55e;
+      border: none;
+      color: #052e16;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-width: 74px;
+    }
+
+    .upg-buy:disabled {
+      background: #334155;
+      color: #64748b;
       cursor: not-allowed;
     }
 
-    .float-msg {
+    .float-toast {
       position: fixed;
       left: 50%;
-      top: 40%;
+      top: 38%;
       transform: translate(-50%, -50%);
       color: #fde047;
       font-weight: 900;
-      font-size: 18px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      font-size: 16px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
       pointer-events: none;
       z-index: 25;
-      animation: floatUp 0.9s ease-out forwards;
+      animation: toastUp 0.85s ease-out forwards;
     }
 
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.92); }
-      100% { opacity: 0; transform: translate(-50%, -135%) scale(1.15); }
+    @keyframes toastUp {
+      0% { opacity: 1; transform: translate(-50%, -50%); }
+      100% { opacity: 0; transform: translate(-50%, -130%); }
     }
   </style>
 </head>
@@ -392,988 +510,852 @@
 
   <canvas id="game-canvas"></canvas>
   <div id="crosshair"></div>
+  <div id="section-banner">SECTION COMPLETE<br><span style="font-size:12px;color:#fff">+15.00 $ BONUS</span></div>
+
+  <div id="joystick-zone"><div id="joystick-knob"></div></div>
 
   <div id="hud">
-    <div class="top-bar">
-      <div class="glass-panel weight-card">
-        <div class="weight-text" id="weight-display">0.00 / 1.0 KG</div>
-        <div class="weight-bar-bg">
-          <div class="weight-bar-fill" id="weight-fill"></div>
-        </div>
+    <!-- Top Row -->
+    <div class="top-hud">
+      <div class="top-left-btns">
+        <button class="hud-chip-btn" id="open-shop-btn">🛠️ SUPPLY</button>
+        <button class="hud-chip-btn" id="sell-now-btn">📦 DEPOT</button>
       </div>
 
-      <div class="glass-panel compass-wrap">
-        <div class="compass-track" id="compass-dir">N • [ NE ] • E</div>
-        <div class="shop-marker" id="shop-dist">⛺ الخيمة: 12m</div>
+      <div class="compass-ruler">
+        <div class="ruler-ticks" id="compass-ruler-text">| . . N . . | . . NE . . | . . E . . |</div>
+        <div class="ruler-sub" id="depot-dist-text">DEPOT STATION: 10m</div>
       </div>
 
-      <div class="right-stats">
-        <div class="glass-panel clean-pill">
-          <span class="clean-dot"></span>
-          <span id="clean-display">0.0%</span>
+      <div class="sector-box">
+        <div class="sector-ring" id="sector-ring" style="--pct: 0%">
+          <div class="sector-ring-inner" id="sector-hex-id">H01</div>
         </div>
-        <div class="coins-row">
-          <div class="glass-panel coin-pill" id="coins-display">0 💰</div>
-          <button class="shop-btn" id="open-shop-btn">🛒 المتجر</button>
+        <div class="sector-meta">
+          <div class="sector-id" id="sector-label">SECTOR 01</div>
+          <div class="sector-pct" id="sector-pct-text">0.0%</div>
+          <div class="sector-sub">CLEANED</div>
         </div>
       </div>
     </div>
 
-    <div class="bottom-bar">
-      <div id="joystick-zone">
-        <div id="joystick-knob"></div>
+    <!-- Bottom Row -->
+    <div class="bottom-hud">
+      <div class="tank-panel">
+        <div class="tank-visual">
+          <div class="tank-fill" id="tank-fill-bar"></div>
+        </div>
+        <div class="tank-info">
+          <div class="tool-tag" id="tool-tag-name">TOOTHBRUSH</div>
+          <div class="weight-readout" id="weight-readout">0.00 <span>/ 0.50 KG</span></div>
+        </div>
       </div>
 
-      <div class="center-bottom">
-        <div class="glass-panel tool-badge" id="tool-name-badge">🥄 ملعقة صغيرة (Lv.1)</div>
+      <div class="center-dock">
+        <div class="tool-circle" id="tool-icon-circle">🪥</div>
+        <div class="action-pills">
+          <button class="mini-key" id="pack-capsule-btn"><b>Q</b>Pack Capsule</button>
+          <button class="mini-key" id="turbo-btn"><b>E</b>Turbo</button>
+        </div>
       </div>
 
-      <div class="right-controls">
-        <button id="turbo-btn" class="ready">⚡ تيربو جاهز</button>
-        <button id="sweep-btn" aria-label="كنس">🧹</button>
+      <div class="bottom-right-stack">
+        <div class="touch-controls-row">
+          <button id="sweep-btn" aria-label="Clean">🪥</button>
+        </div>
+        <div class="money-readout">
+          <span id="coins-text">0.00</span>
+          <div class="coin-badge">$</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Shop Modal -->
+  <!-- Supply Wall Terminal Modal -->
   <div id="shop-modal">
-    <div class="shop-box">
-      <div class="shop-header">
-        <h2>⛺ متجر تطوير الصحراء</h2>
-        <button class="close-shop" id="close-shop-btn">✕</button>
+    <div class="terminal-card">
+      <div class="terminal-head">
+        <h3>SUPPLY WALL TERMINAL</h3>
+        <button class="close-btn" id="close-shop-btn">✕</button>
       </div>
 
-      <div class="upgrade-item">
-        <div class="upgrade-info">
-          <h4 id="upg-tool-title">تطوير الأداة (Lv.1)</h4>
-          <p>يزيد مساحة وسرعة تنظيف الرمل</p>
+      <div class="upg-row">
+        <div>
+          <h4 id="upg-tool-name">Next Tool: Nail Brush</h4>
+          <p>Wider brush head & faster dust removal</p>
         </div>
-        <button class="buy-btn" id="buy-tool-btn">25 💰</button>
+        <button class="upg-buy" id="buy-tool-btn">10.00 $</button>
       </div>
 
-      <div class="upgrade-item">
-        <div class="upgrade-info">
-          <h4 id="upg-bag-title">توسيع الحقيبة (1.0 KG)</h4>
-          <p>تحمل رملاً وكنوزاً أكثر قبل البيع</p>
+      <div class="upg-row">
+        <div>
+          <h4 id="upg-tank-name">Dust Canister (0.50 KG)</h4>
+          <p>Increases dust storage capacity</p>
         </div>
-        <button class="buy-btn" id="buy-bag-btn">20 💰</button>
+        <button class="upg-buy" id="buy-tank-btn">8.00 $</button>
       </div>
 
-      <div class="upgrade-item">
-        <div class="upgrade-info">
-          <h4 id="upg-speed-title">حذاء الصحراء (Lv.1)</h4>
-          <p>يزيد سرعة المشي والتنقل</p>
+      <div class="upg-row">
+        <div>
+          <h4 id="upg-bot-name">Mk I Robot Vacuum (0)</h4>
+          <p>Spawns an autonomous 3D cleaning bot</p>
         </div>
-        <button class="buy-btn" id="buy-speed-btn">30 💰</button>
+        <button class="upg-buy" id="buy-bot-btn">25.00 $</button>
       </div>
 
-      <div class="upgrade-item">
-        <div class="upgrade-info">
-          <h4 id="upg-bot-title">روبوت كنس آلي (0)</h4>
-          <p>يكنس ويجمع لك تلقائياً باستمرار</p>
+      <div class="upg-row">
+        <div>
+          <h4 id="upg-speed-name">Suit Thrusters (Lv.1)</h4>
+          <p>Increases movement speed across sectors</p>
         </div>
-        <button class="buy-btn" id="buy-bot-btn">60 💰</button>
+        <button class="upg-buy" id="buy-speed-btn">12.00 $</button>
       </div>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    // --- Save State ---
-    const SAVE_KEY = 'desert_sweeper_realistic_v1';
-    const defaultState = {
+    // --- Game State & Progression ---
+    const SAVE_KEY = 'moon_sweepers_desert_v1';
+    const TOOLS = [
+      { name: 'TOOTHBRUSH', icon: '🪥', radius: 0.65, power: 1.4, color: 0xf97316 },
+      { name: 'NAIL BRUSH', icon: '🧽', radius: 1.05, power: 2.1, color: 0x38bdf8 },
+      { name: 'HAND BRUSH', icon: '🧹', radius: 1.45, power: 2.9, color: 0xeab308 },
+      { name: 'HEAVY BROOM', icon: '🪠', radius: 1.95, power: 3.8, color: 0x22c55e },
+      { name: 'SAND VACUUM', icon: '🌪️', radius: 2.55, power: 5.0, color: 0xa855f7 }
+    ];
+
+    let state = {
       coins: 0,
-      bag: 0,
-      toolLv: 1,
-      bagLv: 1,
+      dust: 0,
+      capsules: 0,
+      toolIdx: 0,
+      tankLv: 1,
       speedLv: 1,
       bots: 0
     };
-    let state = { ...defaultState };
     try {
       const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-      if (saved) state = { ...defaultState, ...saved };
+      if (saved) state = { ...state, ...saved };
     } catch (e) {}
 
-    function saveGame() {
+    function saveState() {
       try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    const TOOL_NAMES = [
-      '🥄 ملعقة صغيرة',
-      '🪥 فرشاة خشبية',
-      '🧹 مكنسة قش',
-      '🪠 مكنسة عريضة',
-      '🌪️ شفاط رملي',
-      '⚡ مكنسة توربينية'
-    ];
+    function getMaxDust() { return +(0.50 + (state.tankLv - 1) * 0.45).toFixed(2); }
+    function getToolCost() { return +(10 * Math.pow(1.85, state.toolIdx)).toFixed(2); }
+    function getTankCost() { return +(8 * Math.pow(1.65, state.tankLv - 1)).toFixed(2); }
+    function getBotCost() { return +(25 * Math.pow(1.9, state.bots)).toFixed(2); }
+    function getSpeedCost() { return +(12 * Math.pow(1.65, state.speedLv - 1)).toFixed(2); }
 
-    function getMaxBag() { return +(1.0 + (state.bagLv - 1) * 0.8).toFixed(1); }
-    function getToolCost() { return Math.floor(25 * Math.pow(1.65, state.toolLv - 1)); }
-    function getBagCost() { return Math.floor(20 * Math.pow(1.6, state.bagLv - 1)); }
-    function getSpeedCost() { return Math.floor(30 * Math.pow(1.65, state.speedLv - 1)); }
-    function getBotCost() { return Math.floor(60 * Math.pow(1.85, state.bots)); }
-
-    // --- Renderer, Scene & Camera ---
+    // --- Three.js Renderer & Scene ---
     const canvas = document.getElementById('game-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
 
     const scene = new THREE.Scene();
-    const SKY_COLOR = 0xe8be88;
-    scene.background = new THREE.Color(SKY_COLOR);
-    scene.fog = new THREE.FogExp2(SKY_COLOR, 0.011);
+    const FOG_COLOR = 0xdcb482;
+    scene.background = new THREE.Color(FOG_COLOR);
+    scene.fog = new THREE.FogExp2(FOG_COLOR, 0.012);
 
-    const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 200);
+    const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 180);
     camera.rotation.order = 'YXZ';
 
-    function updateViewport() {
+    function onResize() {
       const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
       const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
     }
-    window.addEventListener('resize', updateViewport);
-    if (window.visualViewport) window.visualViewport.addEventListener('resize', updateViewport);
-    updateViewport();
+    window.addEventListener('resize', onResize);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
+    onResize();
 
-    // --- Gradient Sky Dome & Sun ---
+    // Sky Dome
     const skyCanvas = document.createElement('canvas');
-    skyCanvas.width = 32;
-    skyCanvas.height = 256;
-    const skyCtx = skyCanvas.getContext('2d');
-    const skyGrad = skyCtx.createLinearGradient(0, 0, 0, 256);
-    skyGrad.addColorStop(0.0, '#4a89bd');
-    skyGrad.addColorStop(0.45, '#9ec5df');
-    skyGrad.addColorStop(0.78, '#edd0a3');
-    skyGrad.addColorStop(1.0, '#e8be88');
-    skyCtx.fillStyle = skyGrad;
-    skyCtx.fillRect(0, 0, 32, 256);
+    skyCanvas.width = 32; skyCanvas.height = 256;
+    const sCtx = skyCanvas.getContext('2d');
+    const grad = sCtx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0.0, '#3b7ab8');
+    grad.addColorStop(0.5, '#95bedc');
+    grad.addColorStop(0.85, '#e8c696');
+    grad.addColorStop(1.0, '#dcb482');
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, 32, 256);
 
     const skyDome = new THREE.Mesh(
-      new THREE.SphereGeometry(150, 24, 16),
+      new THREE.SphereGeometry(140, 20, 14),
       new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas), side: THREE.BackSide, fog: false })
     );
     scene.add(skyDome);
 
-    const sunDisc = new THREE.Mesh(
-      new THREE.CircleGeometry(6.5, 24),
-      new THREE.MeshBasicMaterial({ color: 0xfff3c4, fog: false })
-    );
-    sunDisc.position.set(55, 58, -75);
-    sunDisc.lookAt(0, 0, 0);
-    scene.add(sunDisc);
+    // Lighting
+    scene.add(new THREE.HemisphereLight(0xfff8eb, 0xb07c44, 0.88));
+    const sun = new THREE.DirectionalLight(0xffe6ba, 1.35);
+    sun.position.set(26, 40, -22);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.near = 5;
+    sun.shadow.camera.far = 110;
+    sun.shadow.camera.left = -35;
+    sun.shadow.camera.right = 35;
+    sun.shadow.camera.top = 35;
+    sun.shadow.camera.bottom = -35;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
 
-    // --- Lighting ---
-    const hemiLight = new THREE.HemisphereLight(0xfff8eb, 0xb88246, 0.9);
-    scene.add(hemiLight);
-
-    const sunLight = new THREE.DirectionalLight(0xffe5b4, 1.4);
-    sunLight.position.set(28, 42, -24);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(1024, 1024);
-    sunLight.shadow.camera.near = 5;
-    sunLight.shadow.camera.far = 115;
-    const sBound = 36;
-    sunLight.shadow.camera.left = -sBound;
-    sunLight.shadow.camera.right = sBound;
-    sunLight.shadow.camera.top = sBound;
-    sunLight.shadow.camera.bottom = -sBound;
-    sunLight.shadow.bias = -0.0004;
-    scene.add(sunLight);
-
-    // --- Smooth Procedural Sand Textures ---
-    function createSandTextures() {
+    // --- Sand Base Texture ---
+    function buildSandTexture() {
       const size = 512;
-      const colorCanvas = document.createElement('canvas');
-      colorCanvas.width = colorCanvas.height = size;
-      const cCtx = colorCanvas.getContext('2d');
-
-      const bumpCanvas = document.createElement('canvas');
-      bumpCanvas.width = bumpCanvas.height = size;
-      const bCtx = bumpCanvas.getContext('2d');
-
-      const cImg = cCtx.createImageData(size, size);
-      const bImg = bCtx.createImageData(size, size);
-
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(size, size);
       for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
           const i = (y * size + x) * 4;
           const u = (x / size) * Math.PI * 2;
           const v = (y / size) * Math.PI * 2;
-          const ripple = Math.sin(v * 12 + Math.sin(u * 3) * 1.2) * 0.5 + 0.5;
-          const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1);
-          const grain = (hash - 0.5) * 10;
-
-          const tone = ripple * 13 + grain;
-          cImg.data[i] = Math.min(255, Math.max(0, 232 + tone));
-          cImg.data[i + 1] = Math.min(255, Math.max(0, 191 + tone * 0.85));
-          cImg.data[i + 2] = Math.min(255, Math.max(0, 132 + tone * 0.65));
-          cImg.data[i + 3] = 255;
-
-          const bVal = Math.min(255, Math.max(0, Math.floor(ripple * 195 + hash * 45)));
-          bImg.data[i] = bImg.data[i + 1] = bImg.data[i + 2] = bVal;
-          bImg.data[i + 3] = 255;
+          const ripple = Math.sin(v * 14 + Math.sin(u * 3) * 1.1) * 0.5 + 0.5;
+          const grain = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1);
+          const shade = ripple * 14 + grain * 10;
+          img.data[i] = Math.min(255, 224 + shade);
+          img.data[i + 1] = Math.min(255, 184 + shade * 0.85);
+          img.data[i + 2] = Math.min(255, 128 + shade * 0.65);
+          img.data[i + 3] = 255;
         }
       }
-      cCtx.putImageData(cImg, 0, 0);
-      bCtx.putImageData(bImg, 0, 0);
-
-      const map = new THREE.CanvasTexture(colorCanvas);
-      map.wrapS = map.wrapT = THREE.RepeatWrapping;
-      map.repeat.set(18, 18);
-
-      const bump = new THREE.CanvasTexture(bumpCanvas);
-      bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
-      bump.repeat.set(18, 18);
-
-      return { map, bump };
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(18, 18);
+      return tex;
     }
 
-    const sandTex = createSandTextures();
-
-    // Clean Base Sand Ground
+    const baseSandTex = buildSandTexture();
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(160, 160),
-      new THREE.MeshStandardMaterial({
-        map: sandTex.map,
-        bumpMap: sandTex.bump,
-        bumpScale: 0.14,
-        roughness: 0.88,
-        metalness: 0.02
-      })
+      new THREE.MeshStandardMaterial({ map: baseSandTex, roughness: 0.9 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    // --- Seamless Smooth Dust Layer (DataTexture Alpha Map) ---
-    const SECTOR_SIZE = 56;
-    const DUST_RES = 128;
-    const dustAlphaArray = new Uint8Array(DUST_RES * DUST_RES * 4);
-    const dustDataTex = new THREE.DataTexture(dustAlphaArray, DUST_RES, DUST_RES, THREE.RGBAFormat);
-    dustDataTex.magFilter = THREE.LinearFilter;
-    dustDataTex.minFilter = THREE.LinearFilter;
+    // --- Moon Sweepers Hexagonal Sectors System ---
+    const HEX_RADIUS = 5.4;
+    const HEX_RES = 40; // pixels per hex texture
+    const hexSectors = [];
+    const DEPOT_POS = new THREE.Vector3(0, 0, -10);
 
-    const TENT_POS = new THREE.Vector3(0, 0, -12);
-    let totalDustInitial = 0;
+    function createHexSector(cx, cz, index) {
+      const size = HEX_RADIUS * 2;
+      const data = new Uint8Array(HEX_RES * HEX_RES * 4);
+      let initialDust = 0;
 
-    function resetDustLayer() {
-      totalDustInitial = 0;
-      for (let gz = 0; gz < DUST_RES; gz++) {
-        for (let gx = 0; gx < DUST_RES; gx++) {
-          const idx = gz * DUST_RES + gx;
-          const pIdx = idx * 4;
-          const wx = ((gx + 0.5) / DUST_RES - 0.5) * SECTOR_SIZE;
-          const wz = ((gz + 0.5) / DUST_RES - 0.5) * SECTOR_SIZE;
-
-          const distTent = Math.hypot(wx - TENT_POS.x, wz - TENT_POS.z);
-          const distSpawn = Math.hypot(wx, wz);
+      for (let py = 0; py < HEX_RES; py++) {
+        for (let px = 0; px < HEX_RES; px++) {
+          const idx = (py * HEX_RES + px) * 4;
+          const nx = (px / (HEX_RES - 1) - 0.5) * 2;
+          const ny = (py / (HEX_RES - 1) - 0.5) * 2;
+          // Hex mask in UV space
+          const ax = Math.abs(nx);
+          const ay = Math.abs(ny);
+          const insideHex = (ay <= 0.866) && (ax * 0.866 + ay * 0.5 <= 0.866);
 
           let alpha = 0;
-          if (distTent >= 5.2 && distSpawn >= 2.8) {
-            const patch = 0.72 + 0.28 * Math.sin(wx * 0.28) * Math.cos(wz * 0.28);
-            alpha = Math.min(255, Math.floor(215 * patch));
-            totalDustInitial += alpha;
+          if (insideHex) {
+            const noise = 0.78 + 0.22 * Math.sin(px * 0.45) * Math.cos(py * 0.45);
+            alpha = Math.floor(215 * noise);
+            initialDust += alpha;
           }
 
-          // Warm dusty brown color
-          dustAlphaArray[pIdx] = 145;
-          dustAlphaArray[pIdx + 1] = 103;
-          dustAlphaArray[pIdx + 2] = 61;
-          dustAlphaArray[pIdx + 3] = alpha;
+          data[idx] = 132;
+          data[idx + 1] = 92;
+          data[idx + 2] = 54;
+          data[idx + 3] = alpha;
         }
       }
-      dustDataTex.needsUpdate = true;
+
+      const tex = new THREE.DataTexture(data, HEX_RES, HEX_RES, THREE.RGBAFormat);
+      tex.magFilter = THREE.LinearFilter;
+      tex.minFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
+
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(size, size),
+        new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.96, depthWrite: false })
+      );
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set(cx, 0.015, cz);
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+
+      // Glowing Hex Border Outline (like Moon Sweepers)
+      const borderPts = [];
+      for (let i = 0; i <= 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        borderPts.push(new THREE.Vector3(cx + Math.cos(a) * HEX_RADIUS * 0.98, 0.03, cz + Math.sin(a) * HEX_RADIUS * 0.98));
+      }
+      const borderMat = new THREE.LineBasicMaterial({ color: 0xf59e0b });
+      const borderLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPts), borderMat);
+      scene.add(borderLine);
+
+      return {
+        id: index + 1,
+        cx, cz,
+        data, tex, mesh, borderLine, borderMat,
+        initialDust,
+        remainingDust: initialDust,
+        completed: false
+      };
     }
-    resetDustLayer();
 
-    const dustOverlay = new THREE.Mesh(
-      new THREE.PlaneGeometry(SECTOR_SIZE, SECTOR_SIZE),
-      new THREE.MeshStandardMaterial({
-        map: dustDataTex,
-        bumpMap: sandTex.bump,
-        bumpScale: 0.08,
-        transparent: true,
-        roughness: 0.96,
-        depthWrite: false
-      })
-    );
-    dustOverlay.rotation.x = -Math.PI / 2;
-    dustOverlay.position.y = 0.015;
-    dustOverlay.receiveShadow = true;
-    scene.add(dustOverlay);
+    // Build 19 Hexagonal Sectors around Depot
+    const hexCoords = [[0, 0]];
+    const dxStep = HEX_RADIUS * 1.52;
+    const dzStep = HEX_RADIUS * 1.75;
+    for (let ring = 1; ring <= 2; ring++) {
+      for (let q = -ring; q <= ring; q++) {
+        for (let r = -ring; r <= ring; r++) {
+          if (Math.abs(q + r) <= ring && !(q === 0 && r === 0)) {
+            const x = q * dxStep;
+            const z = (r + q * 0.5) * dzStep;
+            if (Math.hypot(x - DEPOT_POS.x, z - DEPOT_POS.z) > 6.5) {
+              hexCoords.push([x, z]);
+            }
+          }
+        }
+      }
+    }
+    hexCoords.forEach(([x, z], idx) => {
+      if (Math.hypot(x - DEPOT_POS.x, z - DEPOT_POS.z) > 6.0) {
+        hexSectors.push(createHexSector(x, z, hexSectors.length));
+      }
+    });
 
-    // --- Desert Props: Tent, Dunes, Cacti, Rocks, Gems ---
-    let sellRing;
-    function buildTent() {
+    // --- Moon Sweepers Depot Station / Capsule Hopper ---
+    let hopperRing;
+    function buildDepotStation() {
       const group = new THREE.Group();
-      group.position.copy(TENT_POS);
+      group.position.copy(DEPOT_POS);
 
-      const base = new THREE.Mesh(
-        new THREE.BoxGeometry(6.6, 0.28, 5.6),
-        new THREE.MeshStandardMaterial({ color: 0x764c29, roughness: 0.9 })
+      // Base Pad
+      const pad = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.2, 4.5, 0.3, 8),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7, metalness: 0.3 })
       );
-      base.position.y = 0.14;
-      base.castShadow = true;
-      base.receiveShadow = true;
-      group.add(base);
+      pad.position.y = 0.15;
+      pad.receiveShadow = true;
+      pad.castShadow = true;
+      group.add(pad);
 
-      const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(4.5, 3.2, 4),
-        new THREE.MeshStandardMaterial({ color: 0xf5e5c3, roughness: 0.82 })
+      // White Modular Outpost Cabin (like Moon Sweepers lander/depot)
+      const cabin = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 2.8, 3.0),
+        new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 })
       );
-      roof.position.y = 2.65;
-      roof.rotation.y = Math.PI / 4;
-      roof.castShadow = true;
-      group.add(roof);
+      cabin.position.set(0, 1.65, -0.8);
+      cabin.castShadow = true;
+      group.add(cabin);
 
-      const poleGeo = new THREE.CylinderGeometry(0.08, 0.08, 2.2, 8);
-      const poleMat = new THREE.MeshStandardMaterial({ color: 0x56351c });
-      [[-2.5, -2], [2.5, -2], [-2.5, 2], [2.5, 2]].forEach(([px, pz]) => {
-        const pole = new THREE.Mesh(poleGeo, poleMat);
-        pole.position.set(px, 1.1, pz);
-        pole.castShadow = true;
-        group.add(pole);
-      });
-
-      const signCanvas = document.createElement('canvas');
-      signCanvas.width = 512;
-      signCanvas.height = 128;
-      const sCtx = signCanvas.getContext('2d');
-      sCtx.fillStyle = '#472b14';
-      sCtx.fillRect(0, 0, 512, 128);
-      sCtx.strokeStyle = '#fbbf24';
-      sCtx.lineWidth = 10;
-      sCtx.strokeRect(6, 6, 500, 116);
-      sCtx.fillStyle = '#fef3c7';
-      sCtx.font = 'bold 42px sans-serif';
-      sCtx.textAlign = 'center';
-      sCtx.textBaseline = 'middle';
-      sCtx.fillText('⛺ خيمة البيع والمتجر', 256, 64);
-
-      const signBoard = new THREE.Mesh(
-        new THREE.BoxGeometry(3.4, 0.85, 0.14),
-        new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(signCanvas) })
+      // Orange Accent Stripe
+      const stripe = new THREE.Mesh(
+        new THREE.BoxGeometry(3.46, 0.35, 3.06),
+        new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.4 })
       );
-      signBoard.position.set(0, 2.35, 2.45);
-      group.add(signBoard);
+      stripe.position.set(0, 2.5, -0.8);
+      group.add(stripe);
 
-      sellRing = new THREE.Mesh(
-        new THREE.RingGeometry(2.5, 2.95, 36),
-        new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide })
+      // Collector Intake Hopper
+      const hopper = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 0.7, 0.9, 12),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
       );
-      sellRing.rotation.x = -Math.PI / 2;
-      sellRing.position.set(0, 0.03, 3.4);
-      group.add(sellRing);
+      hopper.position.set(0, 0.65, 1.8);
+      hopper.castShadow = true;
+      group.add(hopper);
+
+      hopperRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.35, 1.65, 28),
+        new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide })
+      );
+      hopperRing.rotation.x = -Math.PI / 2;
+      hopperRing.position.set(0, 0.32, 1.8);
+      group.add(hopperRing);
 
       scene.add(group);
     }
-    buildTent();
+    buildDepotStation();
 
-    // Dunes
-    const duneMat = new THREE.MeshStandardMaterial({
-      map: sandTex.map,
-      bumpMap: sandTex.bump,
-      bumpScale: 0.15,
-      roughness: 0.92
-    });
-    for (let i = 0; i < 20; i++) {
-      const angle = (i / 20) * Math.PI * 2;
-      const dist = 44 + (i % 3) * 14;
-      const dune = new THREE.Mesh(new THREE.SphereGeometry(13 + (i % 4) * 4, 18, 12), duneMat);
-      dune.scale.set(1.85, 0.45, 1.35);
-      dune.position.set(Math.cos(angle) * dist, -1.6, Math.sin(angle) * dist);
+    // Distant Dunes & Rocks
+    const duneMat = new THREE.MeshStandardMaterial({ map: baseSandTex, roughness: 0.95 });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const dune = new THREE.Mesh(new THREE.SphereGeometry(14, 14, 10), duneMat);
+      dune.scale.set(1.8, 0.42, 1.3);
+      dune.position.set(Math.cos(a) * 52, -1.6, Math.sin(a) * 52);
       scene.add(dune);
     }
 
-    // Cacti & Rocks
-    const cactusMat = new THREE.MeshStandardMaterial({ color: 0x3a7d44, roughness: 0.78 });
-    const rockMat = new THREE.MeshStandardMaterial({ color: 0x9b7e5e, roughness: 0.9 });
-    for (let i = 0; i < 36; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = 12 + Math.random() * 34;
-      const x = Math.cos(a) * r;
-      const z = Math.sin(a) * r;
-      if (Math.hypot(x - TENT_POS.x, z - TENT_POS.z) < 7) continue;
-
-      if (i % 2 === 0) {
-        const cactus = new THREE.Group();
-        const h = 1.4 + Math.random() * 1.4;
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, h, 10), cactusMat);
-        trunk.position.y = h / 2;
-        trunk.castShadow = true;
-        cactus.add(trunk);
-
-        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.72, 10), cactusMat);
-        arm.position.set(0.26, h * 0.62, 0);
-        arm.rotation.z = -0.5;
-        cactus.add(arm);
-
-        cactus.position.set(x, 0, z);
-        scene.add(cactus);
-      } else {
-        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55 + Math.random() * 0.75, 1), rockMat);
-        rock.position.set(x, 0.25, z);
-        rock.scale.set(1.25, 0.7, 1.05);
-        rock.castShadow = true;
-        rock.receiveShadow = true;
-        scene.add(rock);
-      }
-    }
-
-    // Floating Animated Golden Gems
-    const gems = [];
-    const gemGeo = new THREE.OctahedronGeometry(0.32, 0);
-    const gemMat = new THREE.MeshStandardMaterial({
-      color: 0xffd700,
-      emissive: 0xc26d00,
-      emissiveIntensity: 0.5,
-      metalness: 0.85,
-      roughness: 0.18
-    });
-    for (let i = 0; i < 16; i++) {
-      const gem = new THREE.Mesh(gemGeo, gemMat);
-      const a = Math.random() * Math.PI * 2;
-      const r = 6 + Math.random() * 20;
-      const baseY = 0.48;
-      gem.position.set(Math.cos(a) * r, baseY, Math.sin(a) * r);
-      gem.userData = { baseY, phase: Math.random() * Math.PI * 2 };
-      gem.castShadow = true;
-      scene.add(gem);
-      gems.push(gem);
-    }
-
-    // --- First-Person Tool Viewmodel ---
+    // --- Iconic Moon Sweepers First-Person Toothbrush / Tool Viewmodel ---
     const toolGroup = new THREE.Group();
     camera.add(toolGroup);
     scene.add(camera);
 
-    const handleMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.02, 0.026, 0.52, 12),
-      new THREE.MeshStandardMaterial({ color: 0x7c4d25, roughness: 0.68 })
+    // Ergonomic White Handle
+    const handle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.016, 0.024, 0.54, 12),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 })
     );
-    handleMesh.rotation.x = Math.PI / 3;
-    toolGroup.add(handleMesh);
+    handle.rotation.x = Math.PI / 2.6;
+    toolGroup.add(handle);
 
-    const headMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.17, 0.045, 0.13),
-      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.55 })
+    // Dark Grip Accent
+    const grip = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.021, 0.025, 0.22, 12),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 })
     );
-    headMesh.position.set(0, -0.13, -0.22);
-    headMesh.rotation.x = 0.35;
-    toolGroup.add(headMesh);
+    grip.rotation.x = Math.PI / 2.6;
+    grip.position.set(0, -0.05, 0.12);
+    toolGroup.add(grip);
 
-    const BASE_TOOL_POS = new THREE.Vector3(0.36, -0.32, -0.58);
-    toolGroup.position.copy(BASE_TOOL_POS);
+    // Bristle Head (Orange bristles like Moon Sweepers screenshot!)
+    const brushHead = new THREE.Mesh(
+      new THREE.BoxGeometry(0.065, 0.032, 0.11),
+      new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.8 })
+    );
+    brushHead.position.set(0, 0.08, -0.24);
+    brushHead.rotation.x = 0.35;
+    toolGroup.add(brushHead);
 
-    function updateToolVisual() {
-      const scale = 1 + (state.toolLv - 1) * 0.16;
-      headMesh.scale.set(scale, 1, scale);
-      const colors = [0xe4e4e7, 0x38bdf8, 0xeab308, 0xf97316, 0x10b981, 0xa855f7];
-      headMesh.material.color.setHex(colors[(state.toolLv - 1) % colors.length]);
+    const TOOL_REST_POS = new THREE.Vector3(0.32, -0.26, -0.52);
+    toolGroup.position.copy(TOOL_REST_POS);
+
+    function syncToolAppearance() {
+      const t = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
+      brushHead.material.color.setHex(t.color);
+      const wScale = 1 + state.toolIdx * 0.65;
+      brushHead.scale.set(wScale, 1, 1.1);
+      document.getElementById('tool-tag-name').textContent = t.name;
+      document.getElementById('tool-icon-circle').textContent = t.icon;
+      document.getElementById('sweep-btn').textContent = t.icon;
     }
-    updateToolVisual();
+    syncToolAppearance();
+
+    // --- 3D Autonomous Robot Vacuums (Mk I) ---
+    const robotMeshes = [];
+    function spawnRobotMesh() {
+      const bot = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.6, 0.24, 16),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+      );
+      body.position.y = 0.14;
+      body.castShadow = true;
+      bot.add(body);
+
+      const bumper = new THREE.Mesh(
+        new THREE.TorusGeometry(0.56, 0.05, 8, 16),
+        new THREE.MeshStandardMaterial({ color: 0xf97316 })
+      );
+      bumper.rotation.x = Math.PI / 2;
+      bumper.position.y = 0.12;
+      bot.add(bumper);
+
+      const a = Math.random() * Math.PI * 2;
+      bot.position.set(Math.cos(a) * 6, 0, Math.sin(a) * 6);
+      bot.userData = { angle: a, timer: 0 };
+      scene.add(bot);
+      robotMeshes.push(bot);
+    }
+    for (let i = 0; i < state.bots; i++) spawnRobotMesh();
 
     // --- Dust Particles ---
     const particles = [];
-    const partGeo = new THREE.SphereGeometry(0.055, 6, 6);
-    const partMat = new THREE.MeshBasicMaterial({ color: 0xdca968, transparent: true, opacity: 0.85 });
-    for (let i = 0; i < 32; i++) {
-      const p = new THREE.Mesh(partGeo, partMat);
-      p.visible = false;
-      scene.add(p);
-      particles.push({ mesh: p, vel: new THREE.Vector3(), life: 0, maxLife: 0.45 });
+    const pGeo = new THREE.BoxGeometry(0.05, 0.05, 0.05);
+    const pMat = new THREE.MeshBasicMaterial({ color: 0xc28e54 });
+    for (let i = 0; i < 24; i++) {
+      const m = new THREE.Mesh(pGeo, pMat);
+      m.visible = false;
+      scene.add(m);
+      particles.push({ mesh: m, vel: new THREE.Vector3(), life: 0 });
     }
-    let partIdx = 0;
-    function spawnDustParticle(pos) {
-      const p = particles[partIdx];
-      partIdx = (partIdx + 1) % particles.length;
-      p.mesh.position.set(pos.x, 0.12, pos.z);
-      p.vel.set((Math.random() - 0.5) * 2.4, 1.5 + Math.random() * 1.4, (Math.random() - 0.5) * 2.4);
-      p.maxLife = 0.45;
-      p.life = p.maxLife;
-      p.mesh.scale.setScalar(1);
+    let pCursor = 0;
+    function emitDust(pt) {
+      const p = particles[pCursor];
+      pCursor = (pCursor + 1) % particles.length;
+      p.mesh.position.set(pt.x, 0.08, pt.z);
+      p.vel.set((Math.random() - 0.5) * 1.8, 1.2 + Math.random(), (Math.random() - 0.5) * 1.8);
+      p.life = 0.35;
       p.mesh.visible = true;
     }
 
-    // --- Player & Controls ---
+    // --- Controls (Touch + Desktop) ---
     const player = {
-      pos: new THREE.Vector3(0, 1.65, 2),
+      pos: new THREE.Vector3(0, 1.65, 2.5),
       yaw: 0,
-      pitch: -0.24,
-      bobTimer: 0,
-      sweepAnim: 0
+      pitch: -0.28,
+      bob: 0,
+      scrubPhase: 0
     };
 
-    let moveInput = { x: 0, y: 0 };
-    let isSweeping = false;
-    let turboActive = false;
+    let moveVecInput = { x: 0, y: 0 };
+    let isCleaning = false;
     let turboTimer = 0;
-    let turboCooldown = 0;
 
-    // Joystick
+    // Virtual Joystick
     const joyZone = document.getElementById('joystick-zone');
     const joyKnob = document.getElementById('joystick-knob');
-    let joyTouchId = null;
+    let joyId = null;
 
-    function handleJoystickMove(clientX, clientY) {
-      const rect = joyZone.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const maxR = rect.width / 2 - 18;
-      let dx = clientX - cx;
-      let dy = clientY - cy;
+    function updateJoy(cx, cy) {
+      const r = joyZone.getBoundingClientRect();
+      const midX = r.left + r.width / 2;
+      const midY = r.top + r.height / 2;
+      const maxR = r.width / 2 - 16;
+      let dx = cx - midX, dy = cy - midY;
       const dist = Math.hypot(dx, dy);
-      if (dist > maxR) {
-        dx = (dx / dist) * maxR;
-        dy = (dy / dist) * maxR;
-      }
+      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
       joyKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-      moveInput.x = dx / maxR;
-      moveInput.y = dy / maxR;
+      moveVecInput.x = dx / maxR;
+      moveVecInput.y = dy / maxR;
     }
 
     joyZone.addEventListener('touchstart', (e) => {
       e.preventDefault();
       const t = e.changedTouches[0];
-      joyTouchId = t.identifier;
-      handleJoystickMove(t.clientX, t.clientY);
+      joyId = t.identifier;
+      updateJoy(t.clientX, t.clientY);
     }, { passive: false });
 
     joyZone.addEventListener('touchmove', (e) => {
       e.preventDefault();
-      for (const t of e.changedTouches) {
-        if (t.identifier === joyTouchId) handleJoystickMove(t.clientX, t.clientY);
-      }
+      for (const t of e.changedTouches) if (t.identifier === joyId) updateJoy(t.clientX, t.clientY);
     }, { passive: false });
 
-    const resetJoy = (e) => {
+    const endJoy = (e) => {
       for (const t of e.changedTouches) {
-        if (t.identifier === joyTouchId) {
-          joyTouchId = null;
-          moveInput.x = 0;
-          moveInput.y = 0;
+        if (t.identifier === joyId) {
+          joyId = null;
+          moveVecInput.x = 0; moveVecInput.y = 0;
           joyKnob.style.transform = 'translate(-50%, -50%)';
         }
       }
     };
-    joyZone.addEventListener('touchend', resetJoy);
-    joyZone.addEventListener('touchcancel', resetJoy);
+    joyZone.addEventListener('touchend', endJoy);
+    joyZone.addEventListener('touchcancel', endJoy);
 
     // Touch Look
-    let lookTouchId = null;
-    let lastLookX = 0, lastLookY = 0;
-
+    let lookId = null, lastX = 0, lastY = 0;
     canvas.addEventListener('touchstart', (e) => {
       for (const t of e.changedTouches) {
-        if (lookTouchId === null) {
-          lookTouchId = t.identifier;
-          lastLookX = t.clientX;
-          lastLookY = t.clientY;
-        }
+        if (lookId === null) { lookId = t.identifier; lastX = t.clientX; lastY = t.clientY; }
       }
     }, { passive: true });
 
     canvas.addEventListener('touchmove', (e) => {
       for (const t of e.changedTouches) {
-        if (t.identifier === lookTouchId) {
-          const dx = t.clientX - lastLookX;
-          const dy = t.clientY - lastLookY;
-          lastLookX = t.clientX;
-          lastLookY = t.clientY;
-          player.yaw -= dx * 0.0055;
-          player.pitch = Math.max(-1.15, Math.min(0.65, player.pitch - dy * 0.0045));
+        if (t.identifier === lookId) {
+          player.yaw -= (t.clientX - lastX) * 0.0055;
+          player.pitch = Math.max(-1.2, Math.min(0.6, player.pitch - (t.clientY - lastY) * 0.0045));
+          lastX = t.clientX; lastY = t.clientY;
         }
       }
     }, { passive: true });
 
     const endLook = (e) => {
-      for (const t of e.changedTouches) {
-        if (t.identifier === lookTouchId) lookTouchId = null;
-      }
+      for (const t of e.changedTouches) if (t.identifier === lookId) lookId = null;
     };
     canvas.addEventListener('touchend', endLook);
     canvas.addEventListener('touchcancel', endLook);
 
-    // Desktop Mouse & Keyboard
+    // Keyboard & Mouse
     const keys = {};
-    window.addEventListener('keydown', (e) => { keys[e.code] = true; if (e.code === 'Space') isSweeping = true; });
-    window.addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'Space') isSweeping = false; });
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Space') isCleaning = true;
+      if (e.code === 'KeyQ') packCapsule();
+      if (e.code === 'KeyE') activateTurbo();
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+      if (e.code === 'Space') isCleaning = false;
+    });
 
-    let mouseDown = false;
-    canvas.addEventListener('mousedown', (e) => { mouseDown = true; lastLookX = e.clientX; lastLookY = e.clientY; });
-    window.addEventListener('mouseup', () => { mouseDown = false; });
+    let mouseLook = false;
+    canvas.addEventListener('mousedown', (e) => { mouseLook = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('mouseup', () => { mouseLook = false; isCleaning = false; sweepBtn.classList.remove('pressing'); });
     window.addEventListener('mousemove', (e) => {
-      if (!mouseDown) return;
-      player.yaw -= (e.clientX - lastLookX) * 0.004;
-      player.pitch = Math.max(-1.15, Math.min(0.65, player.pitch - (e.clientY - lastLookY) * 0.0035));
-      lastLookX = e.clientX;
-      lastLookY = e.clientY;
+      if (!mouseLook) return;
+      player.yaw -= (e.clientX - lastX) * 0.004;
+      player.pitch = Math.max(-1.2, Math.min(0.6, player.pitch - (e.clientY - lastY) * 0.0035));
+      lastX = e.clientX; lastY = e.clientY;
     });
 
-    // Sweep & Turbo Buttons
     const sweepBtn = document.getElementById('sweep-btn');
-    sweepBtn.addEventListener('touchstart', (e) => { e.preventDefault(); isSweeping = true; sweepBtn.classList.add('pressing'); }, { passive: false });
-    sweepBtn.addEventListener('touchend', () => { isSweeping = false; sweepBtn.classList.remove('pressing'); });
-    sweepBtn.addEventListener('mousedown', () => { isSweeping = true; sweepBtn.classList.add('pressing'); });
-    window.addEventListener('mouseup', () => { isSweeping = false; sweepBtn.classList.remove('pressing'); });
+    sweepBtn.addEventListener('touchstart', (e) => { e.preventDefault(); isCleaning = true; sweepBtn.classList.add('pressing'); }, { passive: false });
+    sweepBtn.addEventListener('touchend', () => { isCleaning = false; sweepBtn.classList.remove('pressing'); });
+    sweepBtn.addEventListener('mousedown', () => { isCleaning = true; sweepBtn.classList.add('pressing'); });
 
-    const turboBtn = document.getElementById('turbo-btn');
-    turboBtn.addEventListener('click', () => {
-      if (turboCooldown <= 0 && !turboActive) {
-        turboActive = true;
-        turboTimer = 5.0;
-        turboCooldown = 14.0;
-        showFloat('⚡ تيربو مفعّل!');
-      }
-    });
-
-    // --- UI & Shop ---
-    function showFloat(text) {
+    function toast(msg) {
       const el = document.createElement('div');
-      el.className = 'float-msg';
-      el.textContent = text;
+      el.className = 'float-toast';
+      el.textContent = msg;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 900);
+      setTimeout(() => el.remove(), 850);
     }
 
+    function packCapsule() {
+      if (state.dust >= 0.1) {
+        state.capsules++;
+        toast(`📦 Capsule Packed! (${state.capsules} ready for Depot)`);
+        saveState();
+      } else {
+        toast('Sweep more dust first!');
+      }
+    }
+
+    function activateTurbo() {
+      if (turboTimer <= 0) {
+        turboTimer = 5.0;
+        toast('⚡ TURBO SUCTION ACTIVE!');
+      }
+    }
+
+    function depositAtDepot() {
+      if (state.dust > 0.005) {
+        const payout = +(state.dust * 18 + state.capsules * 4).toFixed(2);
+        state.coins = +(state.coins + payout).toFixed(2);
+        state.dust = 0;
+        state.capsules = 0;
+        saveState();
+        toast(`+${payout.toFixed(2)} $ Deposited!`);
+      }
+    }
+
+    document.getElementById('pack-capsule-btn').addEventListener('click', packCapsule);
+    document.getElementById('turbo-btn').addEventListener('click', activateTurbo);
+    document.getElementById('sell-now-btn').addEventListener('click', () => {
+      const d = Math.hypot(player.pos.x - DEPOT_POS.x, player.pos.z - (DEPOT_POS.z + 1.8));
+      if (d < 4.5) depositAtDepot();
+      else toast('Walk closer to the Depot Hopper!');
+    });
+
+    // --- Supply Terminal Shop ---
     const shopModal = document.getElementById('shop-modal');
     document.getElementById('open-shop-btn').addEventListener('click', () => {
-      updateShopUI();
+      refreshShop();
       shopModal.style.display = 'flex';
     });
-    document.getElementById('close-shop-btn').addEventListener('click', () => {
-      shopModal.style.display = 'none';
-    });
+    document.getElementById('close-shop-btn').addEventListener('click', () => { shopModal.style.display = 'none'; });
 
-    function updateShopUI() {
-      document.getElementById('upg-tool-title').textContent = `تطوير الأداة (Lv.${state.toolLv})`;
-      const tc = getToolCost();
+    function refreshShop() {
+      const nextTool = TOOLS[state.toolIdx + 1];
       const bTool = document.getElementById('buy-tool-btn');
-      bTool.textContent = `${tc} 💰`;
-      bTool.disabled = state.coins < tc;
+      if (nextTool) {
+        document.getElementById('upg-tool-name').textContent = `Next: ${nextTool.name}`;
+        const tc = getToolCost();
+        bTool.textContent = `${tc.toFixed(2)} $`;
+        bTool.disabled = state.coins < tc;
+      } else {
+        document.getElementById('upg-tool-name').textContent = 'Max Tool Unlocked';
+        bTool.textContent = 'MAX';
+        bTool.disabled = true;
+      }
 
-      document.getElementById('upg-bag-title').textContent = `توسيع الحقيبة (${getMaxBag()} KG)`;
-      const bc = getBagCost();
-      const bBag = document.getElementById('buy-bag-btn');
-      bBag.textContent = `${bc} 💰`;
-      bBag.disabled = state.coins < bc;
+      document.getElementById('upg-tank-name').textContent = `Canister (${getMaxDust().toFixed(2)} KG)`;
+      const tankC = getTankCost();
+      const bTank = document.getElementById('buy-tank-btn');
+      bTank.textContent = `${tankC.toFixed(2)} $`;
+      bTank.disabled = state.coins < tankC;
 
-      document.getElementById('upg-speed-title').textContent = `حذاء الصحراء (Lv.${state.speedLv})`;
-      const sc = getSpeedCost();
-      const bSpeed = document.getElementById('buy-speed-btn');
-      bSpeed.textContent = `${sc} 💰`;
-      bSpeed.disabled = state.coins < sc;
-
-      document.getElementById('upg-bot-title').textContent = `روبوت كنس آلي (${state.bots})`;
+      document.getElementById('upg-bot-name').textContent = `Mk I Robot Vacuum (${state.bots})`;
       const botC = getBotCost();
       const bBot = document.getElementById('buy-bot-btn');
-      bBot.textContent = `${botC} 💰`;
+      bBot.textContent = `${botC.toFixed(2)} $`;
       bBot.disabled = state.coins < botC;
+
+      document.getElementById('upg-speed-name').textContent = `Suit Thrusters (Lv.${state.speedLv})`;
+      const spdC = getSpeedCost();
+      const bSpd = document.getElementById('buy-speed-btn');
+      bSpd.textContent = `${spdC.toFixed(2)} $`;
+      bSpd.disabled = state.coins < spdC;
     }
 
     document.getElementById('buy-tool-btn').addEventListener('click', () => {
       const c = getToolCost();
-      if (state.coins >= c) {
-        state.coins -= c;
-        state.toolLv++;
-        updateToolVisual();
-        saveGame();
-        updateShopUI();
-        showFloat('✨ تم تطوير الأداة!');
+      if (state.coins >= c && state.toolIdx < TOOLS.length - 1) {
+        state.coins = +(state.coins - c).toFixed(2);
+        state.toolIdx++;
+        syncToolAppearance();
+        saveState();
+        refreshShop();
       }
     });
 
-    document.getElementById('buy-bag-btn').addEventListener('click', () => {
-      const c = getBagCost();
+    document.getElementById('buy-tank-btn').addEventListener('click', () => {
+      const c = getTankCost();
       if (state.coins >= c) {
-        state.coins -= c;
-        state.bagLv++;
-        saveGame();
-        updateShopUI();
-        showFloat('🎒 تم توسيع الحقيبة!');
-      }
-    });
-
-    document.getElementById('buy-speed-btn').addEventListener('click', () => {
-      const c = getSpeedCost();
-      if (state.coins >= c) {
-        state.coins -= c;
-        state.speedLv++;
-        saveGame();
-        updateShopUI();
-        showFloat('👟 زادت سرعتك!');
+        state.coins = +(state.coins - c).toFixed(2);
+        state.tankLv++;
+        saveState();
+        refreshShop();
       }
     });
 
     document.getElementById('buy-bot-btn').addEventListener('click', () => {
       const c = getBotCost();
       if (state.coins >= c) {
-        state.coins -= c;
+        state.coins = +(state.coins - c).toFixed(2);
         state.bots++;
-        saveGame();
-        updateShopUI();
-        showFloat('🤖 روبوت جديد يعمل لك!');
+        spawnRobotMesh();
+        saveState();
+        refreshShop();
       }
     });
 
-    function sellSand() {
-      if (state.bag > 0.01) {
-        const earned = Math.max(1, Math.round(state.bag * 12));
-        state.coins += earned;
-        state.bag = 0;
-        saveGame();
-        showFloat(`+${earned} 💰 تم البيع!`);
+    document.getElementById('buy-speed-btn').addEventListener('click', () => {
+      const c = getSpeedCost();
+      if (state.coins >= c) {
+        state.coins = +(state.coins - c).toFixed(2);
+        state.speedLv++;
+        saveState();
+        refreshShop();
       }
-    }
+    });
 
-    // --- Smooth Dust Cleaning on DataTexture ---
+    // --- Hex Cleaning Logic ---
     const raycaster = new THREE.Raycaster();
     const centerNDC = new THREE.Vector2(0, 0);
-    let dustDirty = false;
-    let remainingDustSum = totalDustInitial;
+    const sectionBanner = document.getElementById('section-banner');
 
-    function cleanDustSmooth(wx, wz, radius, strength) {
-      const maxBag = getMaxBag();
-      if (state.bag >= maxBag) return false;
+    function cleanHexAtWorld(wx, wz, radius, power, addToPlayerTank = true) {
+      const maxDust = getMaxDust();
+      if (addToPlayerTank && state.dust >= maxDust) return false;
 
-      const gxCenter = ((wx / SECTOR_SIZE) + 0.5) * DUST_RES;
-      const gzCenter = ((wz / SECTOR_SIZE) + 0.5) * DUST_RES;
-      const rCells = (radius / SECTOR_SIZE) * DUST_RES;
+      let cleanedAny = false;
+      const size = HEX_RADIUS * 2;
 
-      const minX = Math.max(0, Math.floor(gxCenter - rCells));
-      const maxX = Math.min(DUST_RES - 1, Math.ceil(gxCenter + rCells));
-      const minZ = Math.max(0, Math.floor(gzCenter - rCells));
-      const maxZ = Math.min(DUST_RES - 1, Math.ceil(gzCenter + rCells));
+      for (const hex of hexSectors) {
+        if (hex.completed) continue;
+        if (Math.hypot(wx - hex.cx, wz - hex.cz) > HEX_RADIUS + radius) continue;
 
-      let cleaned = false;
-      for (let z = minZ; z <= maxZ; z++) {
-        for (let x = minX; x <= maxX; x++) {
-          const d = Math.hypot(x - gxCenter, z - gzCenter);
-          if (d <= rCells) {
-            const pIdx = (z * DUST_RES + x) * 4 + 3;
-            const curA = dustAlphaArray[pIdx];
-            if (curA > 0) {
-              const falloff = 1 - d / rCells;
-              const removeAmt = Math.min(curA, Math.ceil(strength * falloff * 255));
-              if (removeAmt > 0) {
-                dustAlphaArray[pIdx] = curA - removeAmt;
-                state.bag = Math.min(maxBag, state.bag + (removeAmt / 255) * 0.04);
-                cleaned = true;
-                dustDirty = true;
+        const uCenter = ((wx - hex.cx) / size + 0.5) * HEX_RES;
+        const vCenter = ((wz - hex.cz) / size + 0.5) * HEX_RES;
+        const rPx = (radius / size) * HEX_RES;
+
+        const minX = Math.max(0, Math.floor(uCenter - rPx));
+        const maxX = Math.min(HEX_RES - 1, Math.ceil(uCenter + rPx));
+        const minY = Math.max(0, Math.floor(vCenter - rPx));
+        const maxY = Math.min(HEX_RES - 1, Math.ceil(vCenter + rPx));
+
+        let hexDirty = false;
+        for (let py = minY; py <= maxY; py++) {
+          for (let px = minX; px <= maxX; px++) {
+            const d = Math.hypot(px - uCenter, py - vCenter);
+            if (d <= rPx) {
+              const pIdx = (py * HEX_RES + px) * 4 + 3;
+              const cur = hex.data[pIdx];
+              if (cur > 0) {
+                const falloff = 1 - d / rPx;
+                const rem = Math.min(cur, Math.ceil(power * falloff * 255));
+                if (rem > 0) {
+                  hex.data[pIdx] = cur - rem;
+                  hex.remainingDust -= rem;
+                  if (addToPlayerTank) {
+                    state.dust = Math.min(maxDust, state.dust + (rem / 255) * 0.035);
+                  }
+                  cleanedAny = true;
+                  hexDirty = true;
+                }
               }
             }
           }
         }
-      }
-      return cleaned;
-    }
 
-    function recomputeCleanPercent() {
-      let sum = 0;
-      for (let i = 3; i < dustAlphaArray.length; i += 4) {
-        sum += dustAlphaArray[i];
+        if (hexDirty) {
+          hex.tex.needsUpdate = true;
+          const pct = (1 - hex.remainingDust / hex.initialDust) * 100;
+          if (pct >= 96.5 && !hex.completed) {
+            hex.completed = true;
+            hex.data.fill(0);
+            hex.tex.needsUpdate = true;
+            hex.borderMat.color.setHex(0x22c55e);
+            state.coins = +(state.coins + 15).toFixed(2);
+            saveState();
+            sectionBanner.classList.add('show');
+            setTimeout(() => sectionBanner.classList.remove('show'), 2200);
+          }
+        }
       }
-      remainingDustSum = sum;
-      return totalDustInitial > 0 ? Math.min(100, Math.max(0, (1 - sum / totalDustInitial) * 100)) : 100;
+      return cleanedAny;
     }
 
     // --- Main Loop ---
     const clock = new THREE.Clock();
-    let botTimer = 0;
-    let saveTimer = 0;
-    let cleanPctCache = 0;
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
-      const elapsed = clock.elapsedTime;
 
-      // Movement
-      let kx = moveInput.x;
-      let ky = moveInput.y;
+      let kx = moveVecInput.x, ky = moveVecInput.y;
       if (keys['KeyW'] || keys['ArrowUp']) ky = -1;
       if (keys['KeyS'] || keys['ArrowDown']) ky = 1;
       if (keys['KeyA'] || keys['ArrowLeft']) kx = -1;
       if (keys['KeyD'] || keys['ArrowRight']) kx = 1;
 
-      const baseSpeed = 5.6 + (state.speedLv - 1) * 0.9;
-      const moveSpeed = turboActive ? baseSpeed * 1.55 : baseSpeed;
+      const speed = (5.2 + (state.speedLv - 1) * 0.85) * (turboTimer > 0 ? 1.45 : 1);
       const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
       const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+      const move = new THREE.Vector3().addScaledVector(forward, -ky).addScaledVector(right, kx);
 
-      const moveVec = new THREE.Vector3()
-        .addScaledVector(forward, -ky)
-        .addScaledVector(right, kx);
-
-      const isMoving = moveVec.lengthSq() > 0.001;
-      if (isMoving) {
-        moveVec.normalize().multiplyScalar(moveSpeed * dt);
-        player.pos.add(moveVec);
-        player.pos.x = Math.max(-27, Math.min(27, player.pos.x));
-        player.pos.z = Math.max(-27, Math.min(27, player.pos.z));
-        player.bobTimer += dt * (turboActive ? 14 : 10);
+      const moving = move.lengthSq() > 0.001;
+      if (moving) {
+        move.normalize().multiplyScalar(speed * dt);
+        player.pos.add(move);
+        player.pos.x = Math.max(-28, Math.min(28, player.pos.x));
+        player.pos.z = Math.max(-28, Math.min(28, player.pos.z));
+        player.bob += dt * 11;
       } else {
-        player.bobTimer = 0;
+        player.bob = 0;
       }
 
-      camera.position.set(
-        player.pos.x,
-        player.pos.y + Math.sin(player.bobTimer) * 0.045,
-        player.pos.z
-      );
+      camera.position.set(player.pos.x, player.pos.y + Math.sin(player.bob) * 0.035, player.pos.z);
       camera.rotation.y = player.yaw;
       camera.rotation.x = player.pitch;
-
-      // Keep sky & sun relative to player
       skyDome.position.set(player.pos.x, 0, player.pos.z);
 
-      // Sell Ring Pulse Animation
-      if (sellRing) {
-        const pulse = 1 + Math.sin(elapsed * 4) * 0.06;
-        sellRing.scale.set(pulse, pulse, 1);
-      }
+      if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
 
-      // Turbo Timers
-      if (turboActive) {
-        turboTimer -= dt;
-        if (turboTimer <= 0) turboActive = false;
-      }
-      if (turboCooldown > 0) turboCooldown = Math.max(0, turboCooldown - dt);
-
-      // Scrubbing Raycast
+      // Cleaning Action
+      const activeTool = TOOLS[Math.min(TOOLS.length - 1, state.toolIdx)];
       const crosshair = document.getElementById('crosshair');
-      let scrubbingNow = false;
+      let scrubbed = false;
 
-      if (isSweeping || turboActive) {
+      if (isCleaning || turboTimer > 0) {
         raycaster.setFromCamera(centerNDC, camera);
         const hits = raycaster.intersectObject(ground);
-        if (hits.length > 0 && hits[0].distance < 5.6) {
-          const hitPt = hits[0].point;
-          const radius = (1.25 + (state.toolLv - 1) * 0.35) * (turboActive ? 1.5 : 1);
-          const strength = (1.45 + (state.toolLv - 1) * 0.45) * dt * (turboActive ? 1.9 : 1);
-          scrubbingNow = cleanDustSmooth(hitPt.x, hitPt.z, radius, strength);
-          if (scrubbingNow && Math.random() < 0.55) spawnDustParticle(hitPt);
+        if (hits.length > 0 && hits[0].distance < 5.5) {
+          const pt = hits[0].point;
+          const rad = activeTool.radius * (turboTimer > 0 ? 1.4 : 1);
+          const pow = activeTool.power * dt * (turboTimer > 0 ? 1.8 : 1);
+          scrubbed = cleanHexAtWorld(pt.x, pt.z, rad, pow, true);
+          if (scrubbed && Math.random() < 0.5) emitDust(pt);
         }
       }
 
-      if (dustDirty) {
-        dustDataTex.needsUpdate = true;
-        dustDirty = false;
-        cleanPctCache = recomputeCleanPercent();
-      }
-
-      // Viewmodel Realistic Scrubbing & Walk Bob Animation
-      if (scrubbingNow || isSweeping) {
-        player.sweepAnim += dt * (turboActive ? 22 : 15);
+      // Viewmodel Toothbrush / Broom Animation
+      if (scrubbed || isCleaning) {
+        player.scrubPhase += dt * 18;
         crosshair.classList.add('active');
-        toolGroup.position.x = BASE_TOOL_POS.x - 0.05 + Math.sin(player.sweepAnim) * 0.11;
-        toolGroup.position.y = BASE_TOOL_POS.y + Math.abs(Math.cos(player.sweepAnim)) * 0.035;
-        toolGroup.rotation.z = Math.sin(player.sweepAnim) * 0.32;
-        toolGroup.rotation.x = Math.cos(player.sweepAnim) * 0.14;
+        toolGroup.position.x = TOOL_REST_POS.x - 0.06 + Math.sin(player.scrubPhase) * 0.09;
+        toolGroup.position.y = TOOL_REST_POS.y - 0.02 + Math.abs(Math.cos(player.scrubPhase)) * 0.025;
+        toolGroup.rotation.z = Math.sin(player.scrubPhase) * 0.25;
       } else {
-        crosshair.classList.remove('active');
-        const bobX = isMoving ? Math.cos(player.bobTimer * 0.5) * 0.02 : 0;
-        const bobY = isMoving ? Math.abs(Math.sin(player.bobTimer * 0.5)) * 0.02 : 0;
-        const lerpRate = 1 - Math.exp(-12 * dt);
-        toolGroup.position.x += (BASE_TOOL_POS.x + bobX - toolGroup.position.x) * lerpRate;
-        toolGroup.position.y += (BASE_TOOL_POS.y - bobY - toolGroup.position.y) * lerpRate;
-        toolGroup.rotation.z += (0 - toolGroup.rotation.z) * lerpRate;
-        toolGroup.rotation.x += (0 - toolGroup.rotation.x) * lerpRate;
-      }
-
-      // Gems Float & Spin Animation
-      for (const gem of gems) {
-        if (!gem.visible) continue;
-        gem.rotation.y += dt * 2.4;
-        gem.position.y = gem.userData.baseY + Math.sin(elapsed * 3.2 + gem.userData.phase) * 0.12;
-        if (gem.position.distanceTo(player.pos) < 2.15) {
-          gem.visible = false;
-          const bonus = 5 + state.toolLv * 2;
-          state.coins += bonus;
-          showFloat(`💎 كنز! +${bonus} 💰`);
-          setTimeout(() => {
-            const a = Math.random() * Math.PI * 2;
-            const r = 7 + Math.random() * 19;
-            gem.position.set(Math.cos(a) * r, gem.userData.baseY, Math.sin(a) * r);
-            gem.visible = true;
-          }, 12000);
-        }
-      }
-
-      // Bots Income
-      if (state.bots > 0) {
-        botTimer += dt;
-        if (botTimer >= 1.5) {
-          botTimer = 0;
-          state.coins += state.bots * 2;
-        }
-      }
-
-      // Particles Animation
-      for (const p of particles) {
-        if (!p.mesh.visible) continue;
-        p.life -= dt;
-        if (p.life <= 0) { p.mesh.visible = false; continue; }
-        p.vel.y -= 5.2 * dt;
-        p.mesh.position.addScaledVector(p.vel, dt);
-        const ratio = Math.max(0, p.life / p.maxLife);
-        p.mesh.scale.setScalar(ratio);
-      }
-
-      // Tent Auto-Sell
-      const distToSell = Math.hypot(player.pos.x - TENT_POS.x, player.pos.z - (TENT_POS.z + 3.4));
-      if (distToSell < 3.4 && state.bag > 0.01) {
-        sellSand();
-      }
-
-      if (cleanPctCache >= 99.0) {
-        state.coins += 50;
-        showFloat('🎉 نظّفت الصحراء! +50 💰');
-        resetDustLayer();
-        cleanPctCache = 0;
-      }
-
-      // HUD Updates
-      const maxBag = getMaxBag();
-      document.getElementById('weight-display').textContent = `${state.bag.toFixed(2)} / ${maxBag} KG`;
-      document.getElementById('weight-fill').style.width = `${Math.min(100, (state.bag / maxBag) * 100)}%`;
-      document.getElementById('clean-display').textContent = `${cleanPctCache.toFixed(1)}%`;
-      document.getElementById('coins-display').textContent = `${state.coins} 💰`;
-      document.getElementById('shop-dist').textContent = `⛺ الخيمة: ${Math.round(distToSell)}m`;
-
-      const toolTitle = TOOL_NAMES[Math.min(TOOL_NAMES.length - 1, state.toolLv - 1)];
-      document.getElementById('tool-name-badge').textContent = `${toolTitle} (Lv.${state.toolLv})`;
-
-      if (turboActive) {
-        turboBtn.classList.remove('ready');
-        turboBtn.textContent = `⚡ نشط (${turboTimer.toFixed(1)}s)`;
-      } else if (turboCooldown > 0) {
-        turboBtn.classList.remove('ready');
-        turboBtn.textContent = `⏳ ${Math.ceil(turboCooldown)}s`;
-      } else {
-        turboBtn.classList.add('ready');
-        turboBtn.textContent = '⚡ تيربو جاهز';
-      }
-
-      const deg = ((-player.yaw * 180 / Math.PI) % 360 + 360) % 360;
-      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-      const idx = Math.round(deg / 45) % 8;
-      document.getElementById('compass-dir').textContent = `${dirs[(idx + 7) % 8]}  •  [ ${dirs[idx]} ]  •  ${dirs[(idx + 1) % 8]}`;
-
-      saveTimer += dt;
-      if (saveTimer > 5) { saveTimer = 0; saveGame(); }
-
-      renderer.render(scene, camera);
-    }
-
-    animate();
-  </script>
-</body>
-</html>
+ 
